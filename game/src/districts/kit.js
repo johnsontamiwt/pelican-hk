@@ -86,14 +86,14 @@ const NOISE = `float gh(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+
 
 /** Road and pavement. paint (GLSL) sets: vec3 col, float wet, vec3 glw, from g = (metres along, z), az, far, S = metres into the loop. */
 export class Ground {
-  constructor({ paint, mirror = null, zMin = -60, zMax = 60, wetMax = 0 }) {
-    this.u = { uScroll: { value: 0 }, uT: { value: 0 }, uRider: { value: 0 }, uWA: { value: -0.43 }, uWB: { value: 0.58 }, uRake: { value: 0 }, ...(mirror ? mirror.u : {}) };
+  constructor({ paint, mirror = null, zMin = -60, zMax = 60, rain = false }) {
+    this.u = { uScroll: { value: 0 }, uT: { value: 0 }, uRider: { value: 0 }, uWA: { value: -0.43 }, uWB: { value: 0.58 }, uRake: { value: 0 }, uNight: { value: 0 }, ...(mirror ? mirror.u : {}) };
     const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.82, envMapIntensity: 0.5 });
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, this.u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec4 vR; uniform mat4 uTexM;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vec4 wp0 = modelMatrix * vec4(position,1.); vW = wp0.xyz; vR = uTexM * wp0;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 vW; varying vec4 vR; uniform float uScroll, uT, uRider, uWA, uWB, uRake; ${mirror ? 'uniform sampler2D uRefl; uniform vec2 uPx; uniform float uReflOn;' : ''} ${NOISE} float gWet; vec3 gGlow;`)
+        varying vec3 vW; varying vec4 vR; uniform float uScroll, uT, uRider, uWA, uWB, uRake, uNight; ${mirror ? 'uniform sampler2D uRefl; uniform vec2 uPx; uniform float uReflOn;' : ''} ${NOISE} float gWet; vec3 gGlow;`)
         .replace('#include <color_fragment>', `vec2 g = vec2(vW.x + uScroll, vW.z); float far = smoothstep(80., 16., distance(vW, cameraPosition)), S = mod(g.x, ${LOOP.toFixed(1)}), wet = 0.; vec3 col = vec3(.2), glw = vec3(0.);
           ${paint}
           { // low sun through street trees and gaps on the rider's side: long, soft, leafy shade lying across the road
@@ -101,9 +101,9 @@ export class Ground {
             col *= 1. - uRake*(.46*max(crown*leafy, trunk) + .16*(1.-gap)) * far; col *= mix(vec3(1.), vec3(1.07,1.01,.93), uRake*(1.-crown*leafy)); }
           diffuseColor.rgb = col; gWet = wet; gGlow = glw;`)
         .replace('#include <opaque_fragment>', `
-          ${mirror ? `{ vec3 vd = normalize(cameraPosition - vW); float fr = pow(1.-clamp(vd.y,0.,1.), 3.); vec2 uv = vR.xy / vR.w; float lod = 2.6 + smoothstep(6., 60., distance(vW, cameraPosition)) * .9; vec2 o = uPx * exp2(lod) * .8, w = (vec2(gn(g*3.), gn(g*3.+9.))-.5)*.012;
-            vec3 rf = vec3(0.); for (int i=-2;i<=2;i++) rf += textureLod(uRefl, uv + w + o*vec2(float(i)*.35, float(i)*1.5), lod).rgb * .2; rf = min(rf, vec3(1.3));
-            float k = gWet * (.05 + .62*fr); outgoingLight = uReflOn > .5 ? mix(outgoingLight, rf, k) : mix(outgoingLight, vec3(.16,.08,.16), k*.5); }` : ''}
+          ${mirror ? `{ vec3 vd = normalize(cameraPosition - vW); float fr = pow(1.-clamp(vd.y,0.,1.), 3.); vec2 uv = vR.xy / vR.w; float lod = ${rain ? '1.' : '2.6'} + smoothstep(6., 60., distance(vW, cameraPosition)) * .9; vec2 o = uPx * exp2(lod) * .8, w = ${rain ? '(vec2(gn(g*vec2(1.,13.)), gn(g*vec2(2.,16.)+9.))-.5)*vec2(.009,.029)' : '(vec2(gn(g*3.), gn(g*3.+9.))-.5)*.012'};      // rain: lights break into long shivering pieces
+            vec3 rf = vec3(0.); for (int i=-2;i<=2;i++) rf += textureLod(uRefl, uv + w + o*vec2(float(i)*.35, float(i)*${rain ? '2.1' : '1.5'}), lod).rgb * .2; rf = min(rf, vec3(${rain ? '4.' : '1.3'}));
+            float k = gWet * ${rain ? '(.1 + .72*fr)' : '(.05 + .62*fr)'}; outgoingLight = uReflOn > .5 ? mix(outgoingLight, rf, k) : mix(outgoingLight, vec3(.16,.08,.16), k*.5); }` : ''}
           float cz = vW.z - uRider; vec2 wa = vec2(vW.x - uWA, cz), wb = vec2(vW.x - uWB, cz);
           float core = exp(-dot(wa*vec2(7.,22.), wa*vec2(7.,22.))) + exp(-dot(wb*vec2(7.,22.), wb*vec2(7.,22.))), soft = exp(-dot(wa*vec2(2.6,7.), wa*vec2(2.6,7.))) + exp(-dot(wb*vec2(2.6,7.), wb*vec2(2.6,7.))), pool = exp(-dot(vec2(vW.x-.05, cz)*vec2(1.25,3.1), vec2(vW.x-.05, cz)*vec2(1.25,3.1)));
           outgoingLight *= (1. - .9*min(core*1.25,1.)) * (1. - .55*min(soft,1.)) * (1. - .42*pool);
