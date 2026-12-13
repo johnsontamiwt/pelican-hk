@@ -17,6 +17,8 @@
    有意見開 issue 討論。
 5. 故事同文案用繁體中文，香港廣東話口氣。
    介面翻譯跟各語言自己嘅講法，見下面「加一種語言」。
+6. **PR 唔好包括 `index.html`。** 佢係打包檔，好難逐行審。自己 `npm run build` 試完，
+   commit 之前行 `git restore index.html`。審完由維護者重新打包。
 
 ## 加一種語言
 
@@ -63,4 +65,9 @@
 ## 流程
 
 Fork → 開 branch → 改嘢加截圖 → Submit PR →
-Giselle 驗收 → Johnson 批准 merge。
+Claude 審程式 → Giselle 驗收 → Johnson 批准 merge → 維護者打包、更新網站。
+
+- `main` 有保護：唔可以刪除或者強制覆蓋，外來改動一定要經 PR，冇 Johnson 批准 merge 唔到。
+- 批准之後再 push 新 commit，要重新批准。留言要全部解決先 merge。
+- Claude 同 Giselle 嘅審批靠 PR 清單，GitHub 只會強制檢查 Johnson 嗰項。
+- 外來 PR 嘅自動程序要維護者批准先會行。
