@@ -66,10 +66,10 @@ export class Bike {
     } else if (A_) km.add(rod(P(apex - 0.012), H, 0.0185, 0.0165, 16), '#c4cbce');
     else { const up = H.clone().sub(P0).dot(AXIS) - 0.03, t = Math.max(S.headTube[1] + 0.02, up); km.add(rod(P(S.headTube[1] - 0.01), P(t + 0.014), 0.0155, 0.0155, 14), dark); km.add(rod(P(t), H, 0.0165, 0.0145, 14), dark); }
     km.add(rod(H.clone().add(V(0, 0, -0.024)), H.clone().add(V(0, 0, 0.024)), 0.022, 0.022, 16), dark);
-    const bar = BARS[S.bar](H, { km, kb, S }); this.gripKind = bar.kind; this.perch = bar.perch;
+    const bar = BARS[S.bar](H, { km, kb, S }); this.gripKind = bar.kind; this.fingers = bar.fingers; this.perch = bar.perch;
     this.gripPts = bar.grips.map((g, i) => { // frame: +z rearward, +y up, +x to the rider's right
       const x = V(), y = V(), z = V(); if (bar.kind === 'along') { z.copy(g.rear).normalize(); x.crossVectors(V(0, 1, 0), z).normalize(); } else { x.copy(g.out).multiplyScalar(i ? -1 : 1).normalize(); z.crossVectors(x, V(0, 1, 0)).normalize(); } y.crossVectors(z, x);
-      return { c: g.c, q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)), pos: V(), quat: new THREE.Quaternion() };
+      return { ...g, q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)), pos: V(), quat: new THREE.Quaternion() };
     });
     if (S.basket) { // rattan basket on the bars, with the morning's shopping
       const x = H.x + 0.2, y = H.y - 0.235, h = 0.19, n = 34, rx = (t) => lerp(0.1, 0.132, t), rz = (t) => lerp(0.135, 0.175, t), sq = (a) => 1 / Math.pow(Math.abs(Math.cos(a)) ** 4 + Math.abs(Math.sin(a)) ** 4, 0.25), pt = (a, t, k = 1) => V(x + Math.cos(a) * rx(t) * sq(a) * k, y + t * h, Math.sin(a) * rz(t) * sq(a) * k);

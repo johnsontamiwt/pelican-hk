@@ -3,6 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { launch, studio, root } from './browser.mjs';
+import { grips, summary } from './grips.mjs';
 const only = process.argv[2], PAGE = process.env.PAGE || root + 'index.html', OUT = process.env.OUT, SNAP = process.env.SNAP, b = await launch(), fails = [], ok = (c, m) => { if (!c) { fails.push(m); console.log('  ✗', m); } return !!c; };
 const LANGS = ['zh-Hant', 'zh-Hans', 'ja', 'en', 'de'], words = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(readFileSync(`${root}locales/${l}.json`, 'utf8'))])), on = (k) => !only || only === k;
 const note = (name, data) => { if (OUT) { mkdirSync(OUT, { recursive: true }); writeFileSync(`${OUT}/${name}.json`, JSON.stringify({ page: PAGE.split('/').slice(-2).join('/'), sha256: createHash('sha256').update(readFileSync(PAGE)).digest('hex'), ...data }, null, 1)); } };
@@ -63,6 +64,14 @@ if (on('lang')) {
   await pick('ja'); await p.click('#tb-pal'); await p.fill('#paste', 'HK1-D-E8DCC0-1C8FA6-0-0'); await p.click('#apply'); await pick('en'); const good = await p.textContent('#codemsg'); ok(!good || good === words.en.palette.codeOk, '色碼成功訊息留低舊語言：' + good);
   await p.evaluate(() => PELICAN.setTab('pal')); await dress(); const keep = await state(); await p.click('#reset'); await p.waitForTimeout(4300); const late = await btn(); await p.click('#reset'); const timeout = ok(late.text === words.en.settings.reset && !late.hot && await state() === keep && (await btn()).hot, '逾時之後冇取消待確認'); await p.click('#reset'); await p.waitForTimeout(400); const done = await p.evaluate(() => { const S = PELICAN.S; return [S.rider, S.bike, S.view, S.kmh, S.bgm, S.got.size].join('|'); }); const confirm = ok(/^tong\|road\|side\|16\|none\|[1-9]/.test(done), '正常確認冇重設到：' + done); console.log(`  逾時取消 ${timeout ? '通過' : '失敗'}，兩撳確認 ${confirm ? '通過' : '失敗'}（${done}）`); ok(!p.errs.length, '頁面錯誤 ' + p.errs[0]);
   note('lang', { passed: `${rows.length - bad.length}/${rows.length}`, timeout, confirm, rows }); await p.context().close();
+}
+
+/* ---------- 3. 翼尖同握把 ---------- */
+if (on('grip')) {
+  console.log('\nP1-3 翼尖同握把：5 角色 × 9 車 × 24 相位 × 左中右'); const st = await studio(b), real = summary(await st.evaluate(grips, process.env.FAST ? { q: [0, 12], steers: [0.065] } : {})); for (const r of real.rows) console.log(`  ${r.rider.padEnd(7)}${r.bike.padEnd(9)} 右翼 穿入 ${r.right.deep.toFixed(2)}mm（尖 ${r.right.tip.toFixed(1)}／翼 ${r.right.wing.toFixed(1)}／煞車 ${r.right.lever.toFixed(1)}）@${r.right.at} 間隙 ${r.right.gap.toFixed(2)}mm 接觸 ${r.right.spots} 處   左翼 穿入 ${r.left.deep.toFixed(2)}mm 間隙 ${r.left.gap.toFixed(2)}mm 接觸 ${r.left.spots} 處`);
+  console.log(`  ${real.poses} 個姿勢，最大穿入 ${real.deep.toFixed(2)}mm，最少接觸 ${real.spots} 處`); for (const r of real.rows) ok(r.pass, `${r.rider}+${r.bike} 翼尖：穿入 ${Math.max(r.right.deep, r.left.deep).toFixed(2)}mm／接觸 ${Math.min(r.right.spots, r.left.spots)} 處`);
+  const proof = {}; for (const mm of [-5, 5]) { const x = summary(await st.evaluate(grips, { move: mm / 1000, q: [0], steers: [0] })), slip = x.rows.filter((r) => r.right.pass || r.left.pass); proof[mm] = { caught: `${x.rows.length - slip.length}/${x.rows.length}`, deep: x.deep, spots: x.spots }; console.log(`  故意向${mm < 0 ? '內' : '外'}偏 5mm：${proof[mm].caught} 個配搭捉到`); ok(!slip.length, `偏 ${mm}mm 冇捉到 ${slip.map((r) => r.rider + '+' + r.bike)}`); }
+  note('grip', { poses: real.poses, deep: real.deep, spots: real.spots, proof, rows: real.rows }); await st.close();
 }
 
 /* ---------- 4. 背景音源 ---------- */

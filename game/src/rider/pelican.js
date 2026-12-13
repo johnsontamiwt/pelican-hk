@@ -2,9 +2,9 @@
 import * as THREE from 'three';
 import { V, lerp, clamp, smooth, rng, Parts, at, dispose } from '../util.js';
 import { Anatomy, surfaceNets, PIVOT, THIGH, SHIN, ANKLE } from './anatomy.js';
-import { C, featherMaterial, featherGeo, wingGeometry, tipGeometry, WRIST, bill, footGeometry, thighGeometry, shinGeometry } from './parts.js';
+import { C, featherMaterial, featherGeo, wingGeometry, tipGeometry, WRIST, FINGERS, bill, footGeometry, thighGeometry, shinGeometry } from './parts.js';
 import * as wear from './wear.js';
-import { GRIP_R } from '../bikes/frames.js';
+import { holdShape, drape } from './hold.js';
 
 /* ---------- small verlet ribbon: scarf tails, kerchief tails ---------- */
 class Ribbon {
@@ -177,7 +177,12 @@ export class Pelican {
     for (const w of this.wings) { w.w.geometry.dispose(); w.f.geometry.dispose(); this.root.remove(w.w, w.f); }
     const kind = bike.gripKind, wr = WRIST[kind], mirror = new THREE.Matrix4().makeScale(1, 1, -1), a = V(), b = V(), mirX = new THREE.Matrix4().makeScale(-1, 1, 1);
     const g = bike.gripPts[0]; a.copy(Pelican.shoulderAt(this.spec, this.A, bike.seat, this.lean)); b.copy(wr).multiplyScalar(k).applyQuaternion(g.q).add(g.c); this.L = a.distanceTo(b) / k;
-    const wg = wingGeometry(this.L, this.spec.plumage), tg = tipGeometry(kind, GRIP_R / k, this.spec.plumage, k), mir = (geo, m) => new Parts().add(geo, null, m).geometry();
+    const id = `${bike.S.id}/${kind}`, shape = (this.holds ||= {})[id] ||= Object.assign(holdShape(g, kind, k), { fingers: FINGERS[bike.fingers || kind] });      // same rider and bike = same hold, so a repaint does not measure it again
+    const wg = wingGeometry(this.L, this.spec.plumage), tg = tipGeometry(kind, shape, this.spec.plumage, k);
+    if (kind === 'along') { // the blade's own feathers near the wrist hang outside the bar too, with room for the sway of the shoulders and the steering
+      const X = b.clone().sub(a).normalize(), Y = V(0, 1, 0).addScaledVector(X, -X.y).normalize(), M = new THREE.Matrix4().makeBasis(X, Y, V().crossVectors(X, Y)).scale(V(k, k, k)).setPosition(a), F = new THREE.Matrix4().compose(g.c, g.q, V(k, k, k)).invert().multiply(M); drape(wg, shape, 0.0065, { to: F, back: F.clone().invert(), inner: 0.03 });
+    }
+    const mir = (geo, m) => new Parts().add(geo, null, m).geometry();
     this.wings = [1, -1].map((s) => ({ s, wr: V(wr.x * s, wr.y, wr.z), w: this._add(s > 0 ? wg : mir(wg, mirror), this.fm2, this.root), f: this._add(s > 0 ? tg : mir(tg, mirX), this.fm2, this.root), shoulder: V(this.A.shoulder.x, this.A.shoulder.y, s * this.A.shoulder.z) }));
     this.lastBike = bike; this.settle();
   }

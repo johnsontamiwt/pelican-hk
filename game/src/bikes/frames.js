@@ -154,33 +154,40 @@ export const FORKS = {
   },
 };
 
-/** Returns the two grips (right, left): centre c, unit axis along the bar, and kind. */
+/** Returns the two grips (right, left): centre c, unit axis along the bar, and kind.
+ *  solid = the hard parts a wing holds, lever = the brake beside it, both in bike space; game/tools/grips.mjs measures the feathers against them. */
+const cyl = (a, b, r) => ({ rings: [{ c: a.clone(), r }, { c: b.clone(), r }] }), band = (p, ax, r, h) => cyl(p.clone().addScaledVector(ax, -h / 2), p.clone().addScaledVector(ax, h / 2), r), ball = (c, r) => ({ ball: c.clone(), r });
+const pipe = (pts, r, n = 40) => { const c = new THREE.CatmullRomCurve3(pts); return { rings: Array.from({ length: n + 1 }, (_, i) => ({ c: c.getPointAt(i / n), r: typeof r === 'number' ? r : r(i / n) })) }; };
+/** Adds what is near the grip but is not held: the bare bar (and clamps), and the brake lever. */
+const grasp = (g, bar, lever, more = []) => ({ ...g, solid: [...g.solid, ...[pipe(bar, BAR_R, 60), ...more].map((s) => ({ ...s, bar: 1 }))], lever });
 /** A rubber grip ending at tip. The wing holds its inner part; the collar and end plug stay in view outboard. */
 function hold(kb, tip, ax, gl, S, color = S.grip || '#33383b') {
-  const a = tip.clone().addScaledVector(ax, -gl); kb.add(rod(a, tip, GRIP_R, GRIP_R, 18), color); for (let i = 1; i < 6; i++) kb.add(ring(L(a, tip, i / 6), ax, GRIP_R + 0.0009, 0.004, 18), new THREE.Color(color).multiplyScalar(0.7)); for (const q of [a, tip]) kb.add(ring(q, ax, GRIP_R + 0.0045, 0.009, 18), S.accent === S.color ? ST : S.accent); kb.add(new THREE.SphereGeometry(GRIP_R * 0.8, 14, 8), DK, at(tip.x, tip.y, tip.z, 0, 0, 0, 1, 1, 0.5)); return { c: tip.clone().addScaledVector(ax, -0.1), out: ax };
+  const a = tip.clone().addScaledVector(ax, -gl); kb.add(rod(a, tip, GRIP_R, GRIP_R, 18), color); for (let i = 1; i < 6; i++) kb.add(ring(L(a, tip, i / 6), ax, GRIP_R + 0.0009, 0.004, 18), new THREE.Color(color).multiplyScalar(0.7)); for (const q of [a, tip]) kb.add(ring(q, ax, GRIP_R + 0.0045, 0.009, 18), S.accent === S.color ? ST : S.accent); kb.add(new THREE.SphereGeometry(GRIP_R * 0.8, 14, 8), DK, at(tip.x, tip.y, tip.z, 0, 0, 0, 1, 1, 0.5)); return { c: tip.clone().addScaledVector(ax, -0.1), out: ax, solid: [cyl(a, tip, GRIP_R), ...[1, 2, 3, 4, 5].map((i) => ({ ...band(L(a, tip, i / 6), ax, GRIP_R + 0.0009, 0.004), rib: 1 })), band(a, ax, GRIP_R + 0.0045, 0.009), band(tip, ax, GRIP_R + 0.0045, 0.009)] };
 }
 export const BARS = {
   drop(H, { km, kb, S }) {
     const g = []; for (const s of [1, -1]) {
       const z = 0.205, p = [H, off(H, 0, 0, s * 0.14), off(H, 0.018, 0, s * 0.195), off(H, 0.085, 0.002, s * z), off(H, 0.128, -0.045, s * (z + 0.003)), off(H, 0.112, -0.112, s * (z + 0.008)), off(H, 0.05, -0.136, s * (z + 0.01)), off(H, -0.03, -0.138, s * (z + 0.012))];
       kb.add(tube(p, 0.0158, 60, 12), S.accent); kb.add(new THREE.SphereGeometry(0.017, 12, 8), '#33383b', new THREE.Matrix4().setPosition(p[7]));
-      kb.add(taperTube([off(H, 0.05, 0.008, s * z), off(H, 0.1, 0.018, s * z), off(H, 0.142, 0.03, s * z), off(H, 0.158, 0.056, s * z)], (t) => lerp(0.0205, 0.0165, t), 22, 14), '#3a3f43'); kb.add(new THREE.SphereGeometry(0.0176, 14, 10), '#3a3f43', new THREE.Matrix4().setPosition(off(H, 0.158, 0.058, s * z)));
-      km.add(taperTube([off(H, 0.152, 0.03, s * z), off(H, 0.166, -0.01, s * z), off(H, 0.158, -0.06, s * z), off(H, 0.172, -0.1, s * z)], () => 0.0075, 18, 8), ST); g.push({ c: off(H, 0.094, 0.0175, s * z), rear: V(-1, -0.17, 0) });
-    } return { kind: 'along', grips: g, perch: off(H, 0.0, 0.03, 0) };
+      const hood = [off(H, 0.05, 0.008, s * z), off(H, 0.1, 0.018, s * z), off(H, 0.142, 0.03, s * z), off(H, 0.158, 0.056, s * z)], hoodR = (t) => lerp(0.0205, 0.0165, t), blade = [off(H, 0.152, 0.03, s * z), off(H, 0.166, -0.01, s * z), off(H, 0.158, -0.06, s * z), off(H, 0.172, -0.1, s * z)]; kb.add(taperTube(hood, hoodR, 22, 14), '#3a3f43'); kb.add(new THREE.SphereGeometry(0.0176, 14, 10), '#3a3f43', new THREE.Matrix4().setPosition(off(H, 0.158, 0.058, s * z)));
+      km.add(taperTube(blade, () => 0.0075, 18, 8), ST); g.push({ c: off(H, 0.094, 0.0175, s * z), rear: V(-1, -0.17, 0), solid: [pipe(hood, hoodR), ball(off(H, 0.158, 0.058, s * z), 0.0176), { ...pipe(p, 0.0158, 60), bar: 1 }], lever: [pipe(blade, 0.0075)] });
+    } return { kind: 'along', fingers: 'hood', grips: g, perch: off(H, 0.0, 0.03, 0) };
   },
   straight(H, { km, kb, S }, hw, rise, sweep, gl) {
     const g = []; for (const s of [1, -1]) {
-      const tip = off(H, -hw * sweep, rise, s * hw), k = off(H, 0, rise * 0.9, s * Math.min(0.12, hw * 0.4)); km.add(tube(rise > 0.005 ? [H, off(H, 0, 0, s * 0.03), k, tip] : [H, L(H, tip, 0.2), tip], BAR_R, 30, 12), S.id === 'mtb' ? DK : ST);
-      const ax = tip.clone().sub(k).normalize(); g.push(hold(kb, tip, ax, gl, S)); const b = tip.clone().addScaledVector(ax, -gl - 0.022); km.add(ring(b, ax, 0.0195, 0.02), DK); km.add(rod(off(b, 0.01), off(b, 0.045, -0.016, 0), 0.0085), DK); km.add(tube([off(b, 0.045, -0.016, 0), off(L(b, tip, 0.3), 0.066, -0.024), off(L(b, tip, 0.72), 0.06, -0.028)], 0.0056, 14, 8), ST);
+      const tip = off(H, -hw * sweep, rise, s * hw), k = off(H, 0, rise * 0.9, s * Math.min(0.12, hw * 0.4)), p = rise > 0.005 ? [H, off(H, 0, 0, s * 0.03), k, tip] : [H, L(H, tip, 0.2), tip]; km.add(tube(p, BAR_R, 30, 12), S.id === 'mtb' ? DK : ST);
+      const ax = tip.clone().sub(k).normalize(), b = tip.clone().addScaledVector(ax, -gl - 0.022), blade = [off(b, 0.045, -0.016, 0), off(L(b, tip, 0.3), 0.066, -0.024), off(L(b, tip, 0.72), 0.06, -0.028)]; g.push(grasp(hold(kb, tip, ax, gl, S), p, [pipe(blade, 0.0056)], [band(b, ax, 0.0195, 0.02)])); km.add(ring(b, ax, 0.0195, 0.02), DK); km.add(rod(off(b, 0.01), off(b, 0.045, -0.016, 0), 0.0085), DK); km.add(tube(blade, 0.0056, 14, 8), ST);
     } return { kind: 'across', grips: g, perch: off(H, 0.0, rise + 0.02, 0) };
   },
   wide: (H, p) => BARS.straight(H, p, 0.37, 0.022, 0.16, 0.165), flat: (H, p) => BARS.straight(H, p, 0.315, 0.0, 0.16, 0.16), riser: (H, p) => BARS.straight(H, p, 0.32, 0.03, 0.16, 0.16), strida: (H, p) => BARS.straight(H, p, 0.3, 0.035, 0.2, 0.16),
   m(H, { km, kb, S }) {
-    const g = []; for (const s of [1, -1]) { const p = [H, off(H, 0, 0, s * 0.055), off(H, 0.0, 0.022, s * 0.1), off(H, -0.002, 0.085, s * 0.13), off(H, -0.006, 0.126, s * 0.155), off(H, -0.014, 0.132, s * 0.185), off(H, -0.046, 0.133, s * 0.335)]; km.add(tube(p, BAR_R, 56, 12), ST); const ax = p[6].clone().sub(p[5]).normalize(), a = p[6].clone().addScaledVector(ax, -0.145); g.push(hold(kb, p[6], ax, 0.145, S)); km.add(tube([off(a, 0.012, -0.008, -s * 0.02), off(a, 0.052, -0.026, 0), off(L(a, p[6], 0.7), 0.056, -0.034)], 0.0056, 14, 8), ST); }
-    return { kind: 'across', grips: g, perch: off(H, 0.004, 0.024, 0) };
+    const g = []; for (const s of [1, -1]) { const p = [H, off(H, 0, 0, s * 0.055), off(H, 0.0, 0.022, s * 0.1), off(H, -0.002, 0.085, s * 0.13), off(H, -0.006, 0.126, s * 0.155), off(H, -0.014, 0.132, s * 0.185), off(H, -0.046, 0.133, s * 0.335)]; km.add(tube(p, BAR_R, 56, 12), ST); const ax = p[6].clone().sub(p[5]).normalize(), a = p[6].clone().addScaledVector(ax, -0.145), blade = [off(a, 0.012, -0.008, -s * 0.02), off(a, 0.052, -0.026, 0), off(L(a, p[6], 0.7), 0.056, -0.034)]; g.push(grasp(hold(kb, p[6], ax, 0.145, S), p, [pipe(blade, 0.0056)])); km.add(tube(blade, 0.0056, 14, 8), ST); }
+    return { kind: 'across', fingers: 'short', grips: g, perch: off(H, 0.004, 0.024, 0) };
   },
   swept(H, { km, kb, S }, sweep = 0.125, leather = '#7a4a2b') {
-    const g = []; for (const s of [1, -1]) { const q = (x, y, z) => off(H, x, y, s * z), p = [H, q(0.02, 0.006, 0.07), q(0.03, 0.03, 0.15), q(0.01, 0.05, 0.225), q(-0.055, 0.054, 0.265), q(-sweep - 0.02, 0.05, 0.29)]; km.add(tube(p, BAR_R, 46, 12), ST); const A = q(-0.04, 0.0535, 0.258), B = q(-sweep - 0.045, 0.049, 0.294), ax = B.clone().sub(A).normalize(); kb.add(rod(A, B, GRIP_R, GRIP_R, 18), leather); for (const t of [0.02, 0.98]) km.add(ring(L(A, B, t), ax, GRIP_R + 0.003, 0.009, 18), '#d9b25a'); kb.add(new THREE.SphereGeometry(GRIP_R, 14, 10), leather, new THREE.Matrix4().setPosition(B)); g.push({ c: L(A, B, 0.42), rear: ax }); km.add(tube([q(0.022, 0.03, 0.195), q(0.0, 0.018, 0.235), q(-0.1, 0.004, 0.262)], 0.0056, 14, 8), ST); }
+    const g = []; for (const s of [1, -1]) { const q = (x, y, z) => off(H, x, y, s * z), E0 = q(-0.04, 0.0535, 0.258), E1 = q(-sweep - 0.045, 0.049, 0.294), ax = E1.clone().sub(E0).normalize(), c = L(E0, E1, 0.42), A = c.clone().addScaledVector(ax, -0.062), B = c.clone().addScaledVector(ax, 0.056);       // the leather stops at the wrist, as a grip does: any longer and the wing would have to pass through it
+      const p = [H, q(0.02, 0.006, 0.07), q(0.03, 0.03, 0.15), q(0.01, 0.05, 0.225), q(-0.04, 0.054, 0.257), L(A, B, 0.9)], blade = [q(0.022, 0.03, 0.195), q(0.0, 0.018, 0.235), q(-0.1, 0.004, 0.262)]; km.add(tube(p, BAR_R, 46, 12), ST); kb.add(rod(A, B, GRIP_R, GRIP_R, 18), leather); for (const t of [0.02, 0.98]) km.add(ring(L(A, B, t), ax, GRIP_R + 0.003, 0.008, 18), '#d9b25a'); kb.add(new THREE.SphereGeometry(GRIP_R, 14, 10), leather, at(B.x, B.y, B.z, 0, 0, 0, 0.5, 1, 1)); km.add(tube(blade, 0.0056, 14, 8), ST);
+      g.push(grasp({ c, rear: ax, solid: [cyl(A, B.clone().addScaledVector(ax, GRIP_R * 0.5), GRIP_R), ...[0.02, 0.98].map((t) => band(L(A, B, t), ax, GRIP_R + 0.003, 0.008))] }, p, [pipe(blade, 0.0056)])); }
     km.add(new THREE.SphereGeometry(0.024, 18, 12, 0, 6.2832, 0, 1.6), '#e0b45a', at(H.x + 0.026, H.y + 0.034, 0.1)); km.add(new THREE.SphereGeometry(0.005, 8, 6), '#b58a3c', at(H.x + 0.026, H.y + 0.06, 0.1)); return { kind: 'along', grips: g, perch: off(H, 0.01, 0.026, 0) };
   },
   north: (H, p) => BARS.swept(H, p, 0.2, '#7a3f22'),
