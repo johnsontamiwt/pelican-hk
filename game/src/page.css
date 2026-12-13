@@ -77,7 +77,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 #boot{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#23303a;color:var(--paper);font-size:18px;z-index:5;transition:opacity .5s,visibility .5s}.ready #boot{opacity:0;visibility:hidden}.busy #boot{transition:none}
 
 .marks{max-width:200px}.marks p span:first-child{min-width:0;overflow-wrap:anywhere;line-height:1.15}.marks p span+span{white-space:nowrap}
-@media (min-width:861px) and (max-width:1240px){#player{bottom:calc(var(--b) + 70px)}}
+@media (min-width:861px) and (max-width:1400px){#player{bottom:calc(var(--b) + 70px)}}
 @media (max-height:800px) and (min-width:861px){#pb small{display:none!important}.title{padding:4px 14px 5px}.title h1,:lang(zh) .title h1,:lang(ja) .title h1{font-size:24px;line-height:1.3}.bar{margin-top:7px}.tabs button{min-height:34px}select{height:34px}.opt small{padding-bottom:5px}.opt b{padding-top:4px}.picks{gap:5px;padding:7px 3px}legend{margin-bottom:4px;font-size:14px}.start{padding-top:10px}}
 /* 手機直度：上面睇住隻塘鵝，下面揀 */
 @media (max-width:860px){
