@@ -9,7 +9,7 @@
 | 項目 | 值 |
 |---|---|
 | 分支 | `rain-ytm` |
-| PR | （開 PR 後填） |
+| PR | https://github.com/johnsontamiwt/pelican-hk/pull/1 |
 | 起點 SHA | `a2bd1b34837b5ea9943ab3f2d191eee18deaa54a` |
 | 受測原碼 SHA | `34cba5fb2fcbdf048f9d92d450f008a8dbbb71b7`（之後嘅提交只有文件、截圖同證據，遊戲內容一樣） |
 | 可玩檔 | `handoff/rain-ytm/pelican-hk-rain-ytm.html`（喺 Johnson 部機嘅交收包，**唔喺 GitHub**，因為未批准公開） |
@@ -196,4 +196,4 @@ Intel(R) Core(TM) i7-8850H CPU @ 2.60GHz，AMD Radeon Pro 560X，Chrome 159.0.81
 
 ## 6. 測試紀錄
 
-`npm run build` 同 `npm test`（原有測試加四項回歸）喺受測原碼嘅乾淨副本一次過跑完：**全部通過**，約 35 分鐘。完整輸出：[`npm-test.log`](handoff/rain-ytm/evidence/data/npm-test.log)
+`npm run build` 同 `npm test`（原有測試加四項回歸）喺受測原碼嘅乾淨副本一次過跑完：**全部通過**，約 35 分鐘。完整輸出：[`npm-test.txt`](handoff/rain-ytm/evidence/data/npm-test.txt)
