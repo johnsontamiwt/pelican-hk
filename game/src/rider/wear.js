@@ -154,8 +154,8 @@ export function camera(A, strap) {
 
 /* ---------- George：太陽眼鏡（架喺帽舌上面）同海藍小背囊 ---------- */
 export function shades({ HR }, hd) {
-  const p = new Parts(), g = new Parts(), x = HR.x * 1.0, y = 0.098 * hd, M = (s) => at(x, y, s * 0.074 * hd, 0, s * -0.86 + Math.PI / 2, 0).multiply(at(0, 0, 0, -0.3)), r = 0.05 * hd, ARM = '#1c7fa6';
-  for (const s of [-1, 1]) { g.add(new THREE.SphereGeometry(r, 22, 12), '#0f3c56', M(s).multiply(at(0, 0, 0, 0, 0, 0, 1.08, 0.86, 0.2))); p.add(new THREE.TorusGeometry(r, 0.0088 * hd, 8, 32), '#f6f1e2', M(s).multiply(at(0, 0, 0.002, 0, 0, 0, 1.08, 0.86, 1))); p.add(tube([V(x * 0.74, y + 0.004, s * HR.z * 1.12), V(x * 0.4, y, s * HR.z * 1.2), V(-x * 0.15, y - 0.012, s * HR.z * 1.19), V(-x * 0.42, y - 0.034, s * HR.z * 1.1)], 0.0092, 22, 10), ARM); g.add(new THREE.SphereGeometry(r * 0.26, 10, 8), '#bfe6f2', M(s).multiply(at(-s * r * 0.3, r * 0.3, r * 0.17, 0, 0, 0.6, 1.5, 0.5, 0.12))); }
+  const p = new Parts(), g = new Parts(), x = HR.x * 1.0, y = 0.098 * hd, M = (s) => at(x, y, s * 0.074 * hd, 0, s * -0.86 + Math.PI / 2, 0).multiply(at(0, 0, 0, -0.3)), r = 0.052 * hd, ARM = '#0789c1';
+  for (const s of [-1, 1]) { g.add(new THREE.SphereGeometry(r, 22, 12), '#073b5e', M(s).multiply(at(0, 0, 0, 0, 0, 0, 1.08, 0.86, 0.2))); p.add(new THREE.TorusGeometry(r, 0.0088 * hd, 8, 32), '#f6f1e2', M(s).multiply(at(0, 0, 0.002, 0, 0, 0, 1.08, 0.86, 1))); p.add(tube([V(x * 0.74, y + 0.004, s * HR.z * 1.12), V(x * 0.4, y, s * HR.z * 1.2), V(-x * 0.15, y - 0.012, s * HR.z * 1.19), V(-x * 0.42, y - 0.034, s * HR.z * 1.1)], 0.0092, 22, 10), ARM); g.add(new THREE.SphereGeometry(r * 0.26, 10, 8), '#bfe6f2', M(s).multiply(at(-s * r * 0.3, r * 0.3, r * 0.17, 0, 0, 0.6, 1.5, 0.5, 0.12))); }
   p.add(tube([V(x * 1.17, y + 0.004, -0.034 * hd), V(x * 1.23, y + 0.014, 0), V(x * 1.17, y + 0.004, 0.034 * hd)], 0.0075, 12, 8), '#f6f1e2');
   const o = new THREE.Group(); o.add(p.mesh(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35 })), g.mesh(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.08, metalness: 0.3, envMapIntensity: 1.5 }))); o.rotation.z = 0.1; o.position.set(-0.006, 0.006, 0); return o;
 }

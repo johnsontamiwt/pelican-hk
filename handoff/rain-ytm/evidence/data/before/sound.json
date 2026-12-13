@@ -1,0 +1,236 @@
+{
+ "page": "base/index.html",
+ "sha256": "b9e879e755b628d5c7aff479eeeb2e21f13134c4bb2f4022077a236eab91cdff",
+ "rows": [
+  {
+   "name": "冷啟動 → 靜音",
+   "pass": true,
+   "log": [
+    {
+     "at": "穩定播緊",
+     "alive": 1,
+     "id": "wind",
+     "busy": false,
+     "renders": 1
+    },
+    {
+     "at": "靜音 1.2 秒後",
+     "alive": 0,
+     "id": null,
+     "busy": false,
+     "renders": 1
+    }
+   ],
+   "sources": 1
+  },
+  {
+   "name": "wind → coast → wind，延遲到齊 → 靜音",
+   "pass": false,
+   "log": [
+    {
+     "at": "穩定播緊",
+     "alive": 2,
+     "id": "wind",
+     "busy": false,
+     "renders": 3
+    },
+    {
+     "at": "靜音 1.2 秒後",
+     "alive": 1,
+     "id": null,
+     "busy": false,
+     "renders": 3
+    },
+    {
+     "at": "再等 4 秒",
+     "alive": 1,
+     "id": null,
+     "busy": false,
+     "renders": 3
+    }
+   ],
+   "sources": 2
+  },
+  {
+   "name": "合成途中靜音，舊請求遲到",
+   "pass": true,
+   "log": [
+    {
+     "at": "靜音 1.2 秒後",
+     "alive": 0,
+     "id": null,
+     "busy": true,
+     "renders": 1
+    },
+    {
+     "at": "舊請求做完之後",
+     "alive": 0,
+     "id": null,
+     "busy": false,
+     "renders": 1
+    }
+   ],
+   "sources": 0
+  },
+  {
+   "name": "合成途中靜音再開返",
+   "pass": false,
+   "log": [
+    {
+     "at": "穩定播緊",
+     "alive": 2,
+     "id": "wind",
+     "busy": false,
+     "renders": 2
+    },
+    {
+     "at": "靜音 1.2 秒後",
+     "alive": 1,
+     "id": null,
+     "busy": false,
+     "renders": 2
+    }
+   ],
+   "sources": 2
+  },
+  {
+   "name": "用返快取",
+   "pass": true,
+   "log": [
+    {
+     "at": "穩定播緊",
+     "alive": 1,
+     "id": "wind",
+     "busy": false,
+     "renders": 3
+    },
+    {
+     "at": "靜音 1.2 秒後",
+     "alive": 0,
+     "id": null,
+     "busy": false,
+     "renders": 3
+    },
+    {
+     "at": "再播",
+     "alive": 1,
+     "id": "wind",
+     "busy": false,
+     "renders": 4
+    },
+    {
+     "at": "再靜音 1.2 秒後",
+     "alive": 0,
+     "id": null,
+     "busy": false,
+     "renders": 4
+    }
+   ],
+   "sources": 4
+  },
+  {
+   "name": "播緊轉區，舊區遲到",
+   "pass": true,
+   "log": [
+    {
+     "at": "穩定播緊",
+     "alive": 1,
+     "id": "ytm",
+     "busy": false,
+     "renders": 2
+    },
+    {
+     "at": "靜音 1.2 秒後",
+     "alive": 0,
+     "id": null,
+     "busy": false,
+     "renders": 2
+    }
+   ],
+   "sources": 1
+  },
+  {
+   "name": "舊請求整爛，新請求照播",
+   "pass": false,
+   "log": [
+    {
+     "at": "穩定播緊",
+     "alive": 1,
+     "id": "central",
+     "busy": false,
+     "renders": 2
+    },
+    {
+     "at": "靜音 1.2 秒後",
+     "alive": 1,
+     "id": "central",
+     "busy": false,
+     "renders": 2
+    }
+   ],
+   "sources": 1
+  },
+  {
+   "name": "合成失敗之後再揀返",
+   "pass": true,
+   "log": [
+    {
+     "at": "失敗後",
+     "alive": 0,
+     "id": null,
+     "busy": false,
+     "renders": 1
+    },
+    {
+     "at": "穩定播緊",
+     "alive": 1,
+     "id": "wind",
+     "busy": false,
+     "renders": 2
+    },
+    {
+     "at": "靜音 1.2 秒後",
+     "alive": 0,
+     "id": null,
+     "busy": false,
+     "renders": 2
+    }
+   ],
+   "sources": 1
+  },
+  {
+   "name": "連撳十次",
+   "pass": false,
+   "log": [
+    {
+     "at": "穩定播緊",
+     "alive": 5,
+     "id": "wind",
+     "busy": false,
+     "renders": 8
+    },
+    {
+     "at": "靜音 1.2 秒後",
+     "alive": 4,
+     "id": null,
+     "busy": false,
+     "renders": 8
+    },
+    {
+     "at": "再等 6 秒",
+     "alive": 4,
+     "id": null,
+     "busy": false,
+     "renders": 8
+    }
+   ],
+   "sources": 6
+  },
+  {
+   "name": "靜音保留獨立音效",
+   "pass": true,
+   "alive": 0,
+   "wind": 0.1161021739244461
+  }
+ ]
+}

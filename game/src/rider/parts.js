@@ -2,11 +2,12 @@
 import * as THREE from 'three';
 import { V, lerp, clamp, smooth, keys, rng, surface, Parts, at, taperTube } from '../util.js';
 import { THIGH, SHIN } from './anatomy.js';
+import { drape, slope } from './hold.js';
 export const C = (h) => new THREE.Color(h);
 
-export function featherMaterial(extra = {}, down = false) {
+export function featherMaterial(extra = {}, down = false, rim = 0.2) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, envMapIntensity: 0.75, ...extra });
-  m.customProgramCacheKey = () => 'feather' + down;
+  m.customProgramCacheKey = () => 'feather' + down + rim;
   m.onBeforeCompile = (s) => {
     if (down) {                                                    // soft streaks in rest-pose space, so they travel with the skin
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRest;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
@@ -19,7 +20,7 @@ export function featherMaterial(extra = {}, down = false) {
     }
     s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `
       float fz = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
-      outgoingLight += diffuseColor.rgb * vec3(1.0, .93, .82) * pow(fz, 2.6) * .2;
+      outgoingLight += diffuseColor.rgb * vec3(1.0, .93, .82) * pow(fz, 2.6) * ${rim.toFixed(3)};
       #include <opaque_fragment>`);
   };
   return m;
@@ -71,24 +72,32 @@ export function wingGeometry(L, pl) {
 /** Wing tip on the grip. Frame: origin = the held part of the grip, +z rearward, +x away from the bike, +y up.
  *  kind 'along'  – the grip runs fore-and-aft (drop-bar hoods, swept bars): primaries cross over it and tuck in underneath.
  *  kind 'across' – the grip runs sideways (flat and M bars): primaries drape over the top, down the front and back under.
- *  Either way the grip's outer end stays bare, so the hold is plain to see. gr = grip radius seen from the rider's own scale. */
+ *  Either way part of the grip stays bare, so the hold is plain to see. shape: the bar's real hard surface, from hold.js. */
+/** Fingers by bar: [place along the grip (m), half width (m), layer (mm), turn (degrees), darkness], then the thumb. Gaps between them show the grip. */
+export const FINGERS = {
+  along: [[[0.0232, 0.0103, 0.1, 175, 0.78], [0.0025, 0.0102, 0.4, 205, 0.9], [-0.018, 0.0105, 0.6, 215, 1], [-0.0392, 0.01, 0.3, 200, 0.92]], [0.014, 0.0108, 1.4, 112, 0.6]],
+  hood: [[[0.0165, 0.0088, 0.1, 150, 0.78], [-0.0015, 0.0088, 0.4, 146, 0.9], [-0.019, 0.0088, 0.5, 124, 1], [-0.0355, 0.0082, 0.3, 94, 0.92]], [0.008, 0.0095, 1.4, 92, 0.6]],
+  across: [[[-0.044, 0.0103, 0.1, 200, 0.8], [-0.02, 0.0108, 0.4, 215, 0.92], [0.004, 0.0108, 0.5, 220, 1], [0.028, 0.0108, 0.3, 205, 0.95]]],
+  short: [[[-0.0285, 0.0098, 0.1, 200, 0.8], [-0.0075, 0.0098, 0.4, 215, 0.92], [0.0135, 0.0098, 0.5, 220, 1], [0.0345, 0.0098, 0.3, 205, 0.95]]],
+};
 export const WRIST = { along: V(0.006, 0.03, 0.078), across: V(0.004, 0.026, 0.08) };
-export function tipGeometry(kind, gr, pl, k = 1) {
-  const parts = new Parts(), CREAM = C(pl.cream), BACK = C(pl.back), QUILL = C(pl.quill), mix = (q) => BACK.clone().lerp(QUILL, q), deg = Math.PI / 180, along = kind === 'along', q = V(), T = V(), N = V(), S = V();
-  /** One primary: from the wrist to the bar, then round it. at: place along the grip; turn: degrees wrapped from the top. */
+export function tipGeometry(kind, shape, pl, k = 1) {
+  const parts = new Parts(), CREAM = C(pl.cream), BACK = C(pl.back), QUILL = C(pl.quill), mix = (q) => BACK.clone().lerp(QUILL, q), deg = Math.PI / 180, along = kind === 'along', q = V(), T = V(), N = V(), S = V(), G = V(), mm = 0.001 / k;
+  /** One primary: from the wrist to the bar, then round it, lying on the hard surface itself. at: place along the grip; turn: degrees wrapped from the top; layer: mm it rides above the bar. */
   const wrap = (pos, half, layer, turn, dark, side = 1) => {
-    const R = gr + 0.0024 + layer, wr = along ? V(0.004, 0.036 + layer * 2, 0.112) : V(pos * 0.45, 0.032 + layer * 2, 0.118), pts = [wr];
-    if (along) { const z = pos; pts.push(V(0.002 * side, R + 0.013, lerp(z, 0.1, 0.5))); for (let i = 0; i <= 10; i++) { const a = (90 - side * lerp(8, turn, i / 10)) * deg; pts.push(V(Math.cos(a) * R, Math.sin(a) * R, z + 0.014 - 0.02 * i / 10)); } }
-    else { pts.push(V(pos * 0.8, R + 0.012, 0.055)); for (let i = 0; i <= 10; i++) { const a = (90 + lerp(-8, turn, i / 10)) * deg; pts.push(V(pos, Math.sin(a) * R, Math.cos(a) * R)); } }
+    const on = (a, s) => shape.reach(a, s) + (layer + 0.45) * mm, put = (a, s) => { const R = on(a, s); return along ? V(Math.cos(a) * R, Math.sin(a) * R, s) : V(s, Math.sin(a) * R, Math.cos(a) * R); }, lift = layer * 0.002 / k;
+    const wr = along ? V(0.004 * side, 0.036 + lift, 0.112) : V(pos * 0.45, 0.032 + lift, 0.118), pts = [wr], top = on(90 * deg, pos);
+    if (along) { pts.push(V(0.002 * side, top + 0.013, lerp(pos, 0.1, 0.5))); for (let i = 0; i <= 14; i++) pts.push(put((90 - side * lerp(8, turn, i / 14)) * deg, pos + 0.014 - 0.02 * i / 14)); }
+    else { pts.push(V(pos * 0.8, top + 0.012, 0.055)); for (let i = 0; i <= 14; i++) pts.push(put((90 + lerp(-8, turn, i / 14)) * deg, pos)); }
     const cv = new THREE.CatmullRomCurve3(pts), tone = mix(dark), pale = side < 0 ? mix(0.4) : CREAM.clone().lerp(BACK, 0.55);
     for (const face of [0, 1]) parts.add(surface((u, v, p) => {
-      const s = v * 2 - 1; cv.getPointAt(Math.min(1, u), q); cv.getTangentAt(Math.min(1, u), T); if (along) S.set(0, 0, 1); else S.set(1, 0, 0); S.addScaledVector(T, -S.dot(T)).normalize(); N.crossVectors(S, T).normalize(); const up = u < 0.3 ? N.y : along ? N.x * (q.x) + N.y * q.y : N.y * q.y + N.z * q.z; if (up < 0) N.negate();
-      const w = half * Math.pow(Math.sin(Math.PI * Math.pow(u * 0.84 + 0.16, 1.25)), 0.55); p.copy(q).addScaledVector(S, s * w).addScaledVector(N, (0.0034 - 0.0026 * s * s) * (face ? 0.1 : 1));
-    }, 34, 6, { color: (u, v, c) => { c.copy(pale).lerp(tone, smooth(0.16, 0.42, u)); const s = Math.abs(v * 2 - 1); c.multiplyScalar(s < 0.2 ? 0.86 : s > 0.8 ? 1.1 : 1); } }));
+      const s = v * 2 - 1; cv.getPointAt(Math.min(1, u), q); cv.getTangentAt(Math.min(1, u), T); if (along) S.set(0, 0, 1); else S.set(1, 0, 0); S.addScaledVector(T, -S.dot(T)).normalize(); N.crossVectors(S, T).normalize(); const up = u < 0.3 ? N.y : N.dot(slope(shape.sdf, q, G)); if (up < 0) N.negate();
+      const w = half * Math.pow(Math.sin(Math.PI * Math.pow(u * 0.84 + 0.16, 1.25)), 0.55), thick = (0.0034 - 0.0026 * s * s) * (face ? 0 : 1); p.copy(q).addScaledVector(S, s * w).addScaledVector(N, thick);
+      const a = along ? Math.atan2(p.y, p.x) : Math.atan2(p.y, p.z), z = along ? p.z : p.x, r = along ? Math.hypot(p.x, p.y) : Math.hypot(p.y, p.z), cup = thick + 1.3 * mm * s * s, R = on(a, z) + cup; if (r < R && shape.sdf(p.x, p.y, p.z) < (layer + 0.45) * mm + cup) { if (along) { p.x = Math.cos(a) * R; p.y = Math.sin(a) * R; } else { p.z = Math.cos(a) * R; p.y = Math.sin(a) * R; } }       // the shaft lies on the bar, the edges follow its swell and curl up a little
+    }, 56, 6, { color: (u, v, c) => { c.copy(pale).lerp(tone, smooth(0.16, 0.42, u)); const s = Math.abs(v * 2 - 1); c.multiplyScalar(s < 0.2 ? 0.86 : s > 0.8 ? 1.1 : 1); } }));
   };
-  const w = 1 / k;
-  if (along) { [[0.034, 0.0105, 0, 175, 0.78], [0.012, 0.0125, 0.0012, 205, 0.9], [-0.012, 0.0125, 0.0024, 215, 1], [-0.036, 0.0115, 0.0012, 200, 0.92]].forEach(([z, h, l, t, d]) => wrap(z * w, h * w, l, t, d)); wrap(0.016 * w, 0.012 * w, 0.0036, 120, 0.6, -1); }
-  else { [[-0.044, 0.0115, 0, 200, 0.8], [-0.02, 0.0125, 0.0012, 215, 0.92], [0.005, 0.0125, 0.0024, 220, 1], [0.03, 0.0125, 0.0012, 205, 0.95]].forEach(([x, h, l, t, d]) => wrap(x * w, h * w, l, t, d)); }
+  const w = 1 / k, [fingers, thumb] = shape.fingers; fingers.forEach(([s, h, l, t, d]) => wrap(s * w, h * w, l, t, d)); if (thumb) wrap(thumb[0] * w, thumb[1] * w, thumb[2], thumb[3], thumb[4], -1);
+  const free = parts.list.reduce((n, g) => n + g.attributes.position.count, 0);
   // Trailing edge: the rest of the primaries hang back and down from the wrist, behind the bar and clear of the hold.
   const f = featherGeo(9, 6, 0.14), X = V(), Y = V(), Z = V(), m = new THREE.Matrix4(), ox = along ? 0.002 : 0.03;
   const put = (o, th, out, len, wid, col) => { X.set(out, -Math.sin(th), -Math.cos(th)).normalize(); Z.set(1, 0.1, 0); Z.addScaledVector(X, -Z.dot(X)).normalize(); Y.crossVectors(Z, X); parts.add(f, col, m.makeBasis(X.clone().multiplyScalar(len), Y.clone().multiplyScalar(wid), Z.clone().multiplyScalar(len * 0.55)).setPosition(o.x + ox, o.y, o.z)); };
@@ -99,18 +108,18 @@ export function tipGeometry(kind, gr, pl, k = 1) {
   for (const [cnt, len, x, z, bk] of [[8, 0.075, 0.025, 0.094, 0.25], [7, 0.06, 0.028, 0.112, 0.08], [6, 0.05, 0.03, 0.13, 0]]) for (let i = cnt - 1; i >= 0; i--) {
     const u = i / (cnt - 1); put(V(x - 0.012 * u, lerp(0.046, -0.012, u), z + 0.012 * u), lerp(along ? 1.0 : 0.75, 2.0, u), 0.04, len, 0.04, CREAM.clone().lerp(BACK, bk).multiplyScalar(1 - 0.03 * (i % 2)));
   }
-  return parts.geometry();
+  const g = parts.geometry(); return along ? drape(g, shape, 0.003, { from: free, whole: true }) : g;                        // what hangs behind falls outside the bar, not through it
 }
 
 /* ---------- bill and pouch ---------- */
-export function bill({ bill: [bl, bw, bp], head: hd }, col) {
+export function bill({ bill: [bl, bw, bp], head: hd, smile }, col) {
   const BL = 0.64 * bl, W0 = keys([[0, 0.068 * hd / bw], [0.22, 0.054], [0.55, 0.043], [0.84, 0.055], [0.95, 0.044], [1, 0.016]]), billW = (t) => W0(t) * bw, HI = C(col.hi), MID = C(col.mid), LO = C(col.lo), PO = C(col.pouch), PL = C(col.pouchLo);
   const up = new Parts(), hi = keys([[0, 0.066 * hd], [0.2, 0.042 * bw], [0.5, 0.023 * bw], [0.85, 0.017 * bw], [1, 0.01]]);
   up.add(surface((u, v, p) => {
     const U = u * 1.08 - 0.08, t = clamp(U), a = v * Math.PI * 2, s = Math.sin(a), c = Math.cos(a), w = billW(t) * (u < 1 ? 1 : 0.02), ridge = Math.exp(-c * c * 7) * 0.3 + 0.7;
     p.set(U * BL, s > 0 ? hi(t) * s * ridge : 0.0085 * s, w * Math.sign(c) * Math.pow(Math.abs(c), 0.72)); p.y -= 0.012 * t * t;
   }, 44, 28, { wrap: true, color: (u, v, c) => { const s = Math.sin(v * Math.PI * 2), k = Math.cos(v * Math.PI * 2); c.copy(MID).lerp(HI, clamp(s) * 0.8 * (1 - u * 0.5)).lerp(LO, smooth(0.72, 1, u) * 0.65); if (s > 0 && Math.abs(Math.abs(k) - 0.5) < 0.09) c.lerp(LO, 0.5); } }));
-  up.add(taperTube([V(BL * 0.93, 0.004, 0), V(BL * 0.985, 0.003, 0), V(BL * 1.015, -0.012, 0), V(BL * 1.012, -0.034, 0)], keys([[0, 0.009], [0.5, 0.013], [1, 0.003]]), 12, 10), LO.clone().multiplyScalar(0.92));
+  up.add(taperTube([V(BL * 0.93, 0.004, 0), V(BL * 0.985, 0.003, 0), V(BL * 1.015, -0.012, 0), V(BL * 1.012, -0.034, 0)], keys([[0, 0.009], [0.5, 0.013], [1, 0.003]]), 12, 10).scale(1, 1, smile ? 1.75 : 1), LO.clone().multiplyScalar(0.92));
   for (const s of [-1, 1]) up.add(new THREE.SphereGeometry(1, 8, 6), LO.clone().multiplyScalar(0.75), at(BL * 0.15, 0.037 * hd, 0.026 * s * bw, 0, 0, -0.12, 0.013, 0.0035, 0.003));
   const lower = surface((u, v, p) => {
     const a = v * Math.PI * 2, s = Math.sin(a), c = Math.cos(a); p.set(lerp(-0.06, 0.965, u) * BL, (0.0125 - 0.005 * u) * s - 0.012 * u * u - 0.002, billW(clamp(u * 0.965)) * 0.93 * (u < 1 ? 1 : 0.05) * Math.sign(c) * Math.pow(Math.abs(c), 0.6));
@@ -123,8 +132,9 @@ export function bill({ bill: [bl, bw, bp], head: hd }, col) {
     p.set(t * BL + 0.026 * s * s * smooth(0, 0.3, u) * smooth(0.9, 0.45, u), -d * (1 + 0.012 * pleat * soft) - 0.007 - 0.012 * t * t, w * Math.sign(c) * Math.pow(Math.abs(c), 0.78) * (1 + 0.02 * pleat * soft));
   }, 52, 56, { flip: true, color: (u, v, c) => {
     const s = Math.sin(Math.PI * v), pleat = Math.sin(v * 50 + 1.2 * Math.sin(u * 5));
-    c.copy(PL).lerp(PO, smooth(0.15, 0.7, s)).lerp(PO.clone().lerp(C('#ffe6b8'), 0.4), 0.45 * smooth(0.72, 1, s) * smooth(0.75, 0.35, u)).lerp(MID, smooth(0.66, 1, u) * 0.5).lerp(LO, 0.55 * smooth(0.34, 0.1, s)).multiplyScalar(0.95 + 0.05 * pleat * smooth(0.1, 0.5, s));
+    c.copy(PL).lerp(PO, smooth(0.15, 0.7, s)).lerp(PO.clone().lerp(C('#ffe6b8'), 0.4), 0.45 * smooth(0.72, 1, s) * smooth(0.75, 0.35, u)).lerp(MID, smooth(0.66, 1, u) * 0.5).lerp(LO, 0.55 * smooth(0.34, 0.1, s)).multiplyScalar(smile ? 0.965 + 0.035 * pleat * smooth(0.1, 0.5, s) : 0.95 + 0.05 * pleat * smooth(0.1, 0.5, s));
   } });
+  if (smile) for (const s of [-1, 1]) up.add(taperTube(Array.from({ length: 24 }, (_, i) => { const t = i / 23 * 0.925; return V(t * BL, -0.008 - 0.012 * t * t + 0.012 * Math.exp(-t * 15), s * billW(t) * (0.977 - 0.1 * smooth(0.8, 0.925, t))); }), (t) => 0.0056 - 0.0046 * t, 40, 7), '#9e3918');      // mouth line, turned up at the cheek
   return { upper: up.geometry(), lower, pouch };
 }
 

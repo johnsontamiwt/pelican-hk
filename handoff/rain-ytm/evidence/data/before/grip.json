@@ -1,0 +1,1351 @@
+{
+ "page": "base-grip/index.html",
+ "sha256": "b9e879e755b628d5c7aff479eeeb2e21f13134c4bb2f4022077a236eab91cdff",
+ "poses": 3240,
+ "deep": 20.493,
+ "spots": 0,
+ "proof": {
+  "5": {
+   "caught": "45/45",
+   "deep": 20.439,
+   "spots": 1
+  },
+  "-5": {
+   "caught": "25/45",
+   "deep": 20.439,
+   "spots": 1
+  }
+ },
+ "rows": [
+  {
+   "rider": "tong",
+   "bike": "road",
+   "poses": 72,
+   "right": {
+    "deep": 12.776,
+    "tip": 12.776,
+    "wing": 1.666,
+    "lever": 0,
+    "gap": 0.005,
+    "spots": 4,
+    "at": [
+     0.6,
+     -24.4,
+     0.7
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 12.776,
+    "tip": 12.776,
+    "wing": 1.666,
+    "lever": 0,
+    "gap": 0.005,
+    "spots": 4,
+    "at": [
+     0.6,
+     -24.4,
+     -0.7
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "tong",
+   "bike": "mtb",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 1.331,
+    "spots": 0,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 1.331,
+    "spots": 0,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "tong",
+   "bike": "dahon",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.275,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.275,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "tong",
+   "bike": "brompton",
+   "poses": 72,
+   "right": {
+    "deep": 2.261,
+    "tip": 2.261,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.001,
+    "spots": 1,
+    "at": [
+     5.3,
+     -22.6,
+     -45.7
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 2.261,
+    "tip": 2.261,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.001,
+    "spots": 1,
+    "at": [
+     5.3,
+     -22.6,
+     45.7
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "tong",
+   "bike": "birdy",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.275,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.275,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "tong",
+   "bike": "moulton",
+   "poses": 72,
+   "right": {
+    "deep": 17.789,
+    "tip": 4.814,
+    "wing": 17.789,
+    "lever": 0,
+    "gap": 0,
+    "spots": 9,
+    "at": [
+     -72.1,
+     -2.9,
+     36.2
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 17.789,
+    "tip": 4.814,
+    "wing": 17.789,
+    "lever": 0,
+    "gap": 0,
+    "spots": 9,
+    "at": [
+     -72.1,
+     -2.9,
+     -36.2
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "tong",
+   "bike": "strida",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.275,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.275,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "tong",
+   "bike": "reach",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.275,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.275,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "tong",
+   "bike": "vintage",
+   "poses": 72,
+   "right": {
+    "deep": 20.488,
+    "tip": 10.574,
+    "wing": 20.488,
+    "lever": 0,
+    "gap": 0,
+    "spots": 7,
+    "at": [
+     -118.7,
+     0,
+     30.4
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 20.488,
+    "tip": 10.574,
+    "wing": 20.488,
+    "lever": 0,
+    "gap": 0,
+    "spots": 7,
+    "at": [
+     -118.7,
+     0,
+     -30.4
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "ou",
+   "bike": "road",
+   "poses": 72,
+   "right": {
+    "deep": 12.884,
+    "tip": 12.884,
+    "wing": 4.052,
+    "lever": 0,
+    "gap": 0.006,
+    "spots": 6,
+    "at": [
+     0.4,
+     -24.1,
+     1.7
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 12.884,
+    "tip": 12.884,
+    "wing": 4.052,
+    "lever": 0,
+    "gap": 0.006,
+    "spots": 6,
+    "at": [
+     0.4,
+     -24.1,
+     -1.7
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "ou",
+   "bike": "mtb",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 1.148,
+    "spots": 0,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 1.148,
+    "spots": 0,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "ou",
+   "bike": "dahon",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.127,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.127,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "ou",
+   "bike": "brompton",
+   "poses": 72,
+   "right": {
+    "deep": 2.38,
+    "tip": 2.38,
+    "wing": 0,
+    "lever": 0,
+    "gap": -0.001,
+    "spots": 1,
+    "at": [
+     5.2,
+     -22.5,
+     -45.7
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 2.38,
+    "tip": 2.38,
+    "wing": 0,
+    "lever": 0,
+    "gap": -0.001,
+    "spots": 1,
+    "at": [
+     5.2,
+     -22.5,
+     45.7
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "ou",
+   "bike": "birdy",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.127,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.127,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "ou",
+   "bike": "moulton",
+   "poses": 72,
+   "right": {
+    "deep": 20.331,
+    "tip": 5.364,
+    "wing": 20.331,
+    "lever": 0,
+    "gap": 0,
+    "spots": 7,
+    "at": [
+     -69.3,
+     -0.8,
+     34.6
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 20.331,
+    "tip": 5.364,
+    "wing": 20.331,
+    "lever": 0,
+    "gap": 0,
+    "spots": 7,
+    "at": [
+     -69.3,
+     -0.8,
+     -34.6
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "ou",
+   "bike": "strida",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.127,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.127,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "ou",
+   "bike": "reach",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.127,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.127,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "ou",
+   "bike": "vintage",
+   "poses": 72,
+   "right": {
+    "deep": 20.483,
+    "tip": 11.685,
+    "wing": 20.483,
+    "lever": 0,
+    "gap": 0,
+    "spots": 6,
+    "at": [
+     -117.3,
+     -3,
+     29.5
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 20.483,
+    "tip": 11.685,
+    "wing": 20.483,
+    "lever": 0,
+    "gap": 0,
+    "spots": 6,
+    "at": [
+     -117.3,
+     -3,
+     -29.5
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "mui",
+   "bike": "road",
+   "poses": 72,
+   "right": {
+    "deep": 13.103,
+    "tip": 13.103,
+    "wing": 8.854,
+    "lever": 0,
+    "gap": -0.001,
+    "spots": 5,
+    "at": [
+     0.1,
+     -23.7,
+     1.3
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 13.103,
+    "tip": 13.103,
+    "wing": 8.854,
+    "lever": 0,
+    "gap": -0.001,
+    "spots": 5,
+    "at": [
+     0.1,
+     -23.7,
+     -1.3
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "mui",
+   "bike": "mtb",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.86,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.86,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "mui",
+   "bike": "dahon",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.004,
+    "spots": 2,
+    "at": null,
+    "pass": true
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.004,
+    "spots": 2,
+    "at": null,
+    "pass": true
+   },
+   "pass": true
+  },
+  {
+   "rider": "mui",
+   "bike": "brompton",
+   "poses": 72,
+   "right": {
+    "deep": 2.661,
+    "tip": 2.661,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0,
+    "spots": 1,
+    "at": [
+     4.5,
+     -22,
+     -45.5
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 2.661,
+    "tip": 2.661,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0,
+    "spots": 1,
+    "at": [
+     4.5,
+     -22,
+     45.5
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "mui",
+   "bike": "birdy",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.004,
+    "spots": 2,
+    "at": null,
+    "pass": true
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.004,
+    "spots": 2,
+    "at": null,
+    "pass": true
+   },
+   "pass": true
+  },
+  {
+   "rider": "mui",
+   "bike": "moulton",
+   "poses": 72,
+   "right": {
+    "deep": 18.468,
+    "tip": 9.119,
+    "wing": 18.468,
+    "lever": 0,
+    "gap": 0,
+    "spots": 5,
+    "at": [
+     -76.3,
+     -2.7,
+     32.2
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 18.468,
+    "tip": 9.119,
+    "wing": 18.468,
+    "lever": 0,
+    "gap": 0,
+    "spots": 5,
+    "at": [
+     -76.3,
+     -2.7,
+     -32.2
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "mui",
+   "bike": "strida",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.004,
+    "spots": 2,
+    "at": null,
+    "pass": true
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.004,
+    "spots": 2,
+    "at": null,
+    "pass": true
+   },
+   "pass": true
+  },
+  {
+   "rider": "mui",
+   "bike": "reach",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.004,
+    "spots": 2,
+    "at": null,
+    "pass": true
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.004,
+    "spots": 2,
+    "at": null,
+    "pass": true
+   },
+   "pass": true
+  },
+  {
+   "rider": "mui",
+   "bike": "vintage",
+   "poses": 72,
+   "right": {
+    "deep": 20.452,
+    "tip": 12.797,
+    "wing": 20.452,
+    "lever": 0,
+    "gap": 0,
+    "spots": 5,
+    "at": [
+     -103,
+     -2.9,
+     25.9
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 20.452,
+    "tip": 12.797,
+    "wing": 20.452,
+    "lever": 0,
+    "gap": 0,
+    "spots": 5,
+    "at": [
+     -103,
+     -2.9,
+     -25.9
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "suk",
+   "bike": "road",
+   "poses": 72,
+   "right": {
+    "deep": 12.758,
+    "tip": 12.758,
+    "wing": 0.683,
+    "lever": 0,
+    "gap": -0.006,
+    "spots": 4,
+    "at": [
+     0.7,
+     -24.5,
+     0.9
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 12.758,
+    "tip": 12.758,
+    "wing": 0.683,
+    "lever": 0,
+    "gap": -0.006,
+    "spots": 4,
+    "at": [
+     0.7,
+     -24.5,
+     -0.9
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "suk",
+   "bike": "mtb",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 1.333,
+    "spots": 0,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 1.333,
+    "spots": 0,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "suk",
+   "bike": "dahon",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.31,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.31,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "suk",
+   "bike": "brompton",
+   "poses": 72,
+   "right": {
+    "deep": 2.189,
+    "tip": 2.189,
+    "wing": 0,
+    "lever": 0,
+    "gap": -0.001,
+    "spots": 1,
+    "at": [
+     5.3,
+     -22.7,
+     -45.7
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 2.189,
+    "tip": 2.189,
+    "wing": 0,
+    "lever": 0,
+    "gap": -0.001,
+    "spots": 1,
+    "at": [
+     5.3,
+     -22.7,
+     45.7
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "suk",
+   "bike": "birdy",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.31,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.31,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "suk",
+   "bike": "moulton",
+   "poses": 72,
+   "right": {
+    "deep": 14.605,
+    "tip": 4.049,
+    "wing": 14.605,
+    "lever": 0,
+    "gap": 0,
+    "spots": 8,
+    "at": [
+     -73.8,
+     -4.3,
+     37.2
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 14.605,
+    "tip": 4.049,
+    "wing": 14.605,
+    "lever": 0,
+    "gap": 0,
+    "spots": 8,
+    "at": [
+     -73.8,
+     -4.3,
+     -37.2
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "suk",
+   "bike": "strida",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.31,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.31,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "suk",
+   "bike": "reach",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.31,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.31,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "suk",
+   "bike": "vintage",
+   "poses": 72,
+   "right": {
+    "deep": 20.489,
+    "tip": 9.18,
+    "wing": 20.489,
+    "lever": 0,
+    "gap": 0,
+    "spots": 7,
+    "at": [
+     -113.5,
+     -5.5,
+     30.4
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 20.489,
+    "tip": 9.18,
+    "wing": 20.489,
+    "lever": 0,
+    "gap": 0,
+    "spots": 7,
+    "at": [
+     -113.5,
+     -5.5,
+     -30.4
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "george",
+   "bike": "road",
+   "poses": 72,
+   "right": {
+    "deep": 12.833,
+    "tip": 12.833,
+    "wing": 3.007,
+    "lever": 0,
+    "gap": -0.002,
+    "spots": 5,
+    "at": [
+     0.5,
+     -24.2,
+     1.8
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 12.833,
+    "tip": 12.833,
+    "wing": 3.007,
+    "lever": 0,
+    "gap": -0.002,
+    "spots": 5,
+    "at": [
+     0.5,
+     -24.2,
+     -1.8
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "george",
+   "bike": "mtb",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 1.234,
+    "spots": 0,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 1.234,
+    "spots": 0,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "george",
+   "bike": "dahon",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.182,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.182,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "george",
+   "bike": "brompton",
+   "poses": 72,
+   "right": {
+    "deep": 2.332,
+    "tip": 2.332,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0,
+    "spots": 1,
+    "at": [
+     5.3,
+     -22.5,
+     -45.7
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 2.332,
+    "tip": 2.332,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0,
+    "spots": 1,
+    "at": [
+     5.3,
+     -22.5,
+     45.7
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "george",
+   "bike": "birdy",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.182,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.182,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "george",
+   "bike": "moulton",
+   "poses": 72,
+   "right": {
+    "deep": 19.921,
+    "tip": 5.264,
+    "wing": 19.921,
+    "lever": 0,
+    "gap": 0.001,
+    "spots": 7,
+    "at": [
+     -70.2,
+     -2.2,
+     35.2
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 19.921,
+    "tip": 5.264,
+    "wing": 19.921,
+    "lever": 0,
+    "gap": 0.001,
+    "spots": 7,
+    "at": [
+     -70.2,
+     -2.2,
+     -35.2
+    ],
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "george",
+   "bike": "strida",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.182,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.182,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "george",
+   "bike": "reach",
+   "poses": 72,
+   "right": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.182,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "left": {
+    "deep": 0,
+    "tip": 0,
+    "wing": 0,
+    "lever": 0,
+    "gap": 0.182,
+    "spots": 1,
+    "at": null,
+    "pass": false
+   },
+   "pass": false
+  },
+  {
+   "rider": "george",
+   "bike": "vintage",
+   "poses": 72,
+   "right": {
+    "deep": 20.493,
+    "tip": 11.362,
+    "wing": 20.493,
+    "lever": 0,
+    "gap": 0,
+    "spots": 8,
+    "at": [
+     -118.6,
+     -2.3,
+     30
+    ],
+    "pass": false
+   },
+   "left": {
+    "deep": 20.493,
+    "tip": 11.362,
+    "wing": 20.493,
+    "lever": 0,
+    "gap": 0,
+    "spots": 8,
+    "at": [
+     -118.6,
+     -2.3,
+     -30
+    ],
+    "pass": false
+   },
+   "pass": false
+  }
+ ]
+}

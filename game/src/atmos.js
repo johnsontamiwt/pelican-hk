@@ -21,10 +21,30 @@ const QUAD = 'varying vec2 vUv; void main(){ vUv = position.xy * .5 + .5; gl_Pos
 export class Post {
   constructor(renderer) {
     this.r = renderer; const H = THREE.HalfFloatType, mip = { type: H, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, depthBuffer: false };
-    this.bright = new THREE.WebGLRenderTarget(8, 8, mip); this.level = -1; this.q = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3))); this.q.frustumCulled = false; this.s = new THREE.Scene(); this.s.add(this.q); this.cam = new THREE.Camera();
+    this.bright = new THREE.WebGLRenderTarget(8, 8, mip); this.level = -1; this.focus = false; this.q = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3))); this.q.frustumCulled = false; this.s = new THREE.Scene(); this.s.add(this.q); this.cam = new THREE.Camera();
     this.mB = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { t: { value: null }, px: { value: new THREE.Vector2() }, th: { value: 0.9 } }, vertexShader: QUAD, fragmentShader: `varying vec2 vUv; uniform sampler2D t; uniform vec2 px; uniform float th;
       void main(){ vec3 c = vec3(0.); float w = 0.; for (int i=0;i<4;i++){ vec3 s = min(texture2D(t, vUv + px*(vec2(float(i&1),float(i>>1))-.5)*2.).rgb, vec3(8.)); float l = max(s.r,max(s.g,s.b)), k = 1./(1.+l); c += s*k*smoothstep(th, th+.7, l); w += k; } gl_FragColor = vec4(c/w, 1.); }` });
-    this.mC = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, defines: { DOF: 0, BLOOM: 1, FXAA: 1 }, uniforms: { t: { value: null }, b: { value: null }, d: { value: null }, pb: { value: new THREE.Vector2() }, px: { value: new THREE.Vector2() }, amt: { value: 0.5 }, nf: { value: new THREE.Vector2() }, lo: { value: new THREE.Color() }, hi: { value: new THREE.Color() }, sat: { value: 1 }, vig: { value: 0.25 } }, vertexShader: QUAD, fragmentShader: `varying vec2 vUv; uniform sampler2D t, b, d; uniform vec2 pb, px, nf; uniform float amt, sat, vig; uniform vec3 lo, hi;
+    this.mC = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, defines: { DOF: 0, BLOOM: 1, FXAA: 1 }, uniforms: { subject: { value: 4.5 }, night: { value: 0 }, reveal: { value: 0 }, lens: { value: 0.6 }, t: { value: null }, b: { value: null }, d: { value: null }, pb: { value: new THREE.Vector2() }, px: { value: new THREE.Vector2() }, amt: { value: 0.5 }, nf: { value: new THREE.Vector2() }, lo: { value: new THREE.Color() }, hi: { value: new THREE.Color() }, sat: { value: 1 }, vig: { value: 0.25 } }, vertexShader: QUAD, fragmentShader: `varying vec2 vUv; uniform sampler2D t, b, d; uniform vec2 pb, px, nf; uniform float amt, sat, vig, subject, night, reveal, lens; uniform vec3 lo, hi;
+      #if DOF == 2
+      // Portrait lens for the wet neon streets: the rider stays sharp, contact shade gathers where parts meet, and the shops behind melt a little. reveal = 1 beside a landmark, which has to stay readable.
+      float zAt(vec2 u){ return nf.x*nf.y/(nf.y - texture2D(d, u).r*(nf.y-nf.x)); }
+      float grain(vec2 p){ return fract(52.982*fract(dot(p, vec2(.06711056,.00583715)))); }
+      vec3 eye(vec2 u){ return vec3((u-.5)*vec2(px.y/px.x, 1.)*lens, -1.)*zAt(u); }
+      const mat2 SPIN = mat2(-.7374,.67549,-.67549,-.7374);
+      #if AO
+      float contact(float z, float a){ vec3 p = eye(vUv), l = p-eye(vUv-vec2(px.x,0.)), r = eye(vUv+vec2(px.x,0.))-p, b = p-eye(vUv-vec2(0.,px.y)), t = eye(vUv+vec2(0.,px.y))-p, n = normalize(cross(abs(l.z)<abs(r.z)?l:r, abs(b.z)<abs(t.z)?b:t)); vec2 dir = vec2(cos(a), sin(a)); float sum = 0., w = clamp(.095/(px.y*z*lens), 3., 55.);
+        for (int i=0;i<AO;i++){ float k = (float(i)+.5)/float(AO); vec3 v = eye(vUv + px*round((1.8+w*k*k)*dir))-p; float m = max(1e-5, length(v)); sum += max(0., dot(n, v)/m-.092)*(1.-smoothstep(.016,.165,m)); dir = SPIN*dir; } return min(.6, 2.*sum/float(AO)); }
+      #endif
+      vec3 portrait(vec3 c){ float z = zAt(vUv), a = 6.283*grain(gl_FragCoord.xy), far = smoothstep(subject+1., subject+5., z);
+        #if AO
+          if (z < subject+3.) c *= 1. - contact(z, a)*vec3(.95,1.11,1.12);
+        #endif
+        if (far > .005) { float R = clamp((1.-subject/z)*.0068*(1.-.8*reveal)/px.y, .6, 12.); vec2 dir = vec2(cos(a), sin(a)); vec3 sum = vec3(0.); float wt = 0., lod = max(0., log2(R)-.5*log2(float(NSAMP))+.75);
+          for (int j=0;j<NSAMP;j++){ vec2 u = vUv + px*dir*sqrt((float(j)+.5)/float(NSAMP))*R; vec3 s = textureLod(t, u, lod).rgb; float k = (1.+clamp(dot(s, vec3(.7,.9,.54)), 0., 4.))*smoothstep(subject+.45, subject+1., zAt(u)); sum += k*s; wt += k; dir = SPIN*dir; }
+          c = mix(c, sum/max(wt, .001), (.95-.5*reveal)*far); vec2 e = (vUv-vec2(.5,.58))*vec2(px.y/px.x, 1.); float open = max(reveal*.8, .95*smoothstep(45., 100., z));      // the harbour skyline and the landmarks keep their light
+          c *= 1. - night*.26*(1.-open)*exp(-dot(e, e)*4.)*far; c *= mix(vec3(1.), mix(vec3(.58,.65,.83), vec3(.9,.93,1.), open), night*far); }
+        return c; }
+      #endif
       vec3 tap(float l){ vec2 o = pb*exp2(l)*.75; return (textureLod(b, vUv+o, l).rgb + textureLod(b, vUv-o, l).rgb + textureLod(b, vUv+vec2(o.x,-o.y), l).rgb + textureLod(b, vUv+vec2(-o.x,o.y), l).rgb)*.25; }
       vec3 S(vec2 u){ vec3 c = textureLod(t, u, 0.).rgb; return c/(1.+max(c.r,max(c.g,c.b))); }
       float Y(vec3 c){ return sqrt(dot(c, vec3(.299,.587,.114))); }
@@ -38,22 +58,25 @@ export class Post {
         #else
           vec3 c = textureLod(t, vUv, 0.).rgb;
         #endif
-        #if DOF
+        #if DOF == 2
+          c = portrait(c);
+        #elif DOF
           float z = texture2D(d, vUv).r, dist = nf.x*nf.y/(nf.y - z*(nf.y-nf.x)), l = 1.15*smoothstep(34., 190., dist); if (l > .05) { vec2 o = px*exp2(l)*.6; c = mix(c, (textureLod(t, vUv+o, l).rgb + textureLod(t, vUv-o, l).rgb + textureLod(t, vUv+vec2(o.x,-o.y), l).rgb + textureLod(t, vUv+vec2(-o.x,o.y), l).rgb)*.25, smoothstep(.05,.8,l)); }
         #endif
         #if BLOOM
           c += (tap(1.)*.9 + tap(2.4)*.8 + tap(3.8)*.7 + tap(5.2)*.6) * amt;
         #endif
-        float L = dot(c, vec3(.2126,.7152,.0722)); c = mix(vec3(L), c, sat); c *= mix(lo, hi, smoothstep(.0, .75, L)); vec2 q = vUv-.5; c *= 1. - vig*smoothstep(.18, .62, dot(q,q)*1.6);
+        float L = dot(c, vec3(.2126,.7152,.0722)); c = mix(vec3(L), c, sat); c *= mix(vec3(1.), vec3(.78,.89,1.17), night*(1.-smoothstep(.02,.45,L))); c *= mix(lo, hi, smoothstep(.0, .75, L)); vec2 q = vUv-.5; c *= 1. - vig*smoothstep(.18, .62, dot(q,q)*1.6);
         gl_FragColor = vec4(c, 1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
         gl_FragColor.rgb += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
       }` });
   }
-  /** level 0: edge smoothing only. 1: glow. 2: glow and soft far distance. 3: the same, with 4x multisampling in place of edge smoothing. */
+  /** level 0: edge smoothing only. 1: glow. 2: glow and soft far distance. 3: the same, with 4x multisampling in place of edge smoothing.
+   *  focus (set by the district): a portrait lens from level 1 up, with 7 taps there, 11 plus contact shade at level 2, and more of both at level 3. */
   size(w, h, level) {
-    if (this.level !== level) { this.level = level; this.rt?.depthTexture?.dispose(); this.rt?.dispose(); const dof = level >= 2; this.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: level > 2 ? 4 : 0, generateMipmaps: dof, minFilter: dof ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter }); if (dof) this.rt.depthTexture = new THREE.DepthTexture(w, h); this.mC.defines = { DOF: dof ? 1 : 0, BLOOM: level ? 1 : 0, FXAA: level > 2 ? 0 : 1 }; this.mC.needsUpdate = true; }
+    const key = level + (this.focus ? 10 : 0); if (this.key !== key) { this.key = key; this.level = level; this.rt?.depthTexture?.dispose(); this.rt?.dispose(); const dof = this.focus ? level >= 1 : level >= 2; this.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: level > 2 ? 4 : 0, generateMipmaps: dof, minFilter: dof ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter }); if (dof) this.rt.depthTexture = new THREE.DepthTexture(w, h); this.mC.defines = { DOF: dof ? this.focus ? 2 : 1 : 0, NSAMP: [0, 7, 11, 16][level], AO: [0, 0, 9, 15][level], BLOOM: level ? 1 : 0, FXAA: level > 2 ? 0 : 1 }; this.mC.needsUpdate = true; }
     this.rt.setSize(w, h); const a = Math.max(16, w >> 2), c = Math.max(16, h >> 2); this.bright.setSize(a, c); this.mC.uniforms.pb.value.set(1 / a, 1 / c); this.mC.uniforms.px.value.set(1 / w, 1 / h); this.mB.uniforms.px.value.set(1 / w, 1 / h);
   }
   grade(g) { const u = this.mC.uniforms; u.lo.value.set(g.lo); u.hi.value.set(g.hi); u.lo.value.multiplyScalar(1 / Math.max(u.lo.value.r, u.lo.value.g, u.lo.value.b)); u.hi.value.multiplyScalar(1 / Math.max(u.hi.value.r, u.hi.value.g, u.hi.value.b)); u.sat.value = g.sat; u.amt.value = g.bloom; u.vig.value = g.vig; this.mB.uniforms.th.value = g.th; }

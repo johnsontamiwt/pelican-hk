@@ -41,6 +41,8 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled =
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, 0.1, 1000); scene.fog = new THREE.FogExp2('#ffffff', 0.005);
 const hemi = new THREE.HemisphereLight(), sun = new THREE.DirectionalLight(), rimA = new THREE.DirectionalLight('#fff', 0), rimB = new THREE.DirectionalLight('#fff', 0); sun.castShadow = true; scene.add(hemi, sun, sun.target, rimA, rimB);
 Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 10, bottom: -9, near: 1, far: 70 }); sun.shadow.normalBias = 0.03; sun.shadow.bias = -0.0005; sun.shadow.radius = 2; rimA.position.set(-3, 3, -5); rimB.position.set(5, 2.5, -3);
+// Three small lamps that travel with the rider on wet neon nights: cream in front, warm behind, cyan low down. Their short reach keeps them off the shops.
+const edge = new THREE.Group(), LAMPS = [['#ffead6', 5.6, 2.7, [1.18, 2.3, 1.39]], ['#ff702a', 12, 3.1, [-0.95, 2.3, -1.1]], ['#31caff', 5.5, 2.2, [0.75, 0.6, -1.5]]].map(([c, w, f, p]) => { const o = new THREE.PointLight(c, w, 3.9, 2); o.position.set(...p); o.userData = { w, f }; edge.add(o); return o; }); edge.visible = false; scene.add(edge);
 
 /* ---------- cast ---------- */
 const team = new THREE.Group(), fly = new Butterfly(), birds = {}; scene.add(team, fly.root); let bird = null, bike = null;
@@ -55,13 +57,13 @@ function settle(n = 80) { const t = S.time; for (let i = n; i > 0; i--) { S.time
 let W = null, sky = null, envRT = null; const L = { sky: null, fog: scene.fog, hemi, sun };
 function travel(id) {
   if (W) { dispose(W.root); dispose(W.ground.mesh); W.mirror?.dispose(); }
-  W = BUILD[id](); scene.add(W.root, W.ground.mesh); light(); W.traffic?.lanes.forEach((l, i) => { l.off = 24 + i * 22; }); S.dist = 12; for (const m of district(id).marks) seen[m.id] = false; applyQuality();
+  W = BUILD[id](); scene.add(W.root, W.ground.mesh); post.focus = !!W.focus; light(); W.traffic?.lanes.forEach((l, i) => { l.off = 24 + i * 22; }); S.dist = 12; for (const m of district(id).marks) seen[m.id] = false; applyQuality();
 }
 /** Sky, sun, haze and lit windows for the district's own hour, or for the one picked in the palette. */
 function light() {
-  if (sky) { dispose(sky); envRT.dispose(); } const t = TONES[S.pal.tone], K = t ? { ...t, sun: W.look.sun } : W.look, dir = V(...K.sun).normalize(), p = { ...K.sky, sun: dir }; W.tone = t ? S.pal.tone : null; W.neonK = K.neon; sky = L.sky = makeSky(p); scene.add(sky);
+  if (sky) { dispose(sky); envRT.dispose(); } const t = TONES[S.pal.tone], K = t ? { ...t, sun: W.look.sun } : W.look, dir = V(...K.sun).normalize(), p = { ...K.sky, sun: dir }; W.tone = t ? S.pal.tone : null; W.dark = !W.focus ? 0 : t ? { dawn: 0, dusk: 0.55, night: 1 }[S.pal.tone] : 1; W.ground.u.uNight.value = W.dark; W.neonK = K.neon; sky = L.sky = makeSky(p); scene.add(sky);
   scene.fog.color.set(K.fog[0]); scene.fog.density = K.fog[1]; hemi.color.set(K.hemi[0]); hemi.groundColor.set(K.hemi[1]); hemi.intensity = K.hemi[2]; sun.color.set(K.sunC); sun.intensity = K.sunI; sun.position.copy(dir).multiplyScalar(32).add(sun.target.position.set(0.5, 1, -2)); renderer.toneMappingExposure = K.exposure; post.grade(K.grade);
-  const M = W.mats; M.wall.emissiveIntensity = K.win; M.glow.color.setScalar(0.75 + 0.75 * K.lamp); W.mist.tint(new THREE.Color(K.fog[0]).lerp(new THREE.Color('#ffffff'), 0.3)); W.ground.u.uRake.value = W.night ? 0 : t && S.pal.tone === 'night' ? 0 : W.rake; for (const [m, o] of W.glows || []) m.opacity = o * Math.min(1, K.lamp); if (M.sign?.emissiveMap) M.sign.emissiveIntensity = 0.35 * K.lamp;
+  const M = W.mats; M.wall.emissiveIntensity = K.win; M.glow.color.setScalar(0.75 + 0.75 * K.lamp); M.paper?.color.setScalar(Math.min(1, K.lamp)); W.mist.tint(new THREE.Color(K.fog[0]).lerp(new THREE.Color('#ffffff'), 0.3)); W.ground.u.uRake.value = W.night ? 0 : t && S.pal.tone === 'night' ? 0 : W.rake; for (const [m, o] of W.glows || []) m.opacity = o * Math.min(1, K.lamp); if (M.sign?.emissiveMap) M.sign.emissiveIntensity = 0.35 * K.lamp;
   rimA.color.set(K.rim?.[0] || '#fff'); rimB.color.set(K.rim?.[1] || '#fff'); rimA.intensity = (K.rim?.[2] || 0); rimB.intensity = (K.rim?.[2] || 0) * 1.2;
   const s = new THREE.Scene(), k = makeSky({ ...p, stars: 0 }); k.material.toneMapped = false; s.add(k); const f = new THREE.Mesh(new THREE.CircleGeometry(380, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: K.bounce })); f.position.y = -6; s.add(f); const pm = new THREE.PMREMGenerator(renderer); envRT = pm.fromScene(s, 0.02, 0.1, 900); scene.environment = envRT.texture; scene.environmentIntensity = K.env; pm.dispose(); dispose(k); dispose(f);
 }
@@ -71,19 +73,23 @@ const VIEWS = {
   side: { az: 1.47, r: 4.9, y: 1.0, t: [0.14, 1.2], fov: 38, w: 2.45, wP: 2.02 }, rear: { az: 2.8, azP: 2.97, r: 4.5, y: 1.75, t: [0.3, 1.25], fov: 46, w: 1.75 },
   front: { az: 0.57, r: 4.5, y: 1.4, t: [0.08, 1.15], fov: 42, w: 1.95 }, menu: { az: 0.98, r: 4.7, y: 1.35, t: [0.1, 1.1], fov: 36, w: 2.1 },
 };
-const cam = { az: 1.3, r: 5.4, y: 1.5, tx: 0.2, ty: 1.15, fov: 36, w: 2.35, lm: 0, tall: 0, ox: 0, oy: 0 }, drag = { x: 0, y: 0, tx: 0, ty: 0, on: false }; let override = null;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cam = { glide: 0, az: 1.3, r: 5.4, y: 1.5, tx: 0.2, ty: 1.15, fov: 36, w: 2.35, lm: 0, tall: 0, ox: 0, oy: 0 }, drag = { x: 0, y: 0, tx: 0, ty: 0, on: false }; let override = null;
 function updateCamera(dt, snap) {
   const name = S.menu ? 'menu' : S.view, v = VIEWS[name], k = snap ? 1 : 1 - Math.exp(-2.6 * dt), asp = camera.aspect, portrait = smooth(1.15, 0.6, asp), iw = innerWidth, ih = innerHeight, low = smooth(540, 400, ih);
-  for (const [a, b] of [['az', lerp(v.az, v.azP ?? v.az, portrait)], ['r', v.r], ['y', v.y + (name === 'side' ? (W.cam.y - 1) : 0)], ['tx', v.t[0]], ['ty', v.t[1]], ['fov', v.fov], ['w', lerp(v.w, v.wP ?? v.w, portrait)]]) cam[a] = lerp(cam[a], b, k);
+  const caseBike = S.bike === 'vintage' && name === 'side';       // its chain case hides the far pedal from straight across, so the side camera stands 15° further forward (game/tools/sweep.mjs)
+  for (const [a, b] of [['az', lerp(v.az, v.azP ?? v.az, portrait) - (caseBike ? Math.PI / 12 * (1 - 0.6 * cam.lm) : 0)], ['r', v.r * (name === 'side' ? W.cam.close || 1 : 1)], ['y', v.y + (name === 'side' ? (W.cam.y - 1) : 0) + (caseBike ? 0.08 : 0)], ['tx', v.t[0]], ['ty', v.t[1]], ['fov', v.fov], ['w', lerp(v.w, v.wP ?? v.w, portrait)]]) cam[a] = lerp(cam[a], b, k);
   // Near a landmark the side camera eases back and tips up a little, so the place gets room in the picture.
   const n = name === 'side' ? nearMark(34) : null; cam.lm = lerp(cam.lm, n ? smooth(26, 10, Math.abs(n.x)) : 0, snap ? 1 : 1 - Math.exp(-1.3 * dt)); cam.tall = lerp(cam.tall, n ? smooth(26, 10, Math.abs(n.x)) * (n.m.tall || 0) : 0, snap ? 1 : 1 - Math.exp(-1.3 * dt));
   if (!drag.on) { drag.tx = damp(drag.tx, 0, 0.9, dt); drag.ty = damp(drag.ty, 0, 0.9, dt); } drag.x = damp(drag.x, drag.tx, 9, dt); drag.y = damp(drag.y, drag.ty, 9, dt);
   // Free part of the window: the start panel takes the left (or the bottom on a phone held upright).
-  const box = S.menu ? panel() : { l: 0, r: 0, t: low * 14, b: ih * (lerp(0.12, 0.2, low) * (1 - portrait) + (name === 'side' ? 0 : portrait * (0.17 + (name === 'rear' ? 0.1 : 0.04) * smooth(800, 730, ih)))) }, fw = iw - box.l - box.r, fh = ih - box.b - box.t; cam.ox = lerp(cam.ox, (box.r - box.l) / 2, k); cam.oy = lerp(cam.oy, (box.b - box.t) / 2, k);
+  const beside = playing && !S.menu && ih <= 520 && iw >= 560 ? 224 : 0, box = S.menu ? panel() : { l: rtl() ? beside : 0, r: rtl() ? 0 : beside, t: low * 14, b: ih * (lerp(0.12, 0.2, low) * (1 - portrait) + (name === 'side' ? 0 : portrait * (0.17 + (name === 'rear' ? 0.1 : 0.04) * smooth(800, 730, ih)))) }, fw = iw - box.l - box.r, fh = ih - box.b - box.t; cam.ox = lerp(cam.ox, (box.r - box.l) / 2, k); cam.oy = lerp(cam.oy, (box.b - box.t) / 2, k);
   const fov = cam.fov + portrait * (S.menu ? 2 : 11) + cam.tall * lerp(7, 13, portrait) * (S.menu ? 0 : 1), T = Math.tan(fov * Math.PI / 360), needW = cam.w / (2 * T * asp * (fw / iw)), needH = 2.25 / (2 * T * (fh / ih)), r = Math.min(Math.max(cam.r * (1 - 0.3 * portrait * cam.tall), needW, needH), S.menu ? 12 : 6.6) * (1 + 0.08 * low) * (1 + 0.28 * cam.lm * (1 - portrait * 0.6) + 0.14 * cam.tall * (1 - portrait));
   // Stand the wheels just above the controls (and the card, on a phone): the rest of the picture goes to the place, right up to its roof.
-  const keep = lerp(lerp(104, 72, low), playing ? 380 : 232, portrait), cy = clamp(cam.y + drag.y + portrait * 0.1, 0.35, 5), ground = cy + r * Math.tan(Math.atan((1 - 2 * keep / ih + 2 * cam.oy / ih) * T) - Math.atan(cy / (r - 0.1))), side = name === 'side', k2 = side ? Math.max(portrait, Math.min(1, cam.tall)) : 0, ease = lerp(cam.ty + 0.6 * cam.lm * (1 - portrait * 0.5), ground, k2), ty = side ? Math.min(ease, ground) : ease;
-  const az = cam.az + drag.x, br = S.paused ? 0 : 1; camera.position.set(cam.tx + Math.cos(az) * r, clamp(cam.y + drag.y + 0.014 * Math.sin(S.time * 1.3) * br + portrait * 0.1, 0.35, 5), Math.sin(az) * r);
+  const keep = lerp(lerp(104, 72, low), playing ? 400 : 232, portrait), cy = clamp(cam.y + drag.y + portrait * 0.1, 0.35, 5), ground = cy + r * Math.tan(Math.atan((1 - 2 * keep / ih + 2 * cam.oy / ih) * T) - Math.atan(cy / (r - 0.1))), side = name === 'side', k2 = side ? Math.max(portrait, Math.min(1, cam.tall)) : 0, ease = lerp(cam.ty + 0.6 * cam.lm * (1 - portrait * 0.5), ground, k2), ty = side ? Math.min(ease, ground) : ease;
+  // Tracking shot: riding side-on, the camera drifts a little ahead and behind, as if from another bicycle. It settles beside a landmark and under the player's own hand.
+  cam.glide = lerp(cam.glide, W.focus && name === 'side' && !calm && !drag.on && !S.paused ? 1 - cam.lm : 0, snap ? 1 : 1 - Math.exp(-1.3 * dt)); const gl = cam.glide * (1 - 0.5 * portrait), T2 = S.time;
+  const az = cam.az + drag.x + gl * (0.07 * Math.sin(T2 * 0.34) + 0.022 * Math.sin(T2 * 0.78)), br = S.paused ? 0 : 1; camera.position.set(cam.tx + Math.cos(az) * r, clamp(cam.y + drag.y + gl * 0.05 * Math.sin(T2 * 0.45 - 0.98) + 0.014 * Math.sin(S.time * 1.3) * br + portrait * 0.1, 0.35, 5), Math.sin(az) * r);
   camera.fov = fov; camera.lookAt(cam.tx, ty + 0.006 * Math.sin(S.time * 1.9) * br, 0); if (Math.abs(cam.ox) + Math.abs(cam.oy) > 0.5) camera.setViewOffset(iw, ih, cam.ox, cam.oy, iw, ih); else camera.clearViewOffset();
   if (override) { camera.clearViewOffset(); camera.position.fromArray(override.p); camera.fov = override.f || 36; camera.lookAt(...override.t); }
   camera.updateProjectionMatrix(); camera.updateMatrixWorld(); sky.position.copy(camera.position);
@@ -119,11 +125,14 @@ function badges(fresh) {
 /* ---------- quality: starts high, steps down only while that really makes frames faster ---------- */
 const Q = [{ dpr: 0.85, shadow: 1024, refl: 0 }, { dpr: 1, shadow: 1536, refl: 0.35 }, { dpr: 1.3, shadow: 2048, refl: 0.36 }, { dpr: 2, shadow: 4096, refl: 0.5 }];
 let level = opt.has('quality') ? clamp(+opt.get('quality') | 0, 0, 3) : matchMedia('(pointer: coarse)').matches ? 1 : 2, locked = opt.has('quality'), lastAvg = 0, born = 0, acc = 0, frames = 0;
-function applyQuality() { const q = Q[level]; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, q.dpr)); if (W?.mirror) W.mirror.on = q.refl > 0; if (sun.shadow.mapSize.x !== q.shadow) { sun.shadow.mapSize.set(q.shadow, q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; } resize(); born = performance.now(); acc = frames = 0; }
+function applyQuality() { const q = Q[level]; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, q.dpr)); if (W?.mirror) W.mirror.on = q.refl > 0; edge.visible = !!W?.focus && level > 0; if (sun.shadow.mapSize.x !== q.shadow) { sun.shadow.mapSize.set(q.shadow, q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; } resize(); born = performance.now(); acc = frames = 0; }
 function resize() { const w = innerWidth, h = innerHeight, d = renderer.getPixelRatio() * (Q[level].refl || 0.1); renderer.setSize(w, h, false); post.size(renderer.domElement.width, renderer.domElement.height, level); camera.aspect = w / h; W?.mirror?.size(w * d, h * d); }
 addEventListener('resize', () => { resize(); if (W && bike) updateCamera(0, true); });
 function tune(avg) { if (lastAvg && avg > lastAvg * 0.94) { level++; locked = true; } else if (avg > 1 / 54 && level > 0) { lastAvg = avg; level--; } else { lastAvg = 0; return; } applyQuality(); }
-function draw() { renderer.info.reset(); W.mirror?.render(renderer, scene, camera, W.hide); post.render(scene, camera); }
+function mood() { // what the district's own weather needs each frame
+  if (!W.focus) return; for (const o of LAMPS) o.intensity = o.userData.w * lerp(0.25, 1, W.dark) * (1 + 0.12 * Math.sin(S.time * o.userData.f)); edge.position.z = team.position.z; const u = post.mC.uniforms; u.subject.value = camera.position.distanceTo(aim.set(0.1, 1, team.position.z)); u.night.value = W.dark; u.reveal.value = S.menu ? 0 : cam.lm; u.lens.value = 2 * Math.tan(camera.fov * Math.PI / 360);
+}
+const aim = V(); function draw() { mood(); renderer.info.reset(); W.mirror?.render(renderer, scene, camera, W.hide); post.render(scene, camera); }
 
 /* ---------- start screen ---------- */
 const sound = new Sound(S), GROUPS = { district: ['#pd', DISTRICTS.map((d) => ({ id: d.id, c: { central: '#1f6b4f', ytm: '#8a2464', shatin: '#2b6f93' }[d.id] }))], rider: ['#pr', ROSTER.map((r) => ({ id: r.id, c: r.color, k: r.id === 'ou' || r.id === 'mui' ? '#1d2a33' : '#fff' }))], bike: ['#pb', BIKES.map((b) => ({ id: b.id, c: '#23303a' }))] };
@@ -153,7 +162,7 @@ function setLang(id) {
   const l = i18n.use(id), root = document.documentElement; root.lang = l.tag; root.dir = l.dir; document.title = t('app.title'); $('#lang').value = l.code; $('#over').textContent = t('app.small'); $('#over').lang = /[\u3400-\u9fff]/.test(t('app.small')) ? 'zh-Hant-HK' : 'en';
   $$('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); }); $$('[data-a]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.a))); $$('[data-p]').forEach((e) => { e.placeholder = t(e.dataset.p); }); $$('.stamp span').forEach((e, i) => { e.textContent = t(i ? 'hud.stampBottom' : 'hud.stampTop'); });
   for (const [key, [sel]] of Object.entries(GROUPS)) $$(sel + ' .opt').forEach((b) => { b.querySelector('b').textContent = tn(key, b.dataset.id); b.querySelector('small').textContent = ts(key, b.dataset.id); });
-  $('#card').classList.remove('show'); setPaused(S.paused); marks(); palette(); syncSpeed(); soundUI(); if (W) hud();
+  $('#card').classList.remove('show'); setPaused(S.paused); marks(); palette(); syncSpeed(); soundUI(); note(); arm(false); if (W) hud();
 }
 
 /* ---------- palette ---------- */
@@ -174,21 +183,22 @@ function setPal(p) {
 $('#sets').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setPal({ ...blank(), ...PRESETS[b.dataset.set] }); }); $('#tones').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setPal({ tone: b.dataset.tone }); });
 $('#cols').addEventListener('input', (e) => setPal({ [e.target.dataset.col]: e.target.value })); $('#cols').addEventListener('click', (e) => { const b = e.target.closest('[data-undo]'); if (b) setPal({ [b.dataset.undo]: null }); }); $('#palundo').addEventListener('click', () => setPal(blank())); $('#warn button').addEventListener('click', () => { const d = drift(S.pal, S.rider); if (d) setPal({ [d.key]: null }); });
 $('#copy').addEventListener('click', async () => { const i = $('#code'); let ok = false; try { await navigator.clipboard.writeText(i.value); ok = true; } catch { i.select(); ok = document.execCommand('copy'); } if (ok) { $('#copy').textContent = t('palette.copied'); setTimeout(() => { $('#copy').textContent = t('palette.copy'); }, 1600); } });
-$('#apply').addEventListener('click', () => { const p = decode($('#paste').value); $('#codemsg').textContent = p ? t('palette.codeOk') : t('palette.codeBad') + encode(clean(PRESETS.coast)); $('#codemsg').classList.toggle('bad', !p); if (p) { setPal(p); $('#paste').value = ''; } }); $('#paste').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#apply').click(); });
+let noted = null; function note(k = noted) { noted = k; const bad = k === 'bad'; $('#codemsg').textContent = !k ? '' : bad ? t('palette.codeBad') + encode(clean(PRESETS.coast)) : t('palette.codeOk'); $('#codemsg').classList.toggle('bad', bad); }   // kept as a key, so a change of language redraws it
+$('#apply').addEventListener('click', () => { const p = decode($('#paste').value); note(p ? 'ok' : 'bad'); if (p) { setPal(p); $('#paste').value = ''; } }); $('#paste').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#apply').click(); });
 
 /* ---------- sound ---------- */
 $('#bgm').innerHTML = BGM.map((k) => `<button role="radio" data-bgm="${k}"></button>`).join(''); $('#fx').innerHTML = FX.map((k) => `<button role="switch" data-fx="${k}"><span></span><i></i></button>`).join(''); sound.onstate = soundUI; let lastSong = S.bgm === 'none' || S.bgm === 'yt' ? 'coast' : S.bgm;
 function soundUI() {
   $$('[data-bgm]').forEach((b) => { const on = b.dataset.bgm === S.bgm; b.textContent = t('sound.bgm.' + b.dataset.bgm); b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }); $$('[data-fx]').forEach((b) => { b.firstChild.textContent = t('sound.fx.' + b.dataset.fx); b.setAttribute('aria-checked', S.fx[b.dataset.fx]); });
-  const any = (S.bgm !== 'none' && (S.bgm !== 'yt' || playing)) || FX.some((k) => S.fx[k]), need = (S.bgm === 'coast' || S.bgm === 'wind' || FX.some((k) => S.fx[k])) && !sound.live; $('#snd').classList.toggle('lit', any); $('#sndmsg').textContent = need ? t('sound.tap') : sound.busy ? t('sound.making') : '';
-  $('#ytbox').hidden = S.bgm !== 'yt'; $('#ytgo').textContent = t(playing ? 'sound.ytStop' : 'sound.ytPlay'); if (document.activeElement !== $('#yt')) $('#yt').value = S.yt; if (!$('#ytmsg').classList.contains('bad')) $('#ytmsg').textContent = t('sound.ytNote') + (location.protocol === 'file:' ? ' ' + t('sound.ytFile') : '');
+  const any = (S.bgm !== 'none' && (S.bgm !== 'yt' || playing)) || FX.some((k) => S.fx[k]), need = (S.bgm === 'coast' || S.bgm === 'wind' || FX.some((k) => S.fx[k])) && !sound.live; $('#snd').classList.toggle('lit', any); $('#sndmsg').textContent = need && mute ? t('sound.noAudio') : need ? t('sound.tap') : sound.busy ? t('sound.making') : '';
+  $('#ytbox').hidden = S.bgm !== 'yt'; $('#ytgo').textContent = t(playing ? 'sound.ytStop' : 'sound.ytPlay'); if (document.activeElement !== $('#yt')) $('#yt').value = S.yt; $('#ytmsg').textContent = $('#ytmsg').classList.contains('bad') ? t('sound.ytBad') : t('sound.ytNote') + (location.protocol === 'file:' ? ' ' + t('sound.ytFile') : '');
 }
-let playing = null;
-function setBgm(k) { if (S.bgm === 'yt' && k !== 'yt') youtube(null); S.bgm = k; if (k === 'coast' || k === 'wind') lastSong = k; persist(); if (k !== 'none' && k !== 'yt' && !sound.wake()) $('#sndmsg').textContent = t('sound.noAudio'); sound.music(); soundUI(); }
+let playing = null, mute = false;
+function setBgm(k) { if (S.bgm === 'yt' && k !== 'yt') youtube(null); S.bgm = k; if (k === 'coast' || k === 'wind') lastSong = k; persist(); mute = k !== 'none' && k !== 'yt' && !sound.wake(); sound.music(); soundUI(); }
 /** The YouTube player is only created after someone presses Play, and removed on Stop. */
 function youtube(id) { playing = id; const f = $('#frame'); f.textContent = ''; $('#player').hidden = !id; document.body.classList.toggle('yt', !!id); if (id) { const i = document.createElement('iframe'); i.title = 'YouTube'; i.allow = 'autoplay; encrypted-media; picture-in-picture'; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.src = embed(id); f.append(i); $('#ytopen').href = 'https://www.youtube.com/playlist?list=' + id; } soundUI(); }
 $('#bgm').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setBgm(b.dataset.bgm); }); arrows($('#bgm'), 'button', (b) => setBgm(b.dataset.bgm)); $('#fx').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.fx[b.dataset.fx] = !S.fx[b.dataset.fx]; persist(); if (S.fx[b.dataset.fx]) sound.wake(); soundUI(); });
-$('#yt').addEventListener('input', (e) => { S.yt = e.target.value.trim(); $('#ytmsg').classList.remove('bad'); persist(); }); $('#ytgo').addEventListener('click', () => { const id = playing ? null : playlist(S.yt), bad = !playing && !id; $('#ytmsg').classList.toggle('bad', bad); youtube(id); if (bad) $('#ytmsg').textContent = t('sound.ytBad'); }); $('#yt').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !playing) $('#ytgo').click(); }); $('#ytx').addEventListener('click', () => youtube(null));
+$('#yt').addEventListener('input', (e) => { S.yt = e.target.value.trim(); $('#ytmsg').classList.remove('bad'); persist(); soundUI(); }); $('#ytgo').addEventListener('click', () => { const id = playing ? null : playlist(S.yt), bad = !playing && !id; $('#ytmsg').classList.toggle('bad', bad); youtube(id); }); $('#yt').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !playing) $('#ytgo').click(); }); $('#ytx').addEventListener('click', () => youtube(null));
 function popSound(on) { $('#pop').hidden = !on; $('#snd').setAttribute('aria-expanded', on); if (on) $('#card').classList.remove('show'); }
 $('#snd').addEventListener('click', () => popSound($('#pop').hidden)); $('#popx').addEventListener('click', () => { popSound(false); $('#snd').focus(); });
 // Remembered music and sounds start at the first tap or key, as browsers require. YouTube always waits for its own button.

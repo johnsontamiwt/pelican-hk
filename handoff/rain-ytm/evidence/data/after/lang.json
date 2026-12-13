@@ -1,0 +1,129 @@
+{
+ "page": "final/index.html",
+ "sha256": "337a41473d3919e2819c0b106490e1e3b1a81d07def9b2ddb6d42e97b2069868",
+ "passed": "20/20",
+ "timeout": true,
+ "confirm": true,
+ "rows": [
+  {
+   "from": "zh-Hant",
+   "to": "zh-Hans",
+   "ms": 85,
+   "bads": []
+  },
+  {
+   "from": "zh-Hant",
+   "to": "ja",
+   "ms": 116,
+   "bads": []
+  },
+  {
+   "from": "zh-Hant",
+   "to": "en",
+   "ms": 98,
+   "bads": []
+  },
+  {
+   "from": "zh-Hant",
+   "to": "de",
+   "ms": 65,
+   "bads": []
+  },
+  {
+   "from": "zh-Hans",
+   "to": "zh-Hant",
+   "ms": 48,
+   "bads": []
+  },
+  {
+   "from": "zh-Hans",
+   "to": "ja",
+   "ms": 51,
+   "bads": []
+  },
+  {
+   "from": "zh-Hans",
+   "to": "en",
+   "ms": 65,
+   "bads": []
+  },
+  {
+   "from": "zh-Hans",
+   "to": "de",
+   "ms": 65,
+   "bads": []
+  },
+  {
+   "from": "ja",
+   "to": "zh-Hant",
+   "ms": 50,
+   "bads": []
+  },
+  {
+   "from": "ja",
+   "to": "zh-Hans",
+   "ms": 51,
+   "bads": []
+  },
+  {
+   "from": "ja",
+   "to": "en",
+   "ms": 49,
+   "bads": []
+  },
+  {
+   "from": "ja",
+   "to": "de",
+   "ms": 65,
+   "bads": []
+  },
+  {
+   "from": "en",
+   "to": "zh-Hant",
+   "ms": 47,
+   "bads": []
+  },
+  {
+   "from": "en",
+   "to": "zh-Hans",
+   "ms": 50,
+   "bads": []
+  },
+  {
+   "from": "en",
+   "to": "ja",
+   "ms": 50,
+   "bads": []
+  },
+  {
+   "from": "en",
+   "to": "de",
+   "ms": 50,
+   "bads": []
+  },
+  {
+   "from": "de",
+   "to": "zh-Hant",
+   "ms": 61,
+   "bads": []
+  },
+  {
+   "from": "de",
+   "to": "zh-Hans",
+   "ms": 50,
+   "bads": []
+  },
+  {
+   "from": "de",
+   "to": "ja",
+   "ms": 65,
+   "bads": []
+  },
+  {
+   "from": "de",
+   "to": "en",
+   "ms": 50,
+   "bads": []
+  }
+ ]
+}

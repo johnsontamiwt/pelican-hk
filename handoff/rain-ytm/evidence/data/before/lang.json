@@ -1,0 +1,265 @@
+{
+ "page": "base/index.html",
+ "sha256": "b9e879e755b628d5c7aff479eeeb2e21f13134c4bb2f4022077a236eab91cdff",
+ "passed": "0/20",
+ "timeout": true,
+ "confirm": true,
+ "rows": [
+  {
+   "from": "zh-Hant",
+   "to": "zh-Hans",
+   "ms": 263,
+   "bads": [
+    "轉語後個掣仍然待確認（重置偏好）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "zh-Hant",
+   "to": "ja",
+   "ms": 291,
+   "bads": [
+    "轉語後個掣仍然待確認（設定をリセット）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "zh-Hant",
+   "to": "en",
+   "ms": 271,
+   "bads": [
+    "轉語後個掣仍然待確認（Reset preferences）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "zh-Hant",
+   "to": "de",
+   "ms": 242,
+   "bads": [
+    "轉語後個掣仍然待確認（Einstellungen zurücksetzen）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "zh-Hans",
+   "to": "zh-Hant",
+   "ms": 250,
+   "bads": [
+    "轉語後個掣仍然待確認（重設偏好）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認"
+   ]
+  },
+  {
+   "from": "zh-Hans",
+   "to": "ja",
+   "ms": 250,
+   "bads": [
+    "轉語後個掣仍然待確認（設定をリセット）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "zh-Hans",
+   "to": "en",
+   "ms": 237,
+   "bads": [
+    "轉語後個掣仍然待確認（Reset preferences）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "zh-Hans",
+   "to": "de",
+   "ms": 244,
+   "bads": [
+    "轉語後個掣仍然待確認（Einstellungen zurücksetzen）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "ja",
+   "to": "zh-Hant",
+   "ms": 227,
+   "bads": [
+    "轉語後個掣仍然待確認（重設偏好）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認"
+   ]
+  },
+  {
+   "from": "ja",
+   "to": "zh-Hans",
+   "ms": 242,
+   "bads": [
+    "轉語後個掣仍然待確認（重置偏好）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "ja",
+   "to": "en",
+   "ms": 246,
+   "bads": [
+    "轉語後個掣仍然待確認（Reset preferences）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "ja",
+   "to": "de",
+   "ms": 246,
+   "bads": [
+    "轉語後個掣仍然待確認（Einstellungen zurücksetzen）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "en",
+   "to": "zh-Hant",
+   "ms": 227,
+   "bads": [
+    "轉語後個掣仍然待確認（重設偏好）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認"
+   ]
+  },
+  {
+   "from": "en",
+   "to": "zh-Hans",
+   "ms": 242,
+   "bads": [
+    "轉語後個掣仍然待確認（重置偏好）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "en",
+   "to": "ja",
+   "ms": 232,
+   "bads": [
+    "轉語後個掣仍然待確認（設定をリセット）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "en",
+   "to": "de",
+   "ms": 239,
+   "bads": [
+    "轉語後個掣仍然待確認（Einstellungen zurücksetzen）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "de",
+   "to": "zh-Hant",
+   "ms": 224,
+   "bads": [
+    "轉語後個掣仍然待確認（重設偏好）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認"
+   ]
+  },
+  {
+   "from": "de",
+   "to": "zh-Hans",
+   "ms": 240,
+   "bads": [
+    "轉語後個掣仍然待確認（重置偏好）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "de",
+   "to": "ja",
+   "ms": 247,
+   "bads": [
+    "轉語後個掣仍然待確認（設定をリセット）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  },
+  {
+   "from": "de",
+   "to": "en",
+   "ms": 242,
+   "bads": [
+    "轉語後個掣仍然待確認（Reset preferences）",
+    "色碼訊息留低舊語言",
+    "歌單訊息留低舊語言",
+    "轉語後一撳就重設咗：central|tong|road|side|16|none||false|false|HK1-O-0-0-0-0|ferris,clock,slab,neon,chekung",
+    "再撳一次冇要求確認",
+    "語言變咗"
+   ]
+  }
+ ]
+}
