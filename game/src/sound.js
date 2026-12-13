@@ -3,7 +3,7 @@
 import { render } from './music.js';
 export const BGM = ['none', 'coast', 'wind', 'yt'], FX = ['wind', 'pedal', 'chain', 'street'];
 export class Sound {
-  constructor(S) { this.S = S; this.A = null; this.next = this.amb = 0; this.tramX = 99; this.half = null; this.song = null; this.want = null; this.onstate = () => {}; }
+  constructor(S) { this.S = S; this.A = null; this.next = this.amb = 0; this.tramX = 99; this.half = null; this.song = null; this.songs = new Set(); this.cuts = new Map(); this.turn = 0; this.want = null; this.onstate = () => {}; }
   get live() { return this.A?.state === 'running'; }
   /** Browsers only allow sound after a tap or key press, so this is called from those. */
   wake() {
@@ -14,12 +14,16 @@ export class Sound {
       this.wind = mk('lowpass', 420, 0.5); this.gust = mk('bandpass', 900, 0.8); this.crowd = mk('bandpass', 480, 1.2); this.purr = mk('bandpass', 2700, 2.4); A.onstatechange = () => this.onstate(); A.resume(); return true;
     } catch { this.A = null; return false; }
   }
-  /** Keeps the right song playing. Safe to call as often as you like. */
+  /** Keeps the right song playing. Safe to call as often as you like. Each change takes a new number; work that comes back late finds its number is old and leaves everything alone. */
   async music() {
-    const { S } = this, id = S.bgm === 'coast' ? S.district : S.bgm === 'wind' ? 'wind' : null; if (this.want === id) return; this.want = id; this.stopSong(); if (!id || !this.A) { if (id) this.want = null; return; }
-    this.busy = true; this.onstate(); try { const b = await render(id); if (this.want !== id) return; const { A } = this, s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.loop = true; s.connect(g).connect(this.mus); g.gain.setValueAtTime(0, A.currentTime); g.gain.linearRampToValueAtTime(1, A.currentTime + 1.2); s.start(); this.song = { s, g, id }; } catch (e) { console.warn(e); this.want = null; } finally { if (this.want === id || !this.want) this.busy = false; this.onstate(); }
+    const { S } = this, id = S.bgm === 'coast' ? S.district : S.bgm === 'wind' ? 'wind' : null; if (this.want === id) return; const turn = ++this.turn; this.want = id; this.stopSongs(); if (!id || !this.A) { this.want = null; this.busy = false; this.onstate(); return; }
+    this.busy = true; this.onstate(); try { const b = await this.cut(id); if (turn !== this.turn) return; const { A } = this, s = A.createBufferSource(), g = A.createGain(), song = { s, g, id }; s.buffer = b; s.loop = true; s.connect(g).connect(this.mus); g.gain.setValueAtTime(0, A.currentTime); g.gain.linearRampToValueAtTime(1, A.currentTime + 1.2); s.onended = () => { this.songs.delete(song); s.disconnect(); g.disconnect(); }; s.start(); this.songs.add(song); this.song = song; }
+    catch (e) { console.warn(e); if (turn === this.turn) this.want = null; } finally { if (turn === this.turn) { this.busy = false; this.onstate(); } }
   }
-  stopSong() { if (!this.song) return; const { s, g } = this.song, t = this.A.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, 0.15); s.stop(t + 0.9); this.song = null; }
+  /** One finished loop per song, the last two kept, so going back to a song starts at once. A failed one is forgotten and can be tried again. */
+  cut(id) { const c = this.cuts, p = c.get(id) || render(id); c.delete(id); c.set(id, p); p.catch(() => { if (c.get(id) === p) c.delete(id); }); while (c.size > 2) c.delete(c.keys().next().value); return p; }
+  /** Fades out and stops every song that is still sounding, not just the newest. Sound effects have their own path and carry on. */
+  stopSongs() { for (const song of this.songs) { if (song.off) continue; song.off = true; const { s, g } = song, t = this.A.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, 0.15); s.stop(t + 0.9); } this.song = null; }
   tone(f, t, len, vol, type = 'sine', to = f) { const { A } = this, o = A.createOscillator(), g = A.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to !== f) o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0003, t + len); o.connect(g).connect(this.out); o.start(t); o.stop(t + len + 0.02); }
   tick(t, f, q, vol, len) { const { A } = this, s = A.createBufferSource(), b = A.createBiquadFilter(), e = A.createGain(); s.buffer = this.n; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; e.gain.setValueAtTime(vol, t); e.gain.exponentialRampToValueAtTime(0.0005, t + len); s.connect(b).connect(e).connect(this.out); s.start(t, Math.random()); s.stop(t + len + 0.01); }
   ding(t) { for (const d of [0, 0.24]) { this.tone(1480, t + d, 0.7, 0.09); this.tone(2960, t + d, 0.35, 0.035); } }
