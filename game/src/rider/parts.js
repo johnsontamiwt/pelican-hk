@@ -5,9 +5,9 @@ import { THIGH, SHIN } from './anatomy.js';
 import { drape, slope } from './hold.js';
 export const C = (h) => new THREE.Color(h);
 
-export function featherMaterial(extra = {}, down = false) {
+export function featherMaterial(extra = {}, down = false, rim = 0.2) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, envMapIntensity: 0.75, ...extra });
-  m.customProgramCacheKey = () => 'feather' + down;
+  m.customProgramCacheKey = () => 'feather' + down + rim;
   m.onBeforeCompile = (s) => {
     if (down) {                                                    // soft streaks in rest-pose space, so they travel with the skin
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRest;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
@@ -20,7 +20,7 @@ export function featherMaterial(extra = {}, down = false) {
     }
     s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `
       float fz = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
-      outgoingLight += diffuseColor.rgb * vec3(1.0, .93, .82) * pow(fz, 2.6) * .2;
+      outgoingLight += diffuseColor.rgb * vec3(1.0, .93, .82) * pow(fz, 2.6) * ${rim.toFixed(3)};
       #include <opaque_fragment>`);
   };
   return m;
@@ -112,14 +112,14 @@ export function tipGeometry(kind, shape, pl, k = 1) {
 }
 
 /* ---------- bill and pouch ---------- */
-export function bill({ bill: [bl, bw, bp], head: hd }, col) {
+export function bill({ bill: [bl, bw, bp], head: hd, smile }, col) {
   const BL = 0.64 * bl, W0 = keys([[0, 0.068 * hd / bw], [0.22, 0.054], [0.55, 0.043], [0.84, 0.055], [0.95, 0.044], [1, 0.016]]), billW = (t) => W0(t) * bw, HI = C(col.hi), MID = C(col.mid), LO = C(col.lo), PO = C(col.pouch), PL = C(col.pouchLo);
   const up = new Parts(), hi = keys([[0, 0.066 * hd], [0.2, 0.042 * bw], [0.5, 0.023 * bw], [0.85, 0.017 * bw], [1, 0.01]]);
   up.add(surface((u, v, p) => {
     const U = u * 1.08 - 0.08, t = clamp(U), a = v * Math.PI * 2, s = Math.sin(a), c = Math.cos(a), w = billW(t) * (u < 1 ? 1 : 0.02), ridge = Math.exp(-c * c * 7) * 0.3 + 0.7;
     p.set(U * BL, s > 0 ? hi(t) * s * ridge : 0.0085 * s, w * Math.sign(c) * Math.pow(Math.abs(c), 0.72)); p.y -= 0.012 * t * t;
   }, 44, 28, { wrap: true, color: (u, v, c) => { const s = Math.sin(v * Math.PI * 2), k = Math.cos(v * Math.PI * 2); c.copy(MID).lerp(HI, clamp(s) * 0.8 * (1 - u * 0.5)).lerp(LO, smooth(0.72, 1, u) * 0.65); if (s > 0 && Math.abs(Math.abs(k) - 0.5) < 0.09) c.lerp(LO, 0.5); } }));
-  up.add(taperTube([V(BL * 0.93, 0.004, 0), V(BL * 0.985, 0.003, 0), V(BL * 1.015, -0.012, 0), V(BL * 1.012, -0.034, 0)], keys([[0, 0.009], [0.5, 0.013], [1, 0.003]]), 12, 10), LO.clone().multiplyScalar(0.92));
+  up.add(taperTube([V(BL * 0.93, 0.004, 0), V(BL * 0.985, 0.003, 0), V(BL * 1.015, -0.012, 0), V(BL * 1.012, -0.034, 0)], keys([[0, 0.009], [0.5, 0.013], [1, 0.003]]), 12, 10).scale(1, 1, smile ? 1.75 : 1), LO.clone().multiplyScalar(0.92));
   for (const s of [-1, 1]) up.add(new THREE.SphereGeometry(1, 8, 6), LO.clone().multiplyScalar(0.75), at(BL * 0.15, 0.037 * hd, 0.026 * s * bw, 0, 0, -0.12, 0.013, 0.0035, 0.003));
   const lower = surface((u, v, p) => {
     const a = v * Math.PI * 2, s = Math.sin(a), c = Math.cos(a); p.set(lerp(-0.06, 0.965, u) * BL, (0.0125 - 0.005 * u) * s - 0.012 * u * u - 0.002, billW(clamp(u * 0.965)) * 0.93 * (u < 1 ? 1 : 0.05) * Math.sign(c) * Math.pow(Math.abs(c), 0.6));
@@ -132,8 +132,9 @@ export function bill({ bill: [bl, bw, bp], head: hd }, col) {
     p.set(t * BL + 0.026 * s * s * smooth(0, 0.3, u) * smooth(0.9, 0.45, u), -d * (1 + 0.012 * pleat * soft) - 0.007 - 0.012 * t * t, w * Math.sign(c) * Math.pow(Math.abs(c), 0.78) * (1 + 0.02 * pleat * soft));
   }, 52, 56, { flip: true, color: (u, v, c) => {
     const s = Math.sin(Math.PI * v), pleat = Math.sin(v * 50 + 1.2 * Math.sin(u * 5));
-    c.copy(PL).lerp(PO, smooth(0.15, 0.7, s)).lerp(PO.clone().lerp(C('#ffe6b8'), 0.4), 0.45 * smooth(0.72, 1, s) * smooth(0.75, 0.35, u)).lerp(MID, smooth(0.66, 1, u) * 0.5).lerp(LO, 0.55 * smooth(0.34, 0.1, s)).multiplyScalar(0.95 + 0.05 * pleat * smooth(0.1, 0.5, s));
+    c.copy(PL).lerp(PO, smooth(0.15, 0.7, s)).lerp(PO.clone().lerp(C('#ffe6b8'), 0.4), 0.45 * smooth(0.72, 1, s) * smooth(0.75, 0.35, u)).lerp(MID, smooth(0.66, 1, u) * 0.5).lerp(LO, 0.55 * smooth(0.34, 0.1, s)).multiplyScalar(smile ? 0.965 + 0.035 * pleat * smooth(0.1, 0.5, s) : 0.95 + 0.05 * pleat * smooth(0.1, 0.5, s));
   } });
+  if (smile) for (const s of [-1, 1]) up.add(taperTube(Array.from({ length: 24 }, (_, i) => { const t = i / 23 * 0.925; return V(t * BL, -0.008 - 0.012 * t * t + 0.012 * Math.exp(-t * 15), s * billW(t) * (0.977 - 0.1 * smooth(0.8, 0.925, t))); }), (t) => 0.0056 - 0.0046 * t, 40, 7), '#9e3918');      // mouth line, turned up at the cheek
   return { upper: up.geometry(), lower, pouch };
 }
 

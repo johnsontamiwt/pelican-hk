@@ -1,4 +1,5 @@
 // 角色造型參數。game/src/rider/pelican.js 按呢份表砌出每隻塘鵝，加新角色只需要加一項。tint 係預設配件色，玩家可以用調色盤改。
+// 只有 George 用到嘅：droop 嘴向下斜幾多、smile 嘴邊一條笑線、pupil 瞳孔大細、blush 面紅濃度、rim 羽毛邊光、lit 喉囊透光；其他角色留空就係原本樣。
 // 長度單位係米；shape 入面嘅數係「對比阿塘」嘅倍數，所以阿塘全部係 1。
 export const ROSTER = [
   {
@@ -43,12 +44,12 @@ export const ROSTER = [
   },
   {
     id: 'george', name: 'George', role: '海邊朋友', bike: 'vintage', color: '#1c7fa6',
-    line: '喺海邊大嘅塘鵝，踩復古車探阿塘。', gear: '紅帽紅頸巾・太陽眼鏡・海藍背囊', tape: '#f4e7c8', stripe: '#1c7fa6', tails: [[0.42, 0.105, 1], [0.34, 0.1, -1]],
+    line: '喺海邊大嘅塘鵝，踩復古車探阿塘。', gear: '紅帽紅頸巾・太陽眼鏡・海藍背囊', tape: '#f4e7c8', stripe: '#028ac0', tails: [[0.656, 0.122, 1], [0.493, 0.114, -1]],
     scale: 0.97,
-    shape: { girth: [1.1, 1.0, 1.1], chest: 1.05, neck: [0.72, 0.74, 1.42], head: 1.2, bill: [0.86, 1.2, 1.12], eye: 1.5, sclera: 1, thigh: 1.05, knee: 0.16 },
+    shape: { girth: [1.1, 1.0, 1.1], chest: 1.05, neck: [0.72, 0.74, 1.42], head: 1.435, bill: [0.915, 1.345, 1.266], droop: 0.126, smile: 1, eye: 1.79, pupil: 0.0193, sclera: 1, blush: 0.91, rim: 0.43, lit: 1, thigh: 1.05, knee: 0.16 },
     plumage: { cream: '#fbf3e2', belly: '#fffaf0', back: '#ecdfc6', patch: '#fbe3b4', quill: '#1d2f4d', skin: '#fbe6c2', blush: '#f2935e' },
     bill: { hi: '#fbb62f', mid: '#f6921e', lo: '#cf4520', pouch: '#ff9a3a', pouchLo: '#f27a1e' },
-    tint: { hat: '#d7322c', wrap: '#d7322c' },
+    tint: { hat: '#e62b20', wrap: '#e62b20' },
     wear: ['cap', 'scarf', 'shades', 'pack'],
   },
 ];
