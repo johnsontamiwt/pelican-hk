@@ -45,4 +45,24 @@ if (on('player')) {
   note('player', { blocked: Object.fromEntries(Object.keys(show).map((k) => [k, `${bad(k).length}/35`])), stream: '離線 iframe，只驗版面；真實 YouTube 串流未測', rows });
 }
 
+/* ---------- 2. 轉語唔可以留低待確認狀態或者舊語言 ---------- */
+if (on('lang')) {
+  console.log('\nP1-2 撳一次重設之後轉語：20 個方向'); const rows = [], snap = () => { const S = PELICAN.S; return [S.district, S.rider, S.bike, S.view, S.kmh, S.bgm, S.yt, S.fx.wind, S.fx.street, PELICAN.encode(S.pal), [...S.got].join()].join('|'); };
+  const p = await open(1280, 720, { touch: false }), state = () => p.evaluate(snap), pick = (l) => p.selectOption('#lang', l), btn = () => p.evaluate(() => ({ text: document.querySelector('#reset').textContent, hot: document.querySelector('#reset').classList.contains('hot') }));
+  const dress = () => p.evaluate(() => { const S = PELICAN.S; Object.assign(S, { kmh: 23, view: 'rear' }); ['ferris', 'clock'].forEach((k) => S.got.add(k)); for (const d of ['central', 'ytm', 'shatin']) S.got.add(PELICAN.district(d).marks[0].id); PELICAN.set({ rider: 'george', bike: 'vintage' }); PELICAN.setPal({ frame: '#e8dcc0', accent: '#1c8fa6' }); S.fx.street = true; });
+  for (const from of LANGS) for (const to of LANGS) if (from !== to) {
+    await dress(); await pick(from); await p.click('#tb-pal'); await p.fill('#paste', '亂嚟'); await p.click('#apply'); await p.click('#tb-snd'); await p.click('[data-bgm=yt]'); await p.fill('#yt', 'https://example.com/x'); await p.click('#ytgo');
+    const A = words[from], Z = words[to], bads = [], was = await state(), m0 = await p.evaluate(() => [document.querySelector('#codemsg').textContent, document.querySelector('#ytmsg').textContent]); if (!m0[0].startsWith(A.palette.codeBad) || m0[1] !== A.sound.ytBad) bads.push('測試前提唔成立 ' + m0);
+    await p.click('#tb-pal'); await p.click('#reset'); if ((await btn()).text !== A.settings.resetSure) bads.push('第一撳冇要求確認'); const t0 = Date.now(); await pick(to);
+    const b1 = await btn(), m1 = await p.evaluate(() => [document.querySelector('#codemsg').textContent, document.querySelector('#ytmsg').textContent]); if (b1.text !== Z.settings.reset || b1.hot) bads.push(`轉語後個掣仍然待確認（${b1.text}）`); if (m1[0] && !m1[0].startsWith(Z.palette.codeBad)) bads.push('色碼訊息留低舊語言'); if (m1[1] && m1[1] !== Z.sound.ytBad && !m1[1].startsWith(Z.sound.ytNote)) bads.push('歌單訊息留低舊語言');
+    await p.click('#reset'); const ms = Date.now() - t0, b2 = await btn(), now = await state(); if (ms > 3800) bads.push('測試太慢，過咗 4 秒'); if (now !== was) bads.push('轉語後一撳就重設咗：' + now); if (b2.text !== Z.settings.resetSure || !b2.hot) bads.push('再撳一次冇要求確認'); if (await p.evaluate(() => document.documentElement.lang) !== Z.$meta.tag) bads.push('語言變咗');
+    rows.push({ from, to, ms, bads }); await p.evaluate(() => PELICAN.setTab('pick'));
+  }
+  const bad = rows.filter((r) => r.bads.length); console.log(`  通過 ${rows.length - bad.length}/${rows.length}`); for (const r of bad.slice(0, 5)) console.log(`    ${r.from}→${r.to}：${r.bads.join('；')}`); ok(rows.length === 20 && !bad.length, `轉語重設 ${bad.length}/20 個方向出錯`);
+  /* 成功訊息都要跟住轉；逾時要取消；正常兩撳要做到 */
+  await pick('ja'); await p.click('#tb-pal'); await p.fill('#paste', 'HK1-D-E8DCC0-1C8FA6-0-0'); await p.click('#apply'); await pick('en'); const good = await p.textContent('#codemsg'); ok(!good || good === words.en.palette.codeOk, '色碼成功訊息留低舊語言：' + good);
+  await p.evaluate(() => PELICAN.setTab('pal')); await dress(); const keep = await state(); await p.click('#reset'); await p.waitForTimeout(4300); const late = await btn(); await p.click('#reset'); const timeout = ok(late.text === words.en.settings.reset && !late.hot && await state() === keep && (await btn()).hot, '逾時之後冇取消待確認'); await p.click('#reset'); await p.waitForTimeout(400); const done = await p.evaluate(() => { const S = PELICAN.S; return [S.rider, S.bike, S.view, S.kmh, S.bgm, S.got.size].join('|'); }); const confirm = ok(/^tong\|road\|side\|16\|none\|[1-9]/.test(done), '正常確認冇重設到：' + done); console.log(`  逾時取消 ${timeout ? '通過' : '失敗'}，兩撳確認 ${confirm ? '通過' : '失敗'}（${done}）`); ok(!p.errs.length, '頁面錯誤 ' + p.errs[0]);
+  note('lang', { passed: `${rows.length - bad.length}/${rows.length}`, timeout, confirm, rows }); await p.context().close();
+}
+
 await b.close(); console.log(fails.length ? `\nP1 回歸：${fails.length} 項未過` : '\nP1 回歸：全部通過'); process.exit(fails.length ? 1 : 0);
