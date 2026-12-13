@@ -1,0 +1,328 @@
+{
+ "page": "final/index.html",
+ "sha256": "337a41473d3919e2819c0b106490e1e3b1a81d07def9b2ddb6d42e97b2069868",
+ "blocked": {
+  "menu": "0/35",
+  "ride": "0/35",
+  "turn": "0/35",
+  "act": "0/35"
+ },
+ "stream": "離線 iframe，只驗版面；真實 YouTube 串流未測",
+ "rows": [
+  {
+   "w": 320,
+   "h": 568,
+   "lang": "zh-Hant",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "lang": "zh-Hans",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "lang": "ja",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "lang": "en",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "lang": "de",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 360,
+   "h": 740,
+   "lang": "zh-Hant",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 360,
+   "h": 740,
+   "lang": "zh-Hans",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 360,
+   "h": 740,
+   "lang": "ja",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 360,
+   "h": 740,
+   "lang": "en",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 360,
+   "h": 740,
+   "lang": "de",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "lang": "zh-Hant",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "lang": "zh-Hans",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "lang": "ja",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "lang": "en",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "lang": "de",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 430,
+   "h": 932,
+   "lang": "zh-Hant",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 430,
+   "h": 932,
+   "lang": "zh-Hans",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 430,
+   "h": 932,
+   "lang": "ja",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 430,
+   "h": 932,
+   "lang": "en",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 430,
+   "h": 932,
+   "lang": "de",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "lang": "zh-Hant",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "lang": "zh-Hans",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "lang": "ja",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "lang": "en",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "lang": "de",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 740,
+   "h": 360,
+   "lang": "zh-Hant",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 740,
+   "h": 360,
+   "lang": "zh-Hans",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 740,
+   "h": 360,
+   "lang": "ja",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 740,
+   "h": 360,
+   "lang": "en",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 740,
+   "h": 360,
+   "lang": "de",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "lang": "zh-Hant",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "lang": "zh-Hans",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "lang": "ja",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "lang": "en",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "lang": "de",
+   "menu": [],
+   "ride": [],
+   "turn": [],
+   "act": []
+  }
+ ]
+}
