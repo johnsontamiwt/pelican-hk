@@ -7,7 +7,8 @@
     "build": "node game/tools/build.mjs",
     "thumbs": "node game/tools/thumbs.mjs",
     "shots": "node game/tools/shots.mjs",
-    "test": "node game/tools/test.mjs"
+    "test": "node game/tools/test.mjs && node game/tools/p1.mjs",
+    "test:p1": "node game/tools/p1.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
