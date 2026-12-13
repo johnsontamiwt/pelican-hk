@@ -4,7 +4,7 @@
 
 **狀態：第一期修訂版（按 [REVIEW.md](REVIEW.md) 改過兩輪），Johnson 已批准公開，等 Giselle 最後驗收。**
 
-網上版：<https://johnsontamiwt.github.io/pelican-hk/>（push `main` 會自動更新）
+網上版：<https://johnsontamiwt.github.io/pelican-hk/>（push `main` 會自動更新）。公司 hosting（`pelicanride.hk`，域名未生效）喺 `index.html` 有改動時由 [upload.yml](.github/workflows/upload.yml) 自動上載，密碼放喺 GitHub Secrets。
 
 前作：[《塘鵝的未來街之旅》](https://johnsontamiwt.github.io/pelican-future-ride/)
 
@@ -59,7 +59,7 @@ game/src/
   i18n.js             語言引擎：偵測、後備、Intl 格式；冇任何譯文
   palette.js          套色、代碼、識別色提示
   music.js  sound.js  合成音樂；音效同播放控制
-game/tools/           build、thumbs、shots、test
+game/tools/           build、thumbs、shots、test、upload
 ```
 
 - 用 Three.js 即時畫，冇外部模型、圖片或者聲音檔。

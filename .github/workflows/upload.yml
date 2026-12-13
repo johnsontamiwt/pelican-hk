@@ -1,0 +1,22 @@
+# index.html 有改動並 push 上 main，就自動傳上公司 hosting。GitHub Pages 另外自己更新。
+name: Upload to hosting
+on:
+  push:
+    branches: [main]
+    paths: [index.html, game/tools/upload.sh, .github/workflows/upload.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: upload-hosting
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash game/tools/upload.sh
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
