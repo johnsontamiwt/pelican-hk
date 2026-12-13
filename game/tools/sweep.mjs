@@ -1,0 +1,18 @@
+// 復古車側鏡頭實驗：轉一整圈曲柄，數遠側腳掌同踏板俾嘢遮住幾多。行法：node game/tools/sweep.mjs（要先 npm run build；PAGE=檔案 可以指去另一個打包檔）。
+// 每格畫兩次，一次得嗰件嘢，一次連埋成隻塘鵝同架車，見到嘅像素比例細過 15% 就當「遮住」。
+import { launch, root } from './browser.mjs';
+const PAGE = process.env.PAGE || root + 'index.html', b = await launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 720 } })).newPage(); p.on('pageerror', (e) => console.error(e.message));
+await p.goto(`file://${PAGE}#go&quality=0`); await p.waitForFunction(() => window.PELICAN && document.body.classList.contains('ready'));
+const run = (o) => p.evaluate(({ turn, up, w, h, bikes, riders, N }) => {
+  const P = PELICAN, { THREE, renderer: R, camera: cam } = P, rt = new THREE.WebGLRenderTarget(w, h), buf = new Uint8Array(w * h * 4), red = new THREE.MeshBasicMaterial({ color: '#f00', side: 2, fog: false, toneMapped: false }), black = new THREE.MeshBasicMaterial({ color: '#000', side: 2, fog: false, toneMapped: false }), out = []; P.manual();
+  const count = (objs, all) => { const keep = []; P.team.traverse((m) => { if (m.isSprite) { keep.push([m, m.material, m.visible]); m.visible = false; } if (!m.isMesh) return; const hit = objs.some((o) => { for (let q = m; q; q = q.parent) if (q === o) return true; return false; }); keep.push([m, m.material, m.visible]); if (m.material.transparent) { m.visible = false; return; } m.material = hit ? red : black; if (!hit && !all) m.visible = false; });
+    R.setRenderTarget(rt); R.setClearColor(0, 1); R.clear(); R.render(P.team, cam); R.readRenderTargetPixels(rt, 0, 0, w, h, buf); R.setRenderTarget(null); for (const [m, a, v] of keep) { m.material = a; m.visible = v; } let n = 0; for (let i = 0; i < buf.length; i += 4) if (buf[i] > 60) n++; return n; };
+  P.set({ bike: 'road' }); P.S.dist = 140; P.S.time = 0; P.shot('side'); const y0 = cam.position.y;
+  for (const r of riders) for (const k of bikes) { P.set({ rider: r, bike: k }); const row = { r, k, foot: 0, pedal: 0, near: 0, foot0: 0, pedal0: 0 };
+    for (let i = 0; i < N; i++) { P.S.wheel = i / N * 2 * Math.PI / P.bike.gear; P.S.dist = 140; P.S.time = 0; P.run(1 / 60); P.S.wheel = i / N * 2 * Math.PI / P.bike.gear; P.S.speed = 0; P.run(1 / 60); P.shot('side');
+      { const c = cam.position, rr = Math.hypot(c.x - P.cam.tx, c.z), a = P.VIEWS.side.az - turn; cam.position.set(P.cam.tx + Math.cos(a) * rr, y0 + up, Math.sin(a) * rr); cam.aspect = w / h; cam.lookAt(P.cam.tx, 1.05, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
+      const seen = (o) => count(o, true) / Math.max(1, count(o, false)), L = P.bird.legs, foot = seen([L[1].foot]), ped = seen([P.bike.pedals[1].m]), near = Math.min(seen([L[0].foot]), seen([P.bike.pedals[0].m])); if (foot < 0.15) row.foot++; if (ped < 0.15) row.pedal++; if (near < 0.15) row.near++; if (foot < 0.005) row.foot0++; if (ped < 0.005) row.pedal0++; (row.trace ||= []).push([Math.round((P.S.wheel * P.bike.gear) / Math.PI * 180), +foot.toFixed(2), +ped.toFixed(2)]); } out.push(row); }
+  return out; }, o);
+const riders = ['george', 'tong', 'ou', 'mui', 'suk'], N = 24; for (const [name, w, h] of [['1600x900', 800, 450], ['390x844', 390, 844]]) for (const [label, turn, up] of [['原本', 0, 0], ['向前 15°、高 8 cm', Math.PI / 12, 0.08], ['向前 8°、高 4 cm', Math.PI / 22.5, 0.04]]) {
+  const r = await run({ turn, up, w, h, bikes: ['vintage'], riders, N }), sum = (k) => r.reduce((a, x) => a + x[k], 0), T = r.length * N; if (process.env.TRACE) for (const x of r) console.log(x.r, JSON.stringify(x.trace)); console.log(`${name} ${label}：完全睇唔到：遠側踏板 ${sum('pedal0')}/${T}，遠側腳掌 ${sum('foot0')}/${T}；見到唔夠 15%：${sum('pedal')}，${sum('foot')}，近側 ${sum('near')}；${r.map((x) => `${x.r} ${x.pedal0}/${x.foot0}`).join('，')}`); }
+await b.close();
