@@ -168,6 +168,8 @@ Intel(R) Core(TM) i7-8850H CPU @ 2.60GHz，AMD Radeon Pro 560X，Chrome 159.0.81
 
 降級表現：自動品質跌穿約 54 fps 就降一級。Q1 冇接觸陰影、景深取樣較少；Q0 冇景深、輪廓燈同路面倒影。Q3 要自己揀，高解像度會明顯慢。
 
+已知小問題：弱機第一次自動降到 Q0，會停一停約 0.24 秒（第一階段版約 0.04 秒），因為要熄咗三盞近身燈再重新編譯材質。只發生一次。以上係喺呢部 Mac 模擬慢機量到，真手機可能更長，請真機測試時留意。
+
 ## 4. 已知限制同要真機確認
 
 - [ ] 真 iPhone、真 Android：觸控、瀏覽器工具列遮擋、瀏海安全區
@@ -197,3 +199,21 @@ Intel(R) Core(TM) i7-8850H CPU @ 2.60GHz，AMD Radeon Pro 560X，Chrome 159.0.81
 ## 6. 測試紀錄
 
 `npm run build` 同 `npm test`（原有測試加四項回歸）喺受測原碼嘅乾淨副本一次過跑完：**全部通過**，約 35 分鐘。完整輸出：[`npm-test.txt`](handoff/rain-ytm/evidence/data/npm-test.txt)
+
+## 7. Claude 程式自審
+
+逐段睇過起點到受測原碼嘅差異（版面、轉語、聲音、握把、燈光、鏡頭、車同角色），另外影相自審兩輪，修正咗側面花束變扁、銅像太暗、車頭燈光爆白同嘴尖破面。程式自審冇發現要擋住合併嘅問題；上面「降到 Q0 停一停」係自審搵到，未修，因為一改就要重新凍結同重測。
+
+呢份自審由寫程式嘅同一個 Claude 做，唔算獨立審批，所以 PR 入面三個審批格都未剔。
+
+## 8. 直接貼俾 Giselle 嘅訊息（待轉交）
+
+> Giselle，《塘鵝環遊香港》第一期修訂「雨後油尖旺」可以驗收。
+>
+> 請解壓 `pelican-hk-rain-ytm-acceptance.zip`，先睇 `GISELLE-HANDOFF.md`，再用 Chrome 開 `handoff/rain-ytm/pelican-hk-rain-ytm.html` 玩。PR：https://github.com/johnsontamiwt/pelican-hk/pull/1
+>
+> 四個 P1 嘅自動測試全部通過。請特別睇：George 辨識度、翼尖同腳掌接觸、香港夜景、地標同招牌、手機操作、五種語言。
+>
+> 想你決定兩件事：復古車遠側踏板仍然有約 13% 格數俾鏈罩遮住；復古車同 Moulton 式嘅皮把收短咗。
+>
+> 真手機、發熱、真 YouTube 串流、Safari 同 Firefox 都未測。請喺第 5 節填「通過／退回／待驗」。未有你驗收同 Johnson 批准，唔會合併或者發佈。
