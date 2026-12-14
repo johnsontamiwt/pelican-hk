@@ -261,3 +261,6 @@ Audrey 獻詞：
 - English: The Osaka special chapter and the Japanese edition are for my daughter Audrey, now studying in Osaka. May every street in your new city feel steady under your wheels, and may you always see far ahead.
 - 日本語：大阪の特別編と日本語版は、大阪で学ぶ娘 Audrey へ。異国のどの道でも、しっかりと漕ぎ、遠くまで見渡せますように。
 - Français : Le chapitre spécial d'Osaka et l'édition japonaise sont pour ma fille Audrey, qui étudie à Osaka. Que chaque rue de ta nouvelle ville soit sûre sous tes roues, et que ton regard porte toujours loin.
+
+### 待辦（2026-12-15）：關於正文補大阪
+關於頁正文「香港、巴黎與台南」下次更新改為「香港、巴黎、台南與大阪」（六語同步）。
