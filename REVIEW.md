@@ -247,3 +247,17 @@ Johnson 指示：加大阪特別篇（日文版已有，知識卡日文優先）
 English: The Osaka special chapter and the Japanese edition are for my
 daughter Audrey, now studying in Osaka. May every street in your new city
 feel steady under your wheels, and may you always see far ahead.
+
+### 獻詞四語定稿（2026-12-14，照用）
+
+Philippe 獻詞：
+- 繁中：特別鳴謝 Philippe M. de R.——法文版、巴黎與台南兩個特別篇，是受他啟發而作：巴黎是他的家鄉，台南是他太太的故鄉。這份禮物，送給他的女兒，祝她們節日快樂。
+- English: Special thanks to Philippe M. de R., whose inspiration gave us the French edition and the Paris and Tainan special chapters: Paris, his home, and Tainan, his wife's hometown. This gift is for his daughter — joyeuses fêtes to them all.
+- 日本語：Philippe M. de R. さんに特別な感謝を。フランス語版と、パリ・台南の特別編は、彼に触発されて生まれました。パリは彼の故郷、台南は奥様の故郷です。この贈り物は彼の娘さんへ。皆さま、よい祝日を。
+- Français : Un merci tout particulier à Philippe M. de R., qui a inspiré l'édition française et les chapitres spéciaux de Paris et de Tainan : Paris, sa ville, et Tainan, la ville natale de son épouse. Ce cadeau est pour sa fille — joyeuses fêtes à toutes.
+
+Audrey 獻詞：
+- 繁中：大阪特別篇與日文版，送給正在大阪升學的女兒 Audrey。願妳在異鄉的每條街道，都踩得穩、看得遠。
+- English: The Osaka special chapter and the Japanese edition are for my daughter Audrey, now studying in Osaka. May every street in your new city feel steady under your wheels, and may you always see far ahead.
+- 日本語：大阪の特別編と日本語版は、大阪で学ぶ娘 Audrey へ。異国のどの道でも、しっかりと漕ぎ、遠くまで見渡せますように。
+- Français : Le chapitre spécial d'Osaka et l'édition japonaise sont pour ma fille Audrey, qui étudie à Osaka. Que chaque rue de ta nouvelle ville soit sûre sous tes roues, et que ton regard porte toujours loin.
