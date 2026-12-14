@@ -218,3 +218,16 @@ understands the physical world. We took his joke seriously, and put the pelican
 on the streets of Hong Kong, Paris and Tainan.
 
 Source: https://simonwillison.net/2025/Jun/6/six-months-in-llms/
+
+### 補充（2026-12-14）：Philippe 獻詞
+
+關於頁加獻詞一段（六語翻譯，名字用簡寫，唔好出全名）：
+
+繁中：特別鳴謝 Philippe M. de R.——法文版、巴黎與台南兩個特別篇，
+是受他啟發而作：巴黎是他的家鄉，台南是他太太的故鄉。
+這份禮物，送給他的女兒，祝她們節日快樂。
+
+English: Special thanks to Philippe M. de R., whose inspiration gave us
+the French edition and the Paris and Tainan special chapters: Paris, his home,
+and Tainan, his wife's hometown. This gift is for his daughter —
+joyeuses fêtes to them all.
