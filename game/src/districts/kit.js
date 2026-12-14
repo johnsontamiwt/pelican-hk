@@ -160,7 +160,7 @@ export function shopPainter(def, seed) {
     { const dx = L + W * 0.73, dw = W * 0.24; box(dx, y0 + H * 0.16, dw, H * 0.84, em ? '#a8703a' : '#5b4a36'); box(dx + 6, y0 + H * 0.2, dw - 12, H * 0.8, em ? '#e8b36c' : '#8d7652'); box(dx + 10, y0 + H * 0.56, 4, 34, em ? '#000' : '#d8c27c'); }                  // doorway
     for (const q of [0.08, 0.36, 0.64, 0.9]) { g.fillStyle = em ? '#fff1cf' : '#fff6dd'; g.fillRect(L + W * q, y0 + 7, 26, 4); }
     if (!em) for (const q of [0, 0.35, 0.71, 1]) box(L + W * q - 3, y0, 6, H, def.frame || '#5f6a68'); box(m, h - 12, w * 0.7, 12, em ? '#000' : '#8c8578');
-    g.fillStyle = em ? shade(def.sign, 0.5) : def.sign; g.fillRect(0, 0, w, sh); g.fillStyle = em ? '#000' : 'rgba(0,0,0,.28)'; g.fillRect(0, sh - 4, w, 5); text(g, [...def.name].join(' '), w * (def.sub ? 0.4 : 0.5), sh * 0.52, sh * 0.62, def.ink, { font: def.serif ? SERIF : FONT, weight: def.serif ? 900 : 600 }); if (def.sub) text(g, def.sub, w * 0.83, sh * 0.54, sh * 0.27, def.ink, { weight: 500 });
+    g.fillStyle = em ? shade(def.sign, 0.5) : def.sign; g.fillRect(0, 0, w, sh); g.fillStyle = em ? '#000' : 'rgba(0,0,0,.28)'; g.fillRect(0, sh - 4, w, 5); text(g, [...def.name].join(' '), w * (def.sub ? 0.4 : 0.5), sh * 0.52, sh * 0.62, def.ink, { font: def.font || (def.serif ? SERIF : FONT), weight: def.serif ? 900 : 600 }); if (def.sub) text(g, def.sub, w * 0.83, sh * 0.54, sh * 0.27, def.ink, { weight: 500 });
   };
 }
 export const shade = (hex, k) => '#' + new THREE.Color(hex).multiplyScalar(k).getHexString();

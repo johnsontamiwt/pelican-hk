@@ -129,6 +129,25 @@
     "resetSure": "Nochmals drücken zum Zurücksetzen",
     "resetNote": "Die Auswahl bleibt auf diesem Gerät. Stempel bleiben erhalten."
   },
+  "about": {
+    "open": "Info",
+    "title": "Über den Autor M.J",
+    "bio": "M.J (Johnson Tam) ist Vice President für AI IoT Solutions bei Greate (HK) Limited. Seit über dreißig Jahren arbeitet er in der Informationstechnik; heute liegt sein Schwerpunkt auf Agentic AI sowie auf Forschung und Lehre zum quantitativen Handel.",
+    "what": "„Pelikan-Tour Hongkong“ ist ein Webspiel, das mehrere KIs gemeinsam unter menschlicher Regie geschaffen haben. Es verfolgt vier Ziele:",
+    "aim1": "für Reisen nach Hongkong zu werben: Menschen aus aller Welt radeln in sechs Sprachen an den Wahrzeichen der Stadt vorbei;",
+    "aim2": "fürs Radfahren zu werben und für die ruhigere Art, eine Stadt kennenzulernen;",
+    "aim3": "den Einsatz von KI bekannter zu machen und zu zeigen, wie mehrere KI-Agenten unter menschlicher Leitung gemeinsam gestalten;",
+    "aim4": "und fortlaufend zu beobachten, wie gut KI über die physische Welt nachdenken kann – ein Pelikan auf dem Fahrrad, mit Pedalen, Flügelspitzen am Lenker, Gewicht und Gleichgewicht, ist der Prüfstein dafür, ob KI die physische Welt wirklich versteht.",
+    "tribute": "Dieses Projekt ist eine Hommage an Simon Willison. In seinem Beitrag „The last six months in LLMs, illustrated by pelicans on bicycles“ vom Juni 2025 schrieb er:",
+    "q1": "Jeder braucht seinen eigenen Benchmark. Ich verlasse mich deshalb immer mehr auf meinen eigenen. Er begann als Scherz, erweist sich aber langsam tatsächlich als ein kleines bisschen nützlich!",
+    "again": "Und weiter:",
+    "q2": "Pelikane können nicht Fahrrad fahren. Sie haben die falsche Form!",
+    "why": "Genau deshalb zeigt ein Pelikan auf dem Fahrrad so gut, ob KI die physische Welt versteht. Wir haben seinen Scherz ernst genommen und den Pelikan auf die Straßen von Hongkong, Paris und Tainan geschickt.",
+    "source": "Quelle",
+    "gifts": "Widmungen",
+    "philippe": "Besonderer Dank gilt Philippe M. de R. Er hat die französische Ausgabe und die Sonderreisen nach Paris und Tainan angeregt: Paris ist seine Heimat, Tainan die Heimatstadt seiner Frau. Dieses Geschenk ist für seine Tochter – joyeuses fêtes an sie alle.",
+    "audrey": "Die Sonderreise nach Osaka und die japanische Ausgabe sind für meine Tochter Audrey, die in Osaka studiert. Möge sich jede Straße deiner neuen Stadt sicher unter deinen Rädern anfühlen, und mögest du immer weit vorausschauen."
+  },
   "district": {
     "central": {
       "name": "Central & Western",
@@ -154,6 +173,11 @@
       "name": "Tainan",
       "mood": "Sonderreise · Abend in der Altstadt",
       "story": "Ein Tag voller Leckereien"
+    },
+    "osaka": {
+      "name": "Osaka",
+      "mood": "Sonderreise · Neon am Kanal",
+      "story": "Mit Takoyaki bis zur Burg"
     }
   },
   "rider": {
@@ -304,6 +328,26 @@
     "anping": {
       "name": "Altes Fort Anping",
       "fact": "Im 17. Jahrhundert bauten die Niederländer hier Fort Zeelandia. Ziegelterrassen und Aussichtsturm kamen später; rund {wall:meter} der alten Außenmauer sind erhalten."
+    },
+    "dotonbori": {
+      "name": "Dotonbori, Schild im Glico-Stil",
+      "fact": "Vorbild ist die riesige Glico-Reklame, erstmals {opened:year} zu sehen. Der Kanal darunter wurde {canal:year} fertig und trägt den Namen des Kaufmanns Doton."
+    },
+    "shinsaibashi": {
+      "name": "Shinsaibashi-Passage",
+      "fact": "Einkaufsstraße seit der Edo-Zeit. Rund {shops:number} Läden säumen etwa {length:meter} überdachte Passage – auch bei Regen ohne Schirm."
+    },
+    "kuromon": {
+      "name": "Kuromon-Markt",
+      "fact": "Benannt nach dem schwarzen Tor eines Tempels in der Nähe. Auf rund {length:meter} gibt es Fisch und Obst; man nennt ihn „Osakas Küche“."
+    },
+    "tsutenkaku": {
+      "name": "Tsutenkaku-Turm",
+      "fact": "Der erste Turm stand ab {first:year}. Den heutigen zweiten von {opened:year} verdankt die Stadt ihren Anwohnern; mit Blitzableiter misst er {height:meter}."
+    },
+    "castle": {
+      "name": "Burg Osaka",
+      "fact": "Bekannt als Burg von Toyotomi Hideyoshi, doch die meisten heutigen Mauern stammen aus der Tokugawa-Zeit. Spenden der Bürger finanzierten den Turm von {opened:year}."
     }
   }
 }

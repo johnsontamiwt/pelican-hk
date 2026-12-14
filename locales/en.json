@@ -128,6 +128,25 @@
     "resetSure": "Press again to reset",
     "resetNote": "Your choices stay on this device. Resetting keeps your stamps."
   },
+  "about": {
+    "open": "About",
+    "title": "About the Author, M.J",
+    "bio": "M.J (Johnson Tam) is Vice President of AI IoT Solutions at Greate (HK) Limited, with over thirty years in information technology, now focused on Agentic AI and quantitative trading research and teaching.",
+    "what": "Pelican Round Hong Kong is a human-directed, multi-AI collaborative web game with four aims:",
+    "aim1": "to promote Hong Kong tourism, inviting players worldwide to cycle past Hong Kong landmarks in six languages;",
+    "aim2": "to promote cycling, and the slower way of knowing a city that comes with it;",
+    "aim3": "to promote the application of AI, showing how multiple AI agents can create together under human direction;",
+    "aim4": "and to serve as an ongoing follow-up on AI’s ability to reason about the physical world — a pelican on a bicycle, its pedals, wingtips on the handlebars, weight and balance, is a true test of whether AI understands physics.",
+    "tribute": "This project pays tribute to Simon Willison. In his June 2025 post “The last six months in LLMs, illustrated by pelicans on bicycles”, he wrote:",
+    "q1": "Everyone needs their own benchmark. So I’ve been increasingly leaning on my own, which started as a joke but is beginning to show itself to actually be a little bit useful!",
+    "again": "As he put it,",
+    "q2": "pelicans can’t ride bicycles. They’re the wrong shape!",
+    "why": "That is exactly why a pelican on a bicycle makes such a good test of whether AI understands the physical world. We took his joke seriously, and put the pelican on the streets of Hong Kong, Paris and Tainan.",
+    "source": "Source",
+    "gifts": "Dedications",
+    "philippe": "Special thanks to Philippe M. de R., whose inspiration gave us the French edition and the Paris and Tainan special chapters: Paris, his home, and Tainan, his wife’s hometown. This gift is for his daughter — joyeuses fêtes to them all.",
+    "audrey": "The Osaka special chapter and the Japanese edition are for my daughter Audrey, now studying in Osaka. May every street in your new city feel steady under your wheels, and may you always see far ahead."
+  },
   "district": {
     "central": {
       "name": "Central & Western",
@@ -153,6 +172,11 @@
       "name": "Tainan",
       "mood": "Special trip · old city sunset",
       "story": "Eating All Day in the Old Capital"
+    },
+    "osaka": {
+      "name": "Osaka",
+      "mood": "Special trip · neon canal",
+      "story": "Takoyaki All the Way to the Castle"
     }
   },
   "rider": {
@@ -303,6 +327,26 @@
     "anping": {
       "name": "Anping Old Fort",
       "fact": "The Dutch built Fort Zeelandia here in the 17th century. The brick terraces and lookout came later; about {wall:meter} of the original outer wall survives."
+    },
+    "dotonbori": {
+      "name": "Dotonbori, Glico-style Sign",
+      "fact": "Modelled on the giant Glico sign, first lit in {opened:year}. The canal, finished in {canal:year}, is named after Doton, the merchant who began it."
+    },
+    "shinsaibashi": {
+      "name": "Shinsaibashi-suji Arcade",
+      "fact": "A shopping street since the Edo period. About {shops:number} shops line roughly {length:meter} of covered arcade, so nobody needs an umbrella."
+    },
+    "kuromon": {
+      "name": "Kuromon Market",
+      "fact": "Named after the black gate of a temple that once stood nearby. Some {length:meter} of fish and fruit stalls earn it the name “Osaka’s kitchen”."
+    },
+    "tsutenkaku": {
+      "name": "Tsutenkaku Tower",
+      "fact": "The first tower opened in {first:year}. Local people campaigned for this second one, built in {opened:year}; it stands {height:meter} with its lightning rod."
+    },
+    "castle": {
+      "name": "Osaka Castle",
+      "fact": "Famous as Toyotomi Hideyoshi’s castle, though most walls seen today are Tokugawa work. Citizens’ donations rebuilt the main tower in {opened:year}."
     }
   }
 }

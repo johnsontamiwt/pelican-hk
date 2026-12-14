@@ -13,6 +13,7 @@ import { buildYTM } from './districts/ytm.js';
 import { buildShatin } from './districts/shatin.js';
 import { buildParis } from './districts/paris.js';
 import { buildTainan } from './districts/tainan.js';
+import { buildOsaka } from './districts/osaka.js';
 import { ICONS } from './icons.js';
 import { Sound, BGM, FX, playlist, videos, target, embed, onYouTube } from './sound.js';
 import { render as song, SCORES } from './music.js';
@@ -22,7 +23,7 @@ import { PARTS, TONE, PRESETS, PIECE, blank, clean, encode, decode, drift } from
 import { Post, TONES } from './atmos.js';
 import thumbs from 'thumbs';
 
-const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan };
+const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka };
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], opt = new URLSearchParams(location.hash.slice(1)); // 例：#quality=3；語言用 ?lang=ja
 
 /* ---------- state and preferences. Everything stays in this browser's localStorage; nothing is sent anywhere. ---------- */
@@ -137,7 +138,7 @@ function mood() { // what the district's own weather needs each frame
 const aim = V(); function draw() { mood(); renderer.info.reset(); W.mirror?.render(renderer, scene, camera, W.hide); post.render(scene, camera); }
 
 /* ---------- start screen ---------- */
-const sound = new Sound(S), GROUPS = { district: ['#pd', DISTRICTS.map((d) => ({ id: d.id, c: { central: '#1f6b4f', ytm: '#8a2464', shatin: '#2b6f93', paris: '#8a6a2a', tainan: '#a3402c' }[d.id] }))], rider: ['#pr', ROSTER.map((r) => ({ id: r.id, c: r.color, k: r.id === 'ou' || r.id === 'mui' ? '#1d2a33' : '#fff' }))], bike: ['#pb', BIKES.map((b) => ({ id: b.id, c: '#23303a' }))] };
+const sound = new Sound(S), GROUPS = { district: ['#pd', DISTRICTS.map((d) => ({ id: d.id, c: { central: '#1f6b4f', ytm: '#8a2464', shatin: '#2b6f93', paris: '#8a6a2a', tainan: '#a3402c', osaka: '#1f4f9a' }[d.id] }))], rider: ['#pr', ROSTER.map((r) => ({ id: r.id, c: r.color, k: r.id === 'ou' || r.id === 'mui' ? '#1d2a33' : '#fff' }))], bike: ['#pb', BIKES.map((b) => ({ id: b.id, c: '#23303a' }))] };
 for (const [key, [sel, items]] of Object.entries(GROUPS)) {
   const row = $(sel + ' .row'); row.innerHTML = items.map((o) => `<button class="opt" role="radio" data-id="${o.id}" style="--c:${o.c};--k:${o.k || '#fff'}">${thumbs[`${key}-${o.id}`] ? `<img alt="" src="${thumbs[`${key}-${o.id}`]}">` : ''}<span><b></b><small></small></span></button>`).join('');
   row.addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (b) pick(key, b.dataset.id); }); arrows(row, '.opt', (b) => pick(key, b.dataset.id));
@@ -157,6 +158,10 @@ $('#go').addEventListener('click', () => { setMenu(false); for (const m of distr
 let tab = 'pick'; function setTab(id) { tab = id; for (const k of ['pick', 'pal', 'snd']) { $('#t-' + k).hidden = k !== id; const b = $('#tb-' + k); b.setAttribute('aria-selected', k === id); b.tabIndex = k === id ? 0 : -1; } $('#resetrow').hidden = id === 'pick'; arm(false); }
 $$('[data-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab))); arrows($('.tabs'), 'button', (b) => setTab(b.dataset.tab));
 
+/* ---------- about ---------- */
+function about(on) { const a = $('#about'); if (a.hidden === !on) return; a.hidden = !on; for (const s of ['#menu', '.lang', '#player']) $(s).inert = on; if (on) { $('#abread').scrollTop = 0; $('#abx').focus(); } else $('#abopen').focus(); }
+$('#abopen').addEventListener('click', () => about(true)); $('#abx').addEventListener('click', () => about(false)); $('#about').addEventListener('click', (e) => { if (e.target.id === 'about') about(false); }); $('#about').addEventListener('keydown', (e) => { if (e.key === 'Escape') about(false); });
+
 /* ---------- language ---------- */
 const langList = () => { $('#lang').innerHTML = i18n.locales().map((l) => `<option value="${l.code}" lang="${l.tag}" dir="${l.dir}">${l.name} · ${l.short}</option>`).join(''); };
 $('#lang').addEventListener('change', (e) => { S.lang = e.target.value; if (S.url) { S.url = null; try { const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null, '', u); } catch { /* 本機檔案改唔到網址 */ } } setLang(S.lang); persist(); });
@@ -164,6 +169,7 @@ function setLang(id) {
   const l = i18n.use(id), root = document.documentElement; root.lang = l.tag; root.dir = l.dir; document.title = t('app.title'); $('#lang').value = l.code; $('.lang b').textContent = l.name; $('.lang i').textContent = l.short; $('#over').textContent = t('app.small'); $('#over').lang = /[\u3400-\u9fff]/.test(t('app.small')) ? 'zh-Hant-HK' : 'en';
   $$('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); }); $$('[data-a]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.a))); $$('[data-p]').forEach((e) => { e.placeholder = t(e.dataset.p); }); $$('.stamp span').forEach((e, i) => { e.textContent = t(i ? 'hud.stampBottom' : 'hud.stampTop'); });
   for (const [key, [sel]] of Object.entries(GROUPS)) $$(sel + ' .opt').forEach((b) => { b.querySelector('b').textContent = tn(key, b.dataset.id); b.querySelector('small').textContent = ts(key, b.dataset.id); });
+  $$('.tr8').forEach((e) => { e.hidden = e.previousElementSibling.textContent.slice(1, -1) === e.textContent; });       // the quotes are in English: no need to say them twice
   $('#card').classList.remove('show'); setPaused(S.paused); marks(); palette(); syncSpeed(); soundUI(); note(); arm(false); if (W) hud();
 }
 

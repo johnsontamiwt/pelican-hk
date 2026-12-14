@@ -129,6 +129,25 @@
     "resetSure": "Appuyez encore pour réinitialiser",
     "resetNote": "Vos choix restent sur cet appareil. La réinitialisation conserve vos tampons."
   },
+  "about": {
+    "open": "À propos",
+    "title": "À propos de l’auteur, M.J",
+    "bio": "M.J (Johnson Tam) est vice-président AI IoT Solutions chez Greate (HK) Limited. Fort de plus de trente ans dans les technologies de l’information, il se consacre aujourd’hui à l’Agentic AI ainsi qu’à la recherche et à l’enseignement du trading quantitatif.",
+    "what": "« Un pélican à Hong Kong » est un jeu web créé par plusieurs IA travaillant ensemble sous direction humaine. Il poursuit quatre buts :",
+    "aim1": "promouvoir le tourisme à Hong Kong, en invitant le monde entier à découvrir ses lieux emblématiques à vélo, en six langues ;",
+    "aim2": "promouvoir le vélo, et cette manière plus lente de connaître une ville ;",
+    "aim3": "promouvoir les usages de l’IA, en montrant comment plusieurs agents peuvent créer ensemble sous la conduite d’un humain ;",
+    "aim4": "et suivre dans la durée la capacité de l’IA à raisonner sur le monde physique – un pélican à vélo, avec ses pédales, le bout de ses ailes sur le guidon, son poids et son équilibre, est la pierre de touche qui révèle si l’IA comprend vraiment le monde physique.",
+    "tribute": "Ce projet rend hommage à Simon Willison. Dans son billet de juin 2025, « The last six months in LLMs, illustrated by pelicans on bicycles », il écrivait :",
+    "q1": "Chacun a besoin de son propre test de référence. Je m’appuie donc de plus en plus sur le mien, qui a commencé comme une blague mais se révèle peu à peu, en fait, un tout petit peu utile !",
+    "again": "Il ajoutait :",
+    "q2": "Les pélicans ne savent pas faire de vélo. Ils n’ont pas la bonne forme !",
+    "why": "C’est justement pourquoi un pélican à vélo permet si bien de vérifier si l’IA comprend le monde physique. Nous avons pris sa blague au sérieux et lancé le pélican dans les rues de Hong Kong, de Paris et de Tainan.",
+    "source": "Source",
+    "gifts": "Dédicaces",
+    "philippe": "Un merci tout particulier à Philippe M. de R., qui a inspiré l’édition française et les chapitres spéciaux de Paris et de Tainan : Paris, sa ville, et Tainan, la ville natale de son épouse. Ce cadeau est pour sa fille — joyeuses fêtes à toutes.",
+    "audrey": "Le chapitre spécial d’Osaka et l’édition japonaise sont pour ma fille Audrey, qui étudie à Osaka. Que chaque rue de ta nouvelle ville soit sûre sous tes roues, et que ton regard porte toujours loin."
+  },
   "district": {
     "central": {
       "name": "Central et l’Ouest",
@@ -154,6 +173,11 @@
       "name": "Tainan",
       "mood": "Voyage spécial · la vieille ville au couchant",
       "story": "Une journée gourmande dans l’ancienne capitale"
+    },
+    "osaka": {
+      "name": "Osaka",
+      "mood": "Voyage spécial · néons du canal",
+      "story": "Des takoyaki jusqu’au château"
     }
   },
   "rider": {
@@ -304,6 +328,26 @@
     "anping": {
       "name": "Vieux fort d’Anping",
       "fact": "Les Néerlandais y bâtirent le fort Zeelandia au XVIIe siècle. Terrasses de brique et tour de guet sont plus récentes ; il reste environ {wall:meter} du mur d’origine."
+    },
+    "dotonbori": {
+      "name": "Dotonbori, enseigne style Glico",
+      "fact": "Inspirée de l’enseigne géante Glico, apparue en {opened:year}. Le canal, achevé en {canal:year}, porte le nom de Doton, le marchand qui lança les travaux."
+    },
+    "shinsaibashi": {
+      "name": "Galerie Shinsaibashi-suji",
+      "fact": "Rue commerçante depuis l’époque d’Edo. Environ {shops:number} boutiques sur {length:meter} de galerie couverte : même sous la pluie, pas de parapluie."
+    },
+    "kuromon": {
+      "name": "Marché Kuromon",
+      "fact": "Son nom vient de la porte noire d’un temple voisin. Poissons et fruits sur environ {length:meter} : on l’appelle « la cuisine d’Osaka »."
+    },
+    "tsutenkaku": {
+      "name": "Tour Tsutenkaku",
+      "fact": "La première tour date de {first:year}. Les habitants ont obtenu la seconde, bâtie en {opened:year} ; elle mesure {height:meter} avec son paratonnerre."
+    },
+    "castle": {
+      "name": "Château d’Osaka",
+      "fact": "Célèbre comme château de Toyotomi Hideyoshi, mais l’essentiel des murs actuels date des Tokugawa. Les dons des habitants ont rebâti le donjon en {opened:year}."
     }
   }
 }

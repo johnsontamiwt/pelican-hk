@@ -18,7 +18,7 @@
 
 <section id="menu" data-a="app.title">
   <header class="title"><p id="over"></p><h1 data-t="app.title"></h1></header>
-  <div class="bar"><div class="tabs" role="tablist"><button role="tab" id="tb-pick" aria-controls="t-pick" data-tab="pick" data-t="menu.tabChoose"></button><button role="tab" id="tb-pal" aria-controls="t-pal" data-tab="pal" data-t="menu.tabColours"></button><button role="tab" id="tb-snd" aria-controls="t-snd" data-tab="snd" data-t="menu.tabSound"></button></div></div>
+  <div class="bar"><div class="tabs" role="tablist"><button role="tab" id="tb-pick" aria-controls="t-pick" data-tab="pick" data-t="menu.tabChoose"></button><button role="tab" id="tb-pal" aria-controls="t-pal" data-tab="pal" data-t="menu.tabColours"></button><button role="tab" id="tb-snd" aria-controls="t-snd" data-tab="snd" data-t="menu.tabSound"></button></div><button id="abopen" aria-haspopup="dialog" aria-controls="about" data-t="about.open"></button></div>
   <div class="picks" id="t-pick" role="tabpanel" aria-labelledby="tb-pick">
     <fieldset id="pd"><legend data-t="menu.where"></legend><div class="row" role="radiogroup" data-a="menu.where"></div></fieldset>
     <fieldset id="pr"><legend data-t="menu.who"></legend><div class="row" role="radiogroup" data-a="menu.who"></div></fieldset>
@@ -55,6 +55,22 @@
   <button id="play"><svg viewBox="0 0 24 24"><path class="pa" d="M8 5v14M16 5v14"/><path class="pl" d="M8 5.5v13l10.5-6.5z"/></svg><span></span></button>
 </nav>
 <section id="player" hidden aria-label="YouTube"><div id="frame"></div><p><a id="ytopen" target="_blank" rel="noopener noreferrer" data-t="sound.ytOpen"></a><button class="link" id="ytx" data-t="sound.ytStop"></button></p></section>
+<div id="about" hidden><section role="dialog" aria-modal="true" aria-labelledby="abh">
+  <header><h2 id="abh" data-t="about.title"></h2><button id="abx" data-a="hud.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="read" id="abread" tabindex="0" role="region" aria-labelledby="abh">
+    <p data-t="about.bio"></p>
+    <p data-t="about.what"></p>
+    <ol><li data-t="about.aim1"></li><li data-t="about.aim2"></li><li data-t="about.aim3"></li><li data-t="about.aim4"></li></ol>
+    <p data-t="about.tribute"></p>
+    <blockquote cite="https://simonwillison.net/2025/Jun/6/six-months-in-llms/"><p lang="en" dir="ltr">“Everyone needs their own benchmark. So I’ve been increasingly leaning on my own, which started as a joke but is beginning to show itself to actually be a little bit useful!”</p><p class="tr8" data-t="about.q1"></p></blockquote>
+    <p data-t="about.again"></p>
+    <blockquote cite="https://simonwillison.net/2025/Jun/6/six-months-in-llms/"><p lang="en" dir="ltr">“pelicans can’t ride bicycles. They’re the wrong shape!”</p><p class="tr8" data-t="about.q2"></p></blockquote>
+    <p data-t="about.why"></p>
+    <p class="src"><span data-t="about.source"></span><a href="https://simonwillison.net/2025/Jun/6/six-months-in-llms/" target="_blank" rel="noopener noreferrer" dir="ltr">simonwillison.net/2025/Jun/6/six-months-in-llms</a></p>
+    <h3 data-t="about.gifts"></h3>
+    <p class="gift" data-t="about.philippe"></p>
+    <p class="gift" data-t="about.audrey"></p>
+  </div></section></div>
 <div id="boot"><p></p></div>
 <script>/*__BUNDLE__*/</script>
 </body>
