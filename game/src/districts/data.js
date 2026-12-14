@@ -22,5 +22,22 @@ export const DISTRICTS = [
       { id: 'pagoda', s: 300, tall: 1, v: { opened: '1957', statues: 13000 } },
       { id: 'amah', s: 412, tall: 0.6 },
     ] },
+  // 特別篇：海外兩站
+  { id: 'paris', en: 'Paris', zh: '巴黎',
+    marks: [
+      { id: 'arc', s: 62, tall: 1.35, v: { begun: '1806', opened: '1836', length: 1910 } },
+      { id: 'obelisk', s: 172, tall: 1.2, v: { erected: '1836', height: 23, age: 3300 } },
+      { id: 'seine', s: 300, tall: 0.3, v: { opened: '1900', span: 107 } },
+      { id: 'eiffel', s: 412, tall: 1.5, v: { opened: '1889', height: 330 } },
+    ] },
+  { id: 'tainan', en: 'Tainan', zh: '台南',
+    marks: [
+      { id: 'confucius', s: 40, tall: 0.6, v: { built: '1665' } },
+      { id: 'hayashi', s: 118, tall: 1.5, v: { opened: '1932-12' } },
+      { id: 'chikan', s: 200, tall: 1, v: { built: '1653' } },
+      { id: 'guohua', s: 280 },
+      { id: 'shennong', s: 362, tall: 0.15 },
+      { id: 'anping', s: 440, tall: 1.1, v: { wall: 70 } },
+    ] },
 ];
 export const district = (id) => DISTRICTS.find((d) => d.id === id) || DISTRICTS[0];
