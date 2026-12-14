@@ -231,3 +231,19 @@ English: Special thanks to Philippe M. de R., whose inspiration gave us
 the French edition and the Paris and Tainan special chapters: Paris, his home,
 and Tainan, his wife's hometown. This gift is for his daughter —
 joyeuses fêtes to them all.
+
+### 補充二（2026-12-14）：大阪特別篇 + Audrey 獻詞
+
+Johnson 指示：加大阪特別篇（日文版已有，知識卡日文優先），
+送俾喺大阪升學嘅女兒 Audrey。連同關於頁一齊做、部署。
+
+大阪打卡建議（CC 可微調順序）：
+道頓堀固力果招牌 → 心齋橋 → 黑門市場 → 通天閣（新世界）→ 大阪城（黃昏收尾）。
+氛圍：霓虹運河、章魚燒攤、商店街拱廊，同油尖旺夜景區分（運河倒影+招牌密度）。
+
+獻詞（關於頁，六語翻譯）：
+繁中：大阪特別篇與日文版，送給正在大阪升學的女兒 Audrey。
+願妳在異鄉的每條街道，都踩得穩、看得遠。
+English: The Osaka special chapter and the Japanese edition are for my
+daughter Audrey, now studying in Osaka. May every street in your new city
+feel steady under your wheels, and may you always see far ahead.
