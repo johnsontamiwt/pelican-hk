@@ -153,3 +153,68 @@ George 入列、背景精緻度提升、冇游標、廟頂冇真浮空。
 - 背景貼頂裁切（鐘樓尖頂、霓虹招牌頂字）同
   右邊緣截斷屋簷似浮空；巴士的士離地感。
 - 手機直幅知識卡偏大，遮車身下半。
+
+---
+
+# 新需求（2026-12-14）：「關於」頁 — 作者 M.J / Greate / 項目目的 / Simon 致敬
+
+Johnson 指示：遊戲加「關於」頁（開始畫面入口，六語 i18n，手機可捲動閱讀），
+內容如下，照用唔好改寫事實；其他語言翻譯，Simon 引文保留英文原文加譯文。
+完成後 build、push main、部署 pelicanride.hk，回報 SHA 等 Giselle 驗收。
+
+## 繁體中文版
+
+關於作者 M.J
+
+M.J（Johnson Tam）是 Greate (HK) Limited 的 AI IoT Solutions 副總裁，
+從事資訊科技逾三十年，近年專注 Agentic AI 與量化交易研究教學。
+
+《塘鵝環遊香港》是一個由人主導、多個 AI 協作生成的網上遊戲，目的有四：
+推廣香港旅遊，讓世界各地的人以六種語言踩單車遊覽香港地標；
+推廣單車運動，鼓勵以單車的速度慢慢認識一座城市；
+推廣 AI 的應用，展示多個 AI 代理分工協作、由人指揮的創作方式；
+以及作為 AI 對物理世界推理能力的持續跟進——一隻塘鵝踩單車，
+腳踏、翼扶把、重心與平衡，正是檢驗 AI 是否真正理解物理世界的試金石。
+
+本項目向 Simon Willison 致敬。他在 2025 年 6 月的文章
+《The last six months in LLMs, illustrated by pelicans on bicycles》中寫道：
+「Everyone needs their own benchmark. So I've been increasingly leaning on my own,
+which started as a joke but is beginning to show itself to actually be a little bit useful!」
+（每個人都需要自己的基準。我越來越倚重我自己的那個——它始於一個玩笑，
+卻開始顯得真的有點用！）
+
+他又說：「pelicans can't ride bicycles. They're the wrong shape!」
+（塘鵝根本踩不了單車，牠們的身形不對！）正因如此，
+一隻塘鵝能否踩得穩一輛單車，成了檢驗 AI 是否理解物理世界的絕佳試題。
+我們把他的玩笑認真做下去：讓塘鵝踩上香港、巴黎與台南的街頭。
+
+出處：https://simonwillison.net/2025/Jun/6/six-months-in-llms/
+
+## English version
+
+About the Author, M.J
+
+M.J (Johnson Tam) is Vice President of AI IoT Solutions at Greate (HK) Limited,
+with over thirty years in information technology, now focused on Agentic AI and
+quantitative trading research and teaching.
+
+Pelican Round Hong Kong is a human-directed, multi-AI collaborative web game
+with four aims: to promote Hong Kong tourism, inviting players worldwide to cycle
+past Hong Kong landmarks in six languages; to promote cycling, and the slower way
+of knowing a city that comes with it; to promote the application of AI, showing how
+multiple AI agents can create together under human direction; and to serve as an
+ongoing follow-up on AI's ability to reason about the physical world — a pelican on
+a bicycle, its pedals, wingtips on the handlebars, weight and balance, is a true
+test of whether AI understands physics.
+
+This project pays tribute to Simon Willison. In his June 2025 post
+"The last six months in LLMs, illustrated by pelicans on bicycles", he wrote:
+"Everyone needs their own benchmark. So I've been increasingly leaning on my own,
+which started as a joke but is beginning to show itself to actually be a little bit useful!"
+
+As he put it, "pelicans can't ride bicycles. They're the wrong shape!"
+That is exactly why a pelican on a bicycle makes such a good test of whether AI
+understands the physical world. We took his joke seriously, and put the pelican
+on the streets of Hong Kong, Paris and Tainan.
+
+Source: https://simonwillison.net/2025/Jun/6/six-months-in-llms/
