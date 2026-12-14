@@ -109,5 +109,5 @@ export class Traffic {
   /** Bring lane i, car j to x. Used for screenshots. */
   set(i, j, x) { const l = this.lanes[i]; l.off = x - l.cars[j].x0; }
 }
-export { ball, tube, rod, taperTube, box, cyl, surface };
+export { ball, tube, rod, taperTube, box, cyl, surface, assemble, set, duo, whole, wheel, lamps };
 void FONT;

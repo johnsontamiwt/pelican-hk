@@ -1,6 +1,7 @@
 {
   "$meta": {
     "name": "Deutsch",
+    "short": "DE",
     "tag": "de",
     "dir": "ltr",
     "match": [
@@ -106,11 +107,13 @@
     "making": "Die Musik wird erzeugt…",
     "tap": "Einmal tippen, dann startet die Musik.",
     "noAudio": "Dieser Browser kann keinen Ton abspielen.",
-    "ytLabel": "Link zur YouTube-Playlist",
+    "ytLabel": "YouTube-Playlist oder Video-Links",
     "ytPlay": "Abspielen",
     "ytStop": "Stopp",
-    "ytNote": "Erst nach „Abspielen“ wird YouTube kontaktiert. Die Playlist muss öffentlich oder nicht gelistet sein.",
-    "ytBad": "Das ist kein Playlist-Link. Er muss list= enthalten.",
+    "ytNote": "Erst nach „Abspielen“ wird YouTube kontaktiert. Die Playlist muss öffentlich oder nicht gelistet sein. Auch mehrere Video-Links sind möglich, sie laufen der Reihe nach.",
+    "ytBad": "Hier steht kein Link zu einer YouTube-Playlist oder einem Video.",
+    "ytRefused": "YouTube erlaubt diese Playlist nicht auf anderen Websites (Fehler {code}). Mit den Links der einzelnen Videos klappt es meistens.",
+    "ytGone": "Dieses Video läuft hier nicht (Fehler {code}). Es ist vielleicht privat, gelöscht oder auf anderen Websites gesperrt.",
     "ytFile": "Die Seite ist als lokale Datei geöffnet. YouTube zeigt dann eventuell Fehler 153. Über eine Webadresse klappt es zuverlässig.",
     "ytOpen": "Auf YouTube öffnen",
     "effects": "Fahrgeräusche",
@@ -141,6 +144,16 @@
       "name": "Sha Tin",
       "mood": "Nachmittag am Fluss",
       "story": "Familientag am Shing Mun"
+    },
+    "paris": {
+      "name": "Paris",
+      "mood": "Sonderreise · goldenes Licht",
+      "story": "Picknick unterm Eiffelturm"
+    },
+    "tainan": {
+      "name": "Tainan",
+      "mood": "Sonderreise · Abend in der Altstadt",
+      "story": "Ein Tag voller Leckereien"
     }
   },
   "rider": {
@@ -251,6 +264,46 @@
     "amah": {
       "name": "Amah Rock",
       "fact": "Ein natürlicher Fels auf dem Gipfel. Der Sage nach wartete hier eine Fischersfrau mit Kind, bis sie zu Stein wurde."
+    },
+    "arc": {
+      "name": "Triumphbogen & Champs-Élysées",
+      "fact": "Napoleon gab ihn {begun:year} in Auftrag, fertig wurde er {opened:year}. Die Allee davor ist {length:meter} lang; Gartenarchitekt Le Nôtre legte sie im 17. Jahrhundert an."
+    },
+    "obelisk": {
+      "name": "Obelisk auf der Concorde",
+      "fact": "Er stammt aus dem Tempel von Luxor in Ägypten und ist rund {age:number} Jahre alt. Seit {erected:year} steht er hier, {height:meter} hoch."
+    },
+    "seine": {
+      "name": "Brücke über die Seine",
+      "fact": "Vorbild ist der Pont Alexandre III, gebaut zur Weltausstellung {opened:year}. Ein einziger Stahlbogen von {span:meter} überspannt den Fluss ohne Pfeiler."
+    },
+    "eiffel": {
+      "name": "Eiffelturm",
+      "fact": "Gebaut zur Weltausstellung {opened:year}, zunächst nur für zwanzig Jahre genehmigt. Mit Antenne misst er heute {height:meter}."
+    },
+    "confucius": {
+      "name": "Konfuziustempel Tainan",
+      "fact": "Gegründet {built:year}, der erste Konfuziustempel Taiwans. Die Tafel „Erste Schule ganz Taiwans“ erinnert an die Schüler, die sich hier einschrieben."
+    },
+    "hayashi": {
+      "name": "Kaufhaus im Hayashi-Stil",
+      "fact": "Vorbild ist das Hayashi, eröffnet im {opened:month}, mit dem ersten gewerblichen Aufzug Südtaiwans. Nach der Restaurierung ist es bis heute geöffnet."
+    },
+    "chikan": {
+      "name": "Chihkan-Turm",
+      "fact": "Die Niederländer bauten hier {built:year} das Fort Provintia. Die heutigen chinesischen Pavillons wurden erst in der späten Qing-Zeit neu errichtet."
+    },
+    "guohua": {
+      "name": "Snacks in der Guohua-Straße",
+      "fact": "Danzai-Nudeln soll Ende des 19. Jahrhunderts ein Fischer erfunden haben, der sie außerhalb der Fangzeit an der Tragstange verkaufte. Kleine Schalen lassen Platz für den nächsten Stand."
+    },
+    "shennong": {
+      "name": "Shennong-Straße",
+      "fact": "Früher hieß sie Beishi-Straße und war eine Handelsstraße am Hafen der Fünf Kanäle. Viele alte zweistöckige Häuser stehen noch."
+    },
+    "anping": {
+      "name": "Altes Fort Anping",
+      "fact": "Im 17. Jahrhundert bauten die Niederländer hier Fort Zeelandia. Ziegelterrassen und Aussichtsturm kamen später; rund {wall:meter} der alten Außenmauer sind erhalten."
     }
   }
 }

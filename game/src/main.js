@@ -11,8 +11,10 @@ import { LOOP, makeSky } from './districts/kit.js';
 import { buildCentral } from './districts/central.js';
 import { buildYTM } from './districts/ytm.js';
 import { buildShatin } from './districts/shatin.js';
+import { buildParis } from './districts/paris.js';
+import { buildTainan } from './districts/tainan.js';
 import { ICONS } from './icons.js';
-import { Sound, BGM, FX, playlist, embed } from './sound.js';
+import { Sound, BGM, FX, playlist, videos, target, embed, onYouTube } from './sound.js';
 import { render as song, SCORES } from './music.js';
 import * as i18n from './i18n.js';
 import { t, format } from './i18n.js';
@@ -20,7 +22,7 @@ import { PARTS, TONE, PRESETS, PIECE, blank, clean, encode, decode, drift } from
 import { Post, TONES } from './atmos.js';
 import thumbs from 'thumbs';
 
-const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin };
+const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan };
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], opt = new URLSearchParams(location.hash.slice(1)); // 例：#quality=3；語言用 ?lang=ja
 
 /* ---------- state and preferences. Everything stays in this browser's localStorage; nothing is sent anywhere. ---------- */
@@ -28,7 +30,7 @@ const KEY = 'pelican-hk', load = () => { try { return JSON.parse(localStorage.ge
 const has = (list) => (v) => list.some((d) => d.id === v), one = (list) => (v) => list.includes(v), order = ['side', 'rear', 'front'];
 const S = { time: 0, dist: 0, wheel: 0, speed: 0, target: 16 / 3.6, paused: false, steer: 0, menu: true, got: new Set(Array.isArray(saved.got) ? saved.got.filter((id) => DISTRICTS.some((d) => d.marks.some((m) => m.id === id))) : []) };
 const PREF = { // name: [default, is it valid?]
-  lang: [null, i18n.exists], district: ['central', has(DISTRICTS)], rider: ['tong', has(ROSTER)], bike: ['road', has(BIKES)], view: ['side', one(order)], kmh: [16, (v) => v >= 6 && v <= 32], bgm: ['none', one(BGM)], yt: ['', (v) => typeof v === 'string' && v.length < 300],
+  lang: [null, i18n.exists], district: ['central', has(DISTRICTS)], rider: ['tong', has(ROSTER)], bike: ['road', has(BIKES)], view: ['side', one(order)], kmh: [16, (v) => v >= 6 && v <= 32], bgm: ['none', one(BGM)], yt: ['', (v) => typeof v === 'string' && v.length < 3001],
 };
 for (const [k, [d, ok]] of Object.entries(PREF)) { const v = opt.get(k) || saved[k]; S[k] = ok(v) ? v : d; } S.pal = clean(saved.pal); S.fx = Object.fromEntries(FX.map((k) => [k, saved.fx?.[k] === true])); S.url = new URLSearchParams(location.search).get('lang'); i18n.use(i18n.detect({ url: S.url, saved: S.lang }));
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...Object.fromEntries(Object.keys(PREF).map((k) => [k, S[k]])), pal: S.pal, fx: S.fx, got: [...S.got] })); } catch { /* 私隱模式：今次踩完就算 */ } };
@@ -135,7 +137,7 @@ function mood() { // what the district's own weather needs each frame
 const aim = V(); function draw() { mood(); renderer.info.reset(); W.mirror?.render(renderer, scene, camera, W.hide); post.render(scene, camera); }
 
 /* ---------- start screen ---------- */
-const sound = new Sound(S), GROUPS = { district: ['#pd', DISTRICTS.map((d) => ({ id: d.id, c: { central: '#1f6b4f', ytm: '#8a2464', shatin: '#2b6f93' }[d.id] }))], rider: ['#pr', ROSTER.map((r) => ({ id: r.id, c: r.color, k: r.id === 'ou' || r.id === 'mui' ? '#1d2a33' : '#fff' }))], bike: ['#pb', BIKES.map((b) => ({ id: b.id, c: '#23303a' }))] };
+const sound = new Sound(S), GROUPS = { district: ['#pd', DISTRICTS.map((d) => ({ id: d.id, c: { central: '#1f6b4f', ytm: '#8a2464', shatin: '#2b6f93', paris: '#8a6a2a', tainan: '#a3402c' }[d.id] }))], rider: ['#pr', ROSTER.map((r) => ({ id: r.id, c: r.color, k: r.id === 'ou' || r.id === 'mui' ? '#1d2a33' : '#fff' }))], bike: ['#pb', BIKES.map((b) => ({ id: b.id, c: '#23303a' }))] };
 for (const [key, [sel, items]] of Object.entries(GROUPS)) {
   const row = $(sel + ' .row'); row.innerHTML = items.map((o) => `<button class="opt" role="radio" data-id="${o.id}" style="--c:${o.c};--k:${o.k || '#fff'}">${thumbs[`${key}-${o.id}`] ? `<img alt="" src="${thumbs[`${key}-${o.id}`]}">` : ''}<span><b></b><small></small></span></button>`).join('');
   row.addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (b) pick(key, b.dataset.id); }); arrows(row, '.opt', (b) => pick(key, b.dataset.id));
@@ -156,10 +158,10 @@ let tab = 'pick'; function setTab(id) { tab = id; for (const k of ['pick', 'pal'
 $$('[data-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab))); arrows($('.tabs'), 'button', (b) => setTab(b.dataset.tab));
 
 /* ---------- language ---------- */
-const langList = () => { $('#lang').innerHTML = i18n.locales().map((l) => `<option value="${l.code}" lang="${l.tag}" dir="${l.dir}">${l.name}</option>`).join(''); };
+const langList = () => { $('#lang').innerHTML = i18n.locales().map((l) => `<option value="${l.code}" lang="${l.tag}" dir="${l.dir}">${l.name} · ${l.short}</option>`).join(''); };
 $('#lang').addEventListener('change', (e) => { S.lang = e.target.value; if (S.url) { S.url = null; try { const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null, '', u); } catch { /* 本機檔案改唔到網址 */ } } setLang(S.lang); persist(); });
 function setLang(id) {
-  const l = i18n.use(id), root = document.documentElement; root.lang = l.tag; root.dir = l.dir; document.title = t('app.title'); $('#lang').value = l.code; $('#over').textContent = t('app.small'); $('#over').lang = /[\u3400-\u9fff]/.test(t('app.small')) ? 'zh-Hant-HK' : 'en';
+  const l = i18n.use(id), root = document.documentElement; root.lang = l.tag; root.dir = l.dir; document.title = t('app.title'); $('#lang').value = l.code; $('.lang b').textContent = l.name; $('.lang i').textContent = l.short; $('#over').textContent = t('app.small'); $('#over').lang = /[\u3400-\u9fff]/.test(t('app.small')) ? 'zh-Hant-HK' : 'en';
   $$('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); }); $$('[data-a]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.a))); $$('[data-p]').forEach((e) => { e.placeholder = t(e.dataset.p); }); $$('.stamp span').forEach((e, i) => { e.textContent = t(i ? 'hud.stampBottom' : 'hud.stampTop'); });
   for (const [key, [sel]] of Object.entries(GROUPS)) $$(sel + ' .opt').forEach((b) => { b.querySelector('b').textContent = tn(key, b.dataset.id); b.querySelector('small').textContent = ts(key, b.dataset.id); });
   $('#card').classList.remove('show'); setPaused(S.paused); marks(); palette(); syncSpeed(); soundUI(); note(); arm(false); if (W) hud();
@@ -191,14 +193,27 @@ $('#bgm').innerHTML = BGM.map((k) => `<button role="radio" data-bgm="${k}"></but
 function soundUI() {
   $$('[data-bgm]').forEach((b) => { const on = b.dataset.bgm === S.bgm; b.textContent = t('sound.bgm.' + b.dataset.bgm); b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }); $$('[data-fx]').forEach((b) => { b.firstChild.textContent = t('sound.fx.' + b.dataset.fx); b.setAttribute('aria-checked', S.fx[b.dataset.fx]); });
   const any = (S.bgm !== 'none' && (S.bgm !== 'yt' || playing)) || FX.some((k) => S.fx[k]), need = (S.bgm === 'coast' || S.bgm === 'wind' || FX.some((k) => S.fx[k])) && !sound.live; $('#snd').classList.toggle('lit', any); $('#sndmsg').textContent = need && mute ? t('sound.noAudio') : need ? t('sound.tap') : sound.busy ? t('sound.making') : '';
-  $('#ytbox').hidden = S.bgm !== 'yt'; $('#ytgo').textContent = t(playing ? 'sound.ytStop' : 'sound.ytPlay'); if (document.activeElement !== $('#yt')) $('#yt').value = S.yt; $('#ytmsg').textContent = $('#ytmsg').classList.contains('bad') ? t('sound.ytBad') : t('sound.ytNote') + (location.protocol === 'file:' ? ' ' + t('sound.ytFile') : '');
+  ytBad(); $('#ytbox').hidden = S.bgm !== 'yt'; $('#ytgo').textContent = t(playing ? 'sound.ytStop' : 'sound.ytPlay'); if (document.activeElement !== $('#yt')) $('#yt').value = S.yt; $('#ytmsg').textContent = $('#ytmsg').classList.contains('bad') ? t('sound.ytBad') : t('sound.ytNote') + (location.protocol === 'file:' ? ' ' + t('sound.ytFile') : '');
 }
 let playing = null, mute = false;
 function setBgm(k) { if (S.bgm === 'yt' && k !== 'yt') youtube(null); S.bgm = k; if (k === 'coast' || k === 'wind') lastSong = k; persist(); mute = k !== 'none' && k !== 'yt' && !sound.wake(); sound.music(); soundUI(); }
-/** The YouTube player is only created after someone presses Play, and removed on Stop. */
-function youtube(id) { playing = id; const f = $('#frame'); f.textContent = ''; $('#player').hidden = !id; document.body.classList.toggle('yt', !!id); if (id) { const i = document.createElement('iframe'); i.title = 'YouTube'; i.allow = 'autoplay; encrypted-media; picture-in-picture'; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.src = embed(id); f.append(i); $('#ytopen').href = 'https://www.youtube.com/playlist?list=' + id; } soundUI(); }
+/** The YouTube player is only created after someone presses Play, and removed on Stop. A list that YouTube refuses to show on other sites leaves a dead player, so errors are listened for and explained. */
+let yt = null;
+function youtube(to) {
+  clearInterval(yt?.hello); yt = playing = to; const f = $('#frame'); f.textContent = ''; $('#player').hidden = !to; document.body.classList.toggle('yt', !!to);
+  if (to) { const i = document.createElement('iframe'), say = (o) => i.contentWindow?.postMessage(JSON.stringify({ id: 'yt', ...o }), 'https://www.youtube-nocookie.com'); i.title = 'YouTube'; i.allow = 'autoplay; encrypted-media; picture-in-picture'; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.src = embed(to) + (location.protocol === 'file:' ? '' : '&origin=' + encodeURIComponent(location.origin)); f.append(i); $('#ytopen').href = onYouTube(to); let n = 0;
+    Object.assign(to, { i, say, left: 8, bad: null, hello: setInterval(() => { if (n++ > 40) clearInterval(to.hello); say({ event: 'listening' }); say({ event: 'command', func: 'addEventListener', args: ['onError'] }); }, 500) }); }
+  soundUI();
+}
+addEventListener('message', (e) => {
+  if (!yt?.i || e.source !== yt.i.contentWindow) return; let d; try { d = JSON.parse(e.data); } catch { return; } if (d.info?.playlist) yt.queue = d.info.playlist.length; if (d.event !== 'onError') return; const now = Date.now(); if (now - (yt.at || 0) < 700) return; yt.at = now;
+  if (d.info !== 153 && (yt.list ? yt.queue : yt.ids.length) > 1 && yt.left-- > 0) return yt.say({ event: 'command', func: 'nextVideo', args: [] });      // one song cannot be played here: go on to the next
+  if (d.info !== 153 && yt.list && !yt.queue && yt.ids.length) return youtube({ list: null, ids: yt.ids });                                       // the list is refused, but the link also named a video
+  clearInterval(yt.hello); yt.bad = { code: d.info, list: !!yt.list && !yt.queue }; yt.i.remove(); ytBad();
+});
+function ytBad() { const b = yt?.bad; if (!b) return; const p = document.createElement('p'); p.setAttribute('role', 'alert'); p.textContent = t(b.code === 153 ? 'sound.ytFile' : b.list ? 'sound.ytRefused' : 'sound.ytGone', { code: String(b.code) }); $('#frame').replaceChildren(p); }
 $('#bgm').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setBgm(b.dataset.bgm); }); arrows($('#bgm'), 'button', (b) => setBgm(b.dataset.bgm)); $('#fx').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.fx[b.dataset.fx] = !S.fx[b.dataset.fx]; persist(); if (S.fx[b.dataset.fx]) sound.wake(); soundUI(); });
-$('#yt').addEventListener('input', (e) => { S.yt = e.target.value.trim(); $('#ytmsg').classList.remove('bad'); persist(); soundUI(); }); $('#ytgo').addEventListener('click', () => { const id = playing ? null : playlist(S.yt), bad = !playing && !id; $('#ytmsg').classList.toggle('bad', bad); youtube(id); }); $('#yt').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !playing) $('#ytgo').click(); }); $('#ytx').addEventListener('click', () => youtube(null));
+$('#yt').addEventListener('input', (e) => { S.yt = e.target.value.trim(); $('#ytmsg').classList.remove('bad'); persist(); soundUI(); }); $('#ytgo').addEventListener('click', () => { const to = playing ? null : target(S.yt), bad = !playing && !to; $('#ytmsg').classList.toggle('bad', bad); youtube(to); }); $('#yt').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !playing) $('#ytgo').click(); }); $('#ytx').addEventListener('click', () => youtube(null));
 function popSound(on) { $('#pop').hidden = !on; $('#snd').setAttribute('aria-expanded', on); if (on) $('#card').classList.remove('show'); }
 $('#snd').addEventListener('click', () => popSound($('#pop').hidden)); $('#popx').addEventListener('click', () => { popSound(false); $('#snd').focus(); });
 // Remembered music and sounds start at the first tap or key, as browsers require. YouTube always waits for its own button.
@@ -237,7 +252,7 @@ langList(); setLang(i18n.locale().code); setTab('pick'); $('#boot p').textConten
 setTimeout(() => {
   setView(S.view, true); S.speed = 14 / 3.6; travel(S.district); cast(); setMenu(opt.get('go') == null); world(0); updateCamera(0, true); hud(); renderer.compile(scene, camera); draw(); document.body.classList.add('ready'); prev = performance.now(); requestAnimationFrame(frame);
   /* 俾 game/tools 影相同測試用 */
-  window.PELICAN = { post, light, sound, song, SCORES, i18n, ids: { rider: ROSTER.map((r) => r.id), bike: BIKES.map((b) => b.id) }, langList, setLang, setPal, setTab, encode, decode, drift, playlist, embed, clean, card, S, VIEWS, THREE, scene, camera, renderer, cam, get W() { return W; }, get bird() { return bird; }, get bike() { return bike; }, get team() { return team; }, fly, setView, setSpeed, setPaused, setMenu, district,
+  window.PELICAN = { post, light, sound, song, SCORES, i18n, ids: { rider: ROSTER.map((r) => r.id), bike: BIKES.map((b) => b.id) }, langList, setLang, setPal, setTab, encode, decode, drift, playlist, videos, target, embed, clean, card, S, VIEWS, THREE, scene, camera, renderer, cam, get W() { return W; }, get bird() { return bird; }, get bike() { return bike; }, get team() { return team; }, fly, setView, setSpeed, setPaused, setMenu, district,
     manual(on = true) { manual = on; if (!on) { prev = performance.now(); requestAnimationFrame(frame); } }, run(sec) { for (let i = 0, n = Math.round(sec * 60); i < n; i++) { step(1 / 60); tick(1 / 60); } },
     set(o) { const go = o.district && o.district !== S.district; Object.assign(S, o); marks(); palette(); if (go) travel(S.district); cast(); world(0); }, at(s) { S.dist = s; for (const k in seen) seen[k] = false; world(0); settle(); },
     shot(view, ov = null) { if (view) setView(view, true); override = ov; updateCamera(0, true); hud(); draw(); draw(); }, stats: () => ({ level, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }) };

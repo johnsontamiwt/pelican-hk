@@ -4,8 +4,8 @@ import FILES from 'locales';
 
 const all = {}; let cur = 'zh-Hant', warned = new Set();
 const leaf = (o, path) => { for (const k of path.split('.')) { if (o == null || typeof o !== 'object') return undefined; o = o[k]; } return typeof o === 'string' && o ? o : undefined; };
-/** Adds or replaces a locale. `$meta`: name, tag (BCP 47, for <html lang> and Intl), dir, match (browser tags it covers), fallback, order. */
-export function register(code, data) { const m = data.$meta || {}; all[code] = { data, code, name: m.name || code, tag: m.tag || code, dir: m.dir === 'rtl' ? 'rtl' : 'ltr', match: m.match || [code], order: m.order ?? 99, chain: [...new Set([code, ...(m.fallback || []), ...(code.startsWith('zh') ? ['zh-Hant', 'en'] : ['en', 'zh-Hant'])])], f: {} }; }
+/** Adds or replaces a locale. `$meta`: name (as its own speakers write it), short (letters shown beside it), tag (BCP 47, for <html lang> and Intl), dir, match (browser tags it covers), fallback, order. */
+export function register(code, data) { const m = data.$meta || {}; all[code] = { data, code, name: m.name || code, short: m.short || code.toUpperCase(), tag: m.tag || code, dir: m.dir === 'rtl' ? 'rtl' : 'ltr', match: m.match || [code], order: m.order ?? 99, chain: [...new Set([code, ...(m.fallback || []), ...(code.startsWith('zh') ? ['zh-Hant', 'en'] : ['en', 'zh-Hant'])])], f: {} }; }
 export const unregister = (code) => { delete all[code]; };
 for (const [code, data] of Object.entries(FILES)) register(code, data);
 
@@ -19,8 +19,8 @@ export function match(tag) {
   const s = String(tag || '').trim().toLowerCase().replace(/_/g, '-'); let best = null, n = 0; if (!s) return null;
   for (const l of Object.values(all)) for (const m of [l.code, ...l.match].map((x) => x.toLowerCase())) if ((s === m || s.startsWith(m + '-')) && m.length > n) { best = l.code; n = m.length; } return best;
 }
-/** ?lang= in the address, then the player's saved choice, then the browser's own list, then English. */
-export function detect({ url = null, saved = null, browser = navigator.languages || [navigator.language] } = {}) { return match(url) || (exists(saved) ? saved : null) || browser.map(match).find(Boolean) || 'en'; }
+/** ?lang= in the address, then the player's saved choice, then the browser's own list in order, then Traditional Chinese. Nothing detected is ever saved: only a choice made by hand is. */
+export function detect({ url = null, saved = null, browser = navigator.languages || [navigator.language] } = {}) { return match(url) || (exists(saved) ? saved : null) || browser.map(match).find(Boolean) || 'zh-Hant'; }
 
 /* Numbers and dates always go through Intl. In a text: {n:number} {n:meter} {d:year} {d:month}. Dates are 'YYYY' or 'YYYY-MM'. */
 const KIND = {

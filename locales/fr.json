@@ -1,0 +1,309 @@
+{
+  "$meta": {
+    "name": "Français",
+    "short": "FR",
+    "tag": "fr",
+    "dir": "ltr",
+    "match": [
+      "fr"
+    ],
+    "fallback": [
+      "zh-Hant",
+      "en"
+    ],
+    "order": 6
+  },
+  "app": {
+    "title": "Un pélican à Hong Kong",
+    "small": "塘鵝環遊香港",
+    "loading": "On prépare les vélos…",
+    "noWebGL": "WebGL n’est pas disponible sur cet appareil ou ce navigateur : la vue 3D ne peut pas s’afficher. Essayez un autre navigateur.",
+    "going": "En route vers {district}…",
+    "canvas": "Vue 3D d’un pélican qui traverse Hong Kong à vélo"
+  },
+  "menu": {
+    "language": "Langue",
+    "tabChoose": "Choisir",
+    "tabColours": "Couleurs",
+    "tabSound": "Son",
+    "where": "Où aller",
+    "who": "Qui pédale",
+    "which": "Quel vélo",
+    "summary": "{rider} part pour {district}. Monture : {bike}.",
+    "story": "Histoire : {story}",
+    "go": "En selle !"
+  },
+  "hud": {
+    "change": "Changer",
+    "stamps": "Tampons",
+    "collected": "obtenu",
+    "notYet": "pas encore obtenu",
+    "passing": "Ici : ",
+    "next": "Ensuite : ",
+    "distance": "{place}, {distance:meter}",
+    "camera": "Caméra",
+    "side": "Côté",
+    "rear": "Arrière",
+    "front": "Avant",
+    "speed": "Vitesse",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "close": "Fermer",
+    "stampTop": "J’y",
+    "stampBottom": "étais",
+    "kmh": "km/h"
+  },
+  "palette": {
+    "presets": "Palettes toutes prêtes",
+    "custom": "Créez la vôtre",
+    "frame": "Cadre",
+    "accent": "Détails du vélo",
+    "time": "Moment de la journée",
+    "tone": {
+      "auto": "D’origine",
+      "dawn": "Matin",
+      "dusk": "Crépuscule",
+      "night": "Nuit"
+    },
+    "set": {
+      "own": "D’origine",
+      "coast": "Littoral",
+      "mint": "Matin menthe",
+      "sunset": "Coucher de soleil",
+      "neon": "Nuit néon",
+      "tea": "Thé au lait"
+    },
+    "undo": "Annuler",
+    "undoAll": "Tout annuler",
+    "part": {
+      "cap": "Casquette",
+      "scarf": "Écharpe",
+      "kerchief": "Foulard",
+      "strap": "Sangle photo",
+      "helmet": "Casque",
+      "chin": "Jugulaire",
+      "flatcap": "Casquette plate",
+      "towel": "Rayures de la serviette"
+    },
+    "warn": "{item} : trop loin de la couleur fétiche ({rider}). Vos amis risquent de ne pas reconnaître ce pélican.",
+    "warnAs": "{item} : trop loin de la couleur fétiche ({rider}) et proche d’une autre ({other}).",
+    "warnFix": "Remettre la couleur fétiche",
+    "code": "Code de palette",
+    "copy": "Copier",
+    "copied": "Copié",
+    "paste": "Collez le code d’un ami",
+    "apply": "Appliquer",
+    "codeOk": "Palette appliquée.",
+    "codeBad": "Ce n’est pas un code de palette. Exemple : "
+  },
+  "sound": {
+    "music": "Musique",
+    "bgm": {
+      "none": "Muet",
+      "coast": "Mélodie synthé du littoral",
+      "wind": "Vent arrière (création originale, esprit mousson)",
+      "yt": "Ma playlist YouTube"
+    },
+    "making": "Création de la mélodie…",
+    "tap": "Touchez l’écran pour lancer la musique.",
+    "noAudio": "Ce navigateur ne peut pas lire le son.",
+    "ytLabel": "Liens YouTube (playlist ou vidéos)",
+    "ytPlay": "Lire",
+    "ytStop": "Arrêter",
+    "ytNote": "Aucune connexion à YouTube avant d’appuyer sur « Lire ». La playlist doit être publique ou non répertoriée. Vous pouvez aussi coller plusieurs liens de vidéos, lues dans l’ordre.",
+    "ytBad": "Aucun lien de playlist ou de vidéo YouTube ici.",
+    "ytRefused": "YouTube n’autorise pas cette playlist sur d’autres sites (erreur {code}). Coller les liens de ses vidéos fonctionne généralement.",
+    "ytGone": "Cette vidéo ne peut pas être lue ici (erreur {code}). Elle est peut-être privée, supprimée ou bloquée sur les autres sites.",
+    "ytFile": "Vous avez ouvert cette page depuis un fichier local : YouTube peut afficher l’erreur 153. Depuis une adresse web, la lecture est fiable.",
+    "ytOpen": "Ouvrir dans YouTube",
+    "effects": "Bruitages",
+    "fx": {
+      "wind": "Vent",
+      "pedal": "Pédales",
+      "chain": "Chaîne",
+      "street": "Rue"
+    }
+  },
+  "settings": {
+    "reset": "Réinitialiser les préférences",
+    "resetSure": "Appuyez encore pour réinitialiser",
+    "resetNote": "Vos choix restent sur cet appareil. La réinitialisation conserve vos tampons."
+  },
+  "district": {
+    "central": {
+      "name": "Central et l’Ouest",
+      "mood": "Tramways du matin",
+      "story": "Rendez-vous sur les marches de pierre"
+    },
+    "ytm": {
+      "name": "Yau Tsim Mong",
+      "mood": "Néons à la nuit tombée",
+      "story": "Chasse au trésor au marché de nuit"
+    },
+    "shatin": {
+      "name": "Sha Tin",
+      "mood": "Après-midi sur les rives",
+      "story": "Une journée en famille sur la Shing Mun"
+    },
+    "paris": {
+      "name": "Paris",
+      "mood": "Voyage spécial · heure dorée",
+      "story": "Pique-nique sous la tour"
+    },
+    "tainan": {
+      "name": "Tainan",
+      "mood": "Voyage spécial · la vieille ville au couchant",
+      "story": "Une journée gourmande dans l’ancienne capitale"
+    }
+  },
+  "rider": {
+    "tong": {
+      "name": "Ah Tong",
+      "role": "Notre héros"
+    },
+    "ou": {
+      "name": "Siu Au",
+      "role": "Sa petite amie"
+    },
+    "mui": {
+      "name": "Tong Mui",
+      "role": "Sa petite sœur"
+    },
+    "suk": {
+      "name": "Oncle Tong",
+      "role": "Le papa"
+    },
+    "george": {
+      "name": "George",
+      "role": "L’ami du littoral"
+    }
+  },
+  "bike": {
+    "road": {
+      "name": "Vélo de route",
+      "note": "Coursier en 700c"
+    },
+    "mtb": {
+      "name": "VTT",
+      "note": "Gros pneus"
+    },
+    "dahon": {
+      "name": "Style Dahon",
+      "note": "Pliant 20 pouces"
+    },
+    "brompton": {
+      "name": "Style Brompton",
+      "note": "Pliant 16 pouces"
+    },
+    "birdy": {
+      "name": "Style Birdy",
+      "note": "18 pouces, tout suspendu"
+    },
+    "moulton": {
+      "name": "Style Alex Moulton",
+      "note": "Petites roues, cadre treillis"
+    },
+    "strida": {
+      "name": "Style Strida",
+      "note": "Pliant, cadre en A"
+    },
+    "reach": {
+      "name": "Style Pacific Reach",
+      "note": "20 pouces, suspension arrière"
+    },
+    "vintage": {
+      "name": "Vélo rétro",
+      "note": "Selle en cuir, panier"
+    }
+  },
+  "mark": {
+    "slab": {
+      "name": "Rue des Dalles de pierre",
+      "fact": "Son vrai nom est Pottinger Street, d’après le premier gouverneur de Hong Kong. Ses dalles inégales évitent de glisser et laissent filer la pluie."
+    },
+    "escalator": {
+      "name": "Escalator des Mid-Levels",
+      "fact": "Ouvert en {opened:year}, il s’étire sur plus de {length:meter} et grimpe de {rise:meter} entre Central et les Mid-Levels."
+    },
+    "tower": {
+      "name": "Tour style IFC",
+      "fact": "Inspirée de Two IFC : {floors:number} étages, achevée en {opened:year}, elle fut un temps la plus haute tour de Hong Kong."
+    },
+    "wheel": {
+      "name": "Grande roue de Hong Kong",
+      "fact": "Haute de {height:meter}, avec {cabins:number} cabines, elle tourne sur le front de mer de Central depuis {opened:month}."
+    },
+    "neon": {
+      "name": "Rue des néons",
+      "fact": "Chaque enseigne est façonnée à la main, trait par trait, dans des tubes de verre ramollis à la flamme."
+    },
+    "temple": {
+      "name": "Marché de nuit de Temple Street",
+      "fact": "La rue doit son nom à son temple de Tin Hau. La nuit venue, elle devient un marché en plein air."
+    },
+    "clock": {
+      "name": "Tour de l’horloge de Tsim Sha Tsui",
+      "fact": "Achevée en {opened:year} et haute de {height:meter}, c’est tout ce qui reste de l’ancienne gare de Kowloon."
+    },
+    "stars": {
+      "name": "Avenue des Stars",
+      "fact": "Depuis sa réouverture en {reopened:year}, les empreintes de mains des stars ornent la rambarde en bois, et non plus le sol."
+    },
+    "chekung": {
+      "name": "Temple de Che Kung",
+      "fact": "À Tai Wai, la salle principale actuelle date de {opened:year}. Les fidèles y font tourner des moulins à vent pour attirer la chance."
+    },
+    "river": {
+      "name": "Rivière Shing Mun et pont Lek Yuen",
+      "fact": "Le cours inférieur était autrefois une baie, Tide Cove. Les remblais de la ville nouvelle en ont fait un canal dès les années 1970."
+    },
+    "pagoda": {
+      "name": "Monastère des Dix Mille Bouddhas",
+      "fact": "Achevé en {opened:year}, il possède une pagode de neuf étages et abrite en réalité près de {statues:number} statues de Bouddha."
+    },
+    "amah": {
+      "name": "Rocher Amah",
+      "fact": "Un rocher naturel au sommet d’une colline. Selon la légende, une femme de pêcheur, son enfant sur le dos, y attendit son mari chaque jour jusqu’à devenir pierre."
+    },
+    "arc": {
+      "name": "Arc de Triomphe et Champs-Élysées",
+      "fact": "Commandé par Napoléon en {begun:year}, il fut achevé en {opened:year}. Devant lui, l’avenue s’étire sur {length:meter} ; Le Nôtre la traça au XVIIe siècle."
+    },
+    "obelisk": {
+      "name": "Obélisque de la Concorde",
+      "fact": "Venu du temple de Louxor, en Égypte, il a environ {age:number} ans. Dressé sur la place en {erected:year}, il mesure {height:meter}."
+    },
+    "seine": {
+      "name": "Pont sur la Seine",
+      "fact": "Inspiré du pont Alexandre III, construit pour l’Exposition universelle de {opened:year}. Une seule arche d’acier de {span:meter} franchit le fleuve, sans pile dans l’eau."
+    },
+    "eiffel": {
+      "name": "Tour Eiffel",
+      "fact": "Construite pour l’Exposition universelle de {opened:year}, elle ne devait rester debout que vingt ans. Avec son antenne, elle atteint aujourd’hui {height:meter}."
+    },
+    "confucius": {
+      "name": "Temple de Confucius de Tainan",
+      "fact": "Fondé en {built:year}, c’est le premier temple de Confucius de Taïwan. Son enseigne, « première école de tout Taïwan », rappelle que les élèves venaient s’y inscrire."
+    },
+    "hayashi": {
+      "name": "Grand magasin style Hayashi",
+      "fact": "Inspiré du Hayashi, ouvert en {opened:month}, avec le premier ascenseur commercial du sud de Taïwan. Restauré, il accueille toujours des clients."
+    },
+    "chikan": {
+      "name": "Tour Chihkan",
+      "fact": "Les Néerlandais bâtirent ici le fort Provintia en {built:year}. Les pavillons chinois actuels ont été reconstruits à la fin de la dynastie Qing."
+    },
+    "guohua": {
+      "name": "Petits plats de la rue Guohua",
+      "fact": "Les nouilles danzai seraient nées avec un pêcheur de la fin du XIXe siècle, qui les vendait à la palanche hors saison. De petits bols, pour garder de la place au stand suivant."
+    },
+    "shennong": {
+      "name": "Rue Shennong",
+      "fact": "Autrefois rue Beishi, c’était une rue marchande au bord du port des Cinq Canaux. Beaucoup de vieilles maisons à étage y sont encore debout."
+    },
+    "anping": {
+      "name": "Vieux fort d’Anping",
+      "fact": "Les Néerlandais y bâtirent le fort Zeelandia au XVIIe siècle. Terrasses de brique et tour de guet sont plus récentes ; il reste environ {wall:meter} du mur d’origine."
+    }
+  }
+}

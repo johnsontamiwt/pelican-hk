@@ -14,9 +14,11 @@
 <canvas id="c" data-a="app.canvas"></canvas>
 <div class="vig"></div>
 
+<div class="lang"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><b></b><i></i><svg class="dn" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg><select id="lang" data-a="menu.language"></select></div>
+
 <section id="menu" data-a="app.title">
   <header class="title"><p id="over"></p><h1 data-t="app.title"></h1></header>
-  <div class="bar"><div class="tabs" role="tablist"><button role="tab" id="tb-pick" aria-controls="t-pick" data-tab="pick" data-t="menu.tabChoose"></button><button role="tab" id="tb-pal" aria-controls="t-pal" data-tab="pal" data-t="menu.tabColours"></button><button role="tab" id="tb-snd" aria-controls="t-snd" data-tab="snd" data-t="menu.tabSound"></button></div><select id="lang" data-a="menu.language"></select></div>
+  <div class="bar"><div class="tabs" role="tablist"><button role="tab" id="tb-pick" aria-controls="t-pick" data-tab="pick" data-t="menu.tabChoose"></button><button role="tab" id="tb-pal" aria-controls="t-pal" data-tab="pal" data-t="menu.tabColours"></button><button role="tab" id="tb-snd" aria-controls="t-snd" data-tab="snd" data-t="menu.tabSound"></button></div></div>
   <div class="picks" id="t-pick" role="tabpanel" aria-labelledby="tb-pick">
     <fieldset id="pd"><legend data-t="menu.where"></legend><div class="row" role="radiogroup" data-a="menu.where"></div></fieldset>
     <fieldset id="pr"><legend data-t="menu.who"></legend><div class="row" role="radiogroup" data-a="menu.who"></div></fieldset>
@@ -30,7 +32,7 @@
   </div>
   <div class="picks sheet" id="t-snd" role="tabpanel" aria-labelledby="tb-snd" hidden><div id="sndbox">
     <fieldset><legend data-t="sound.music"></legend><div class="list" id="bgm" role="radiogroup" data-a="sound.music"></div><p class="note" id="sndmsg" role="status"></p></fieldset>
-    <fieldset id="ytbox" hidden><legend data-t="sound.ytLabel"></legend><div class="line"><input id="yt" inputmode="url" data-a="sound.ytLabel" placeholder="https://www.youtube.com/playlist?list=…" autocomplete="off" spellcheck="false" maxlength="300"><button class="btn" id="ytgo"></button></div><p class="note" id="ytmsg" role="status"></p></fieldset>
+    <fieldset id="ytbox" hidden><legend data-t="sound.ytLabel"></legend><div class="line"><input id="yt" inputmode="url" data-a="sound.ytLabel" placeholder="https://www.youtube.com/playlist?list=…" autocomplete="off" spellcheck="false" maxlength="3000"><button class="btn" id="ytgo"></button></div><p class="note" id="ytmsg" role="status"></p></fieldset>
     <fieldset><legend data-t="sound.effects"></legend><div class="fx" id="fx"></div></fieldset>
   </div></div>
   <div class="reset" id="resetrow" hidden><button class="link" id="reset" data-t="settings.reset"></button><span data-t="settings.resetNote"></span></div>

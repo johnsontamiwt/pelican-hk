@@ -1,6 +1,7 @@
 {
   "$meta": {
     "name": "English",
+    "short": "EN",
     "tag": "en",
     "dir": "ltr",
     "match": [
@@ -9,7 +10,7 @@
     "fallback": [
       "zh-Hant"
     ],
-    "order": 4
+    "order": 3
   },
   "app": {
     "title": "Pelican Round Hong Kong",
@@ -105,11 +106,13 @@
     "making": "Building the tune…",
     "tap": "Tap anywhere to start the music.",
     "noAudio": "This browser cannot play sound.",
-    "ytLabel": "YouTube playlist link",
+    "ytLabel": "YouTube playlist or video links",
     "ytPlay": "Play",
     "ytStop": "Stop",
-    "ytNote": "Nothing connects to YouTube until you press Play. The playlist must be public or unlisted.",
-    "ytBad": "That is not a playlist link. It needs a list= part.",
+    "ytNote": "Nothing connects to YouTube until you press Play. A playlist must be public or unlisted. You can also paste several video links to play in order.",
+    "ytBad": "There is no YouTube playlist or video link here.",
+    "ytRefused": "YouTube does not allow this playlist on other sites (error {code}). Pasting the links of its videos instead usually works.",
+    "ytGone": "This video cannot be played here (error {code}). It may be private, deleted, or not allowed on other sites.",
     "ytFile": "You opened this page as a local file, so YouTube may show error 153. It works reliably from a web address.",
     "ytOpen": "Open in YouTube",
     "effects": "Ride sounds",
@@ -140,6 +143,16 @@
       "name": "Sha Tin",
       "mood": "Riverside afternoon",
       "story": "Family Day on the Shing Mun"
+    },
+    "paris": {
+      "name": "Paris",
+      "mood": "Special trip · golden hour",
+      "story": "Picnic under the Tower"
+    },
+    "tainan": {
+      "name": "Tainan",
+      "mood": "Special trip · old city sunset",
+      "story": "Eating All Day in the Old Capital"
     }
   },
   "rider": {
@@ -250,6 +263,46 @@
     "amah": {
       "name": "Amah Rock",
       "fact": "A natural hilltop rock. Legend says a fisherman’s wife waited here daily, child on her back, until she turned to stone."
+    },
+    "arc": {
+      "name": "Arc de Triomphe & Champs-Élysées",
+      "fact": "Ordered by Napoleon in {begun:year}, finished in {opened:year}. Le Nôtre laid out the avenue, {length:meter} long, in the 17th century."
+    },
+    "obelisk": {
+      "name": "Concorde Obelisk",
+      "fact": "It comes from the temple of Luxor in Egypt and is about {age:number} years old. Raised here in {erected:year}, it stands {height:meter} tall."
+    },
+    "seine": {
+      "name": "Bridge over the Seine",
+      "fact": "Modelled on the Pont Alexandre III, built for the {opened:year} World’s Fair. One steel arch of {span:meter} crosses the river with no pier in the water."
+    },
+    "eiffel": {
+      "name": "Eiffel Tower",
+      "fact": "Built for the {opened:year} World’s Fair with a permit for only twenty years. With its antenna it now reaches {height:meter}."
+    },
+    "confucius": {
+      "name": "Tainan Confucius Temple",
+      "fact": "Founded in {built:year}, the first Confucius temple in Taiwan. Its gate reads “first school of all Taiwan”: early Qing students had to enrol here."
+    },
+    "hayashi": {
+      "name": "Hayashi-style Department Store",
+      "fact": "Modelled on Hayashi, opened in {opened:month} with the first commercial lift in southern Taiwan. Restored, it is still trading today."
+    },
+    "chikan": {
+      "name": "Chihkan Tower",
+      "fact": "The Dutch built Fort Provintia here in {built:year}. The Chinese pavilions you see now were rebuilt in the late Qing dynasty."
+    },
+    "guohua": {
+      "name": "Guohua Street Snacks",
+      "fact": "A fisherman is said to have started danzai noodles in the late 19th century, selling them from a shoulder pole in the off season."
+    },
+    "shennong": {
+      "name": "Shennong Street",
+      "fact": "Once called Beishi Street, it was a quayside trading street of the old Five Channels harbour. Many two-storey old houses still line it."
+    },
+    "anping": {
+      "name": "Anping Old Fort",
+      "fact": "The Dutch built Fort Zeelandia here in the 17th century. The brick terraces and lookout came later; about {wall:meter} of the original outer wall survives."
     }
   }
 }
