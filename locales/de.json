@@ -142,7 +142,7 @@
     "q1": "Jeder braucht seinen eigenen Benchmark. Ich verlasse mich deshalb immer mehr auf meinen eigenen. Er begann als Scherz, erweist sich aber langsam tatsächlich als ein kleines bisschen nützlich!",
     "again": "Und weiter:",
     "q2": "Pelikane können nicht Fahrrad fahren. Sie haben die falsche Form!",
-    "why": "Genau deshalb zeigt ein Pelikan auf dem Fahrrad so gut, ob KI die physische Welt versteht. Wir haben seinen Scherz ernst genommen und den Pelikan auf die Straßen von Hongkong, Paris, Tainan und Osaka geschickt.",
+    "why": "Genau deshalb zeigt ein Pelikan auf dem Fahrrad so gut, ob KI die physische Welt versteht. Wir haben seinen Scherz ernst genommen und den Pelikan auf die Straßen von Hongkong, Paris, Tainan, Osaka und Tai O geschickt.",
     "source": "Quelle",
     "gifts": "Widmungen",
     "philippe": "Besonderer Dank gilt Philippe M. de R. Er hat die französische Ausgabe und die Sonderreisen nach Paris und Tainan angeregt: Paris ist seine Heimat, Tainan die Heimatstadt seiner Frau. Dieses Geschenk ist für seine Tochter – joyeuses fêtes an sie alle.",
@@ -178,6 +178,11 @@
       "name": "Osaka",
       "mood": "Sonderreise · Neon am Kanal",
       "story": "Mit Takoyaki bis zur Burg"
+    },
+    "taio": {
+      "name": "Tai O",
+      "mood": "Sonderreise · Pfahlbauten im Abendlicht",
+      "story": "Von Garnelenpaste bis Abendrot"
     }
   },
   "rider": {
@@ -348,6 +353,30 @@
     "castle": {
       "name": "Burg Osaka",
       "fact": "Bekannt als Burg von Toyotomi Hideyoshi, doch die meisten heutigen Mauern stammen aus der Tokugawa-Zeit. Spenden der Bürger finanzierten den Turm von {opened:year}."
+    },
+    "wingon": {
+      "name": "Markt in der Wing On Street",
+      "fact": "Die Hauptstraße am Priel, in einer Gegend, die für Salzfisch und Garnelenpaste bekannt ist. Einst war sie ein Deich der Salzfelder."
+    },
+    "stilt": {
+      "name": "Pfahlbauten, Shek Tsai Po",
+      "fact": "Die Pfahlbauten haben über 200 Jahre Geschichte. Auf der luftigen Plattform, dem Pang Tau, knüpfte man Netze und trocknete Fisch."
+    },
+    "sunki": {
+      "name": "Sun-Ki-Brücke",
+      "fact": "Anwohner bezahlten und bauten diese Holzbrücke {opened:year} selbst. Die Mitte lässt sich für Boote öffnen."
+    },
+    "heritage": {
+      "name": "Tai O Heritage Hotel",
+      "fact": "{built:year} als Wache der Wasserpolizei gegen Piraten gebaut. Nach der Sanierung wurde sie {hotel:year} ein Hotel mit neun Zimmern."
+    },
+    "yeunghau": {
+      "name": "Yeung-Hau-Tempel",
+      "fact": "Ältestes Stück ist eine Eisenglocke von {bell:year}; so alt ist wohl auch der Tempel mindestens. Die Keramik am Dach stammt von {ridge:year}."
+    },
+    "salt": {
+      "name": "Salzfelder und Mangroven",
+      "fact": "Tai O gewann einst Salz. Viele alte Salzfelder sind heute Mangroven; von {from:year} bis {to:year} wurde neu gepflanzt."
     }
   }
 }

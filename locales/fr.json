@@ -142,7 +142,7 @@
     "q1": "Chacun a besoin de son propre test de référence. Je m’appuie donc de plus en plus sur le mien, qui a commencé comme une blague mais se révèle peu à peu, en fait, un tout petit peu utile !",
     "again": "Il ajoutait :",
     "q2": "Les pélicans ne savent pas faire de vélo. Ils n’ont pas la bonne forme !",
-    "why": "C’est justement pourquoi un pélican à vélo permet si bien de vérifier si l’IA comprend le monde physique. Nous avons pris sa blague au sérieux et lancé le pélican dans les rues de Hong Kong, de Paris, de Tainan et d’Osaka.",
+    "why": "C’est justement pourquoi un pélican à vélo permet si bien de vérifier si l’IA comprend le monde physique. Nous avons pris sa blague au sérieux et lancé le pélican dans les rues de Hong Kong, de Paris, de Tainan, d’Osaka et de Tai O.",
     "source": "Source",
     "gifts": "Dédicaces",
     "philippe": "Un merci tout particulier à Philippe M. de R., qui a inspiré l’édition française et les chapitres spéciaux de Paris et de Tainan : Paris, sa ville, et Tainan, la ville natale de son épouse. Ce cadeau est pour sa fille — joyeuses fêtes à toutes.",
@@ -178,6 +178,11 @@
       "name": "Osaka",
       "mood": "Voyage spécial · néons du canal",
       "story": "Des takoyaki jusqu’au château"
+    },
+    "taio": {
+      "name": "Tai O",
+      "mood": "Voyage spécial · pilotis au couchant",
+      "story": "De la pâte de crevettes au couchant"
     }
   },
   "rider": {
@@ -348,6 +353,30 @@
     "castle": {
       "name": "Château d’Osaka",
       "fact": "Célèbre comme château de Toyotomi Hideyoshi, mais l’essentiel des murs actuels date des Tokugawa. Les dons des habitants ont rebâti le donjon en {opened:year}."
+    },
+    "wingon": {
+      "name": "Marché de Wing On Street",
+      "fact": "La grand-rue au bord du chenal, dans un quartier connu pour son poisson salé et sa pâte de crevettes. À l’origine, une digue des salines."
+    },
+    "stilt": {
+      "name": "Pilotis de Shek Tsai Po",
+      "fact": "Ces maisons ont plus de 200 ans d’histoire. Sur la terrasse aérée, le pang tau, on tissait les filets et séchait le poisson."
+    },
+    "sunki": {
+      "name": "Pont Sun Ki",
+      "fact": "Les habitants ont payé et bâti ce pont de bois en {opened:year}. Le milieu s’ouvre pour laisser passer les bateaux."
+    },
+    "heritage": {
+      "name": "Tai O Heritage Hotel",
+      "fact": "Poste de police maritime bâti en {built:year} contre les pirates. Restauré, il est devenu un hôtel de neuf chambres en {hotel:year}."
+    },
+    "yeunghau": {
+      "name": "Temple Yeung Hau",
+      "fact": "Sa plus ancienne relique est une cloche de fer de {bell:year} ; le temple a sans doute au moins cet âge. Les céramiques du toit datent de {ridge:year}."
+    },
+    "salt": {
+      "name": "Salines et mangrove",
+      "fact": "Tai O produisait du sel. Bien des salines abandonnées sont devenues mangrove ; on y a replanté de {from:year} à {to:year}."
     }
   }
 }

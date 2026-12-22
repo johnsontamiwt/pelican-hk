@@ -2,7 +2,7 @@
 
 原創 IP：塘鵝阿塘同家人朋友喺香港 18 區踩單車，每區一條主題街道、一個故事。
 
-**狀態：第一期已公開。巴黎、台南、大阪係特別篇。大阪篇同「關於」頁 2026-12-15 經 Giselle 驗收、Johnson 批准。**
+**狀態：第一期已公開。巴黎、台南、大阪係特別篇。大阪篇同「關於」頁 2026-12-15 經 Giselle 驗收、Johnson 批准。第七區大嶼山大澳（特別篇）喺 PR 階段，等緊驗收，未合併、未部署。**
 
 網上版：<https://johnsontamiwt.github.io/pelican-hk/>（push `main` 會自動更新）。公司 hosting（<https://pelicanride.hk>）喺 `index.html` 有改動時由 [upload.yml](.github/workflows/upload.yml) 自動上載，密碼放喺 GitHub Secrets。
 
@@ -14,8 +14,8 @@
 
 下載成個 repo，用瀏覽器打開根目錄嘅 `index.html` 就玩得，唔使裝嘢。除非你自己撳「播放」YouTube 歌單，否則唔會向外連線。
 
-1. 揀地區、角色、單車（6 區 × 5 角色 × 9 車，自由配搭），撳「出發！」。
-2. 一直向前踩，街道無限循環（一圈 480 米）。經過地標會自動打卡，彈出一句小知識，右上角徽章會着。六區共 27 個，記錄存喺你自己部機。
+1. 揀地區、角色、單車（7 區 × 5 角色 × 9 車，自由配搭），撳「出發！」。
+2. 一直向前踩，街道無限循環（一圈 480 米）。經過地標會自動打卡，彈出一句小知識，右上角徽章會着。七區共 33 個，記錄存喺你自己部機。
 3. 拖曳畫面可以轉視角。「揀過」返去開始畫面。
 4. 第一次打開會跟瀏覽器語言。開始畫面右上角嘅地球牌可以轉，揀過之後就記住。「調色」同「聲音」喺選單另外兩頁，「關於」掣有作者、項目目的、致敬同兩段獻詞。遊玩途中撳喇叭都可以改聲音。
 
@@ -36,10 +36,11 @@
 - **巴黎**（特別篇・黃昏）：凱旋門同香榭麗舍、協和廣場方尖碑、塞納河橋、巴黎鐵塔；梧桐樹、露天咖啡座、河上遊船。
 - **台南**（特別篇・日落）：孔廟、林百貨式老百貨、赤崁樓、國華街小食、神農街、安平古堡；紅磚老街、燕尾脊、榕樹、機車。
 - **大阪**（特別篇・由霓虹夜踩到黃昏）：道頓堀固力果式招牌、心齋橋筋拱廊、黑門市場、通天閣、大阪城；運河倒影、章魚燒攤、觀光船、自動售賣機。同油尖旺分開：嗰邊係濕馬路加霓虹光管，呢邊係乾身石路、實色燈箱招牌疊滿成幅牆，倒影喺運河入面。
+- **大澳**（特別篇・黃昏金光到日落）：永安街、石仔埗街棚屋、新基橋、大澳文物酒店、楊侯古廟、鹽田同紅樹林。潮退泥灘、木柱倒影、蝦醬缸、鹹魚、晾衫、漁船、白鷺，遠處有鳳凰山，偶然有中華白海豚躍出。成區係金色斜陽，最後一段太陽先至落到山邊。
 - **單車**：Road Bike、Mountain Bike、Dahon 式、Brompton 式、Birdy 式、Alex Moulton 式、Strida 式、Pacific Reach 式、復古車。
 - **角色**：阿塘、小鷗、塘妹、塘叔、George，造型講解見 [characters/README.md](characters/README.md)。
 - **語言**：繁中、簡中、英、日、德、法，介面、知識卡、故事標題全部跟住轉。街上招牌保留當地原文，唔譯。
-- **音樂**：「海岸合成曲」（六區各一個版本，巴黎係手風琴圓舞曲，大阪係箏聲五聲音階）同「順風」（季節風意象嘅原創曲），都係用 Web Audio 即時合成，冇音訊檔。合成思路移植自 `references/george-reference.html` 嘅 `seaSong`，旋律重新寫。亦可以貼自己嘅 YouTube 播放清單，或者一次過貼幾條影片連結，會順住次序播。
+- **音樂**：「海岸合成曲」（七區各一個版本，巴黎係手風琴圓舞曲，大阪係箏聲五聲音階，大澳係顫音琴同輕掃弦）同「順風」（季節風意象嘅原創曲），都係用 Web Audio 即時合成，冇音訊檔。合成思路移植自 `references/george-reference.html` 嘅 `seaSong`，旋律重新寫。亦可以貼自己嘅 YouTube 播放清單，或者一次過貼幾條影片連結，會順住次序播。
 - **音效**：風聲跟車速、踏板聲跟 cadence、鏈聲跟踩踏發力、街聲，四個掣各自開關，預設全關。
 - **調色**：六套現成色、場景朝早／黃昏／夜晚、四隻自訂顏色。`HK1-…` 代碼可以複製俾朋友貼返。改到離角色標誌色太遠會提示。
 - **記住設定**：語言、區、角色、車、調色、音樂、歌單連結、音效、鏡頭、車速同打卡，只存喺你部機嘅 localStorage。「重設偏好」會清返晒設定，但留返徽章。
@@ -57,7 +58,7 @@ game/src/
   main.js             狀態、鏡頭、打卡、介面、自適應畫質
   rider/              塘鵝：身體、羽毛、嘴、衣物、IK 腳；minirider.js 係沿途單車友
   bikes/              specs.js 九款車嘅參數，frames.js 車架，bike.js 組裝同傳動
-  districts/          kit.js 街道工具，props.js 街道傢俬同車輛，每區一個檔，trip.js 係特別篇共用嘅零件，data.js 地標資料
+  districts/          kit.js 街道工具，props.js 街道傢俬同車輛，每區一個檔，trip.js 係特別篇共用嘅零件，shore.js 同 village.js 係大澳嘅水、泥灘、山、船同棚屋，data.js 地標資料
   atmos.js            霧、光暈、遠景柔焦、調色、三種時段
   i18n.js             語言引擎：偵測、後備、Intl 格式；冇任何譯文
   palette.js          套色、代碼、識別色提示
@@ -79,6 +80,7 @@ game/tools/           build、thumbs、shots、test、p1、grips、sweep、perf�
 npm install
 npm run build    # 打包 index.html
 npm test         # 自動檢查（要有 Google Chrome；舊有檢查加四項回歸，我部 Intel i7 要半個鐘以上）
+node game/tools/test.mjs page    # 想快啲可以分開同時跑：fit、page、layout（SIZE=390,844 淨係跑某幾個闊度）
 npm run test:p1  # 淨係跑四項回歸：播放器遮掣、轉語同重設、翼尖握把、靜音音源
 npm run shots    # 重新影 screenshots/（淨係影英文宣傳圖：node game/tools/shots.mjs en/）
 npm run thumbs   # 重新影選單縮圖，之後要再 build
@@ -90,10 +92,10 @@ npm run thumbs   # 重新影選單縮圖，之後要再 build
 
 - 45 個角色×單車配搭，每個量 24 個踩踏位置：腳掌同踏板、翼尖同把套、身體同車架、小腿同車架。
 - 九款車由側面鏡頭望過去，遠側腳同踏板有冇俾車架遮住（阿塘做樣板）。踩一圈入面有啲位置，遠側腳行到車架後面係正常，截圖會自動揀最清楚嗰格。
-- 270 個地區×角色×單車配搭逐個載入，冇 JavaScript 錯誤，冇自動對外連線。
+- 315 個地區×角色×單車配搭逐個載入，冇 JavaScript 錯誤，冇自動對外連線。
 - 六個語言檔條目齊全、括號一致；後備、`?lang=`、記住語言、`Intl` 格式、程式入面冇寫死文字。
 - 調色代碼來回、識別色提示、即時預覽、重新開頁後設定仲喺度、重設偏好、爛咗嘅記錄唔會整死個頁。
-- 七首音樂嘅音量、靜位同循環接口（睇數據，唔係用耳仔聽）；音效各自開關。
+- 八首音樂嘅音量、靜位同循環接口（睇數據，唔係用耳仔聽）；音效各自開關。
 - YouTube 播放器只會喺撳「播放」之後先載入。另外喺本機 http 伺服器真連線試過八種情況：公開清單、九條影片連結、YouTube 拒絕嵌入嘅清單、已經冇咗嘅影片等等。播到嘅會播，播唔到嘅會出中文說明或者自動跳去下一首。
 - 手機開住播放器：六種語言乘七個螢幕，選單同騎行聲音面板逐粒掣真撳、轉向、捲動。播放器入面用離線假頁代替，只證明排位，**唔代表真串流**。
 - 三十個轉語方向，轉語之後再撳一次「重設」唔會真係重設；逾時同正常兩撳確認都試。
@@ -101,9 +103,11 @@ npm run thumbs   # 重新影選單縮圖，之後要再 build
 - 快速轉歌、重複開關、合成失敗、舊請求遲到之後靜音，1.2 秒後冇背景音源（數音源節點，唔係用耳仔聽）。
 - 「關於」頁：六語乘三種螢幕（1280×720、模擬 390×844 同 740×360），打開、捲到底見到獻詞、閂返、鍵盤焦點、出處連結、英文引文。
 - 大阪：5 角色 × 9 車喺九個位置逐個影相，再逐個影腳踏同把手近鏡，由 Claude Code 用眼睇過兩輪以上。真正嘅造型驗收要由 Giselle 做。
+- 大澳：5 角色 × 9 車分佈喺九個位置，逐個影全身、腳踏同把手近鏡，由 Claude Code 用眼睇過兩輪；六個打卡位另外睇過直向、橫向、朝早同夜晚。真正嘅造型驗收要由 Giselle 做。
+- 加咗大澳之後，舊六區每區四格同上一個公開版逐格比對：場景一樣，差別只係車輛、雀仔同飄葉嘅隨機位置。之後先將直度手機嘅前鏡推左約 14 像素，費事擰頭嗰陣嘴尖出界，呢個改動七區都有。
 - 選單、三鏡頭、車速、暫停、拖曳、打卡。
 - 九個視窗大細，由 360×740 到 1920×1080，乘繁中、日文、德文、法文，再加一種特長同一種由右至左嘅假語言，檢查介面有冇出界、疊住、字爆框或者遮住主角同架車。
-- 流暢度（`node game/tools/perf.mjs`，油尖旺 170 米起、George × 復古車、Chrome 無頭模式、Radeon Pro 560X）：自動品質喺 1600×900、1440×900 DPR 2、模擬 390×844 同 844×390 都量到約 60 fps，P95 約 16.8 毫秒。自動品質喺 DPR 2 桌面會由 Q2 降到 Q1，畫面少啲景深同接觸陰影。巴黎（塞納河橋、鐵塔）同台南（赤崁樓）同大阪（道頓堀、黑門市場、大阪城）用 George 同復古車量自動品質，四個大細都約 60 fps。手動最高畫質 Q3 重好多，1440×900 DPR 2 只有約 16 fps，截圖先用。
+- 流暢度（`node game/tools/perf.mjs`，油尖旺 170 米起、George × 復古車、Chrome 無頭模式、Radeon Pro 560X）：自動品質喺 1600×900、1440×900 DPR 2、模擬 390×844 同 844×390 都量到約 60 fps，P95 約 16.8 毫秒。自動品質喺 DPR 2 桌面會由 Q2 降到 Q1，畫面少啲景深同接觸陰影。巴黎（塞納河橋、鐵塔）同台南（赤崁樓）同大阪（道頓堀、黑門市場、大阪城）用 George 同復古車量自動品質，四個大細都約 60 fps。大澳用同一對、時速 28 公里踩足一圈（480 米）：四個大細平均 59.6 至 60.0 fps，P95 約 16.8 毫秒；行到棚屋密嗰段最慢，40 米平均 56 fps，轉品質嗰下最長一格 67 毫秒。手動最高畫質 Q3 重好多，1440×900 DPR 2 只有約 16 fps，截圖先用。
 
 ## 已知限制
 
@@ -120,10 +124,11 @@ npm run thumbs   # 重新影選單縮圖，之後要再 build
 - 每區係濃縮咗嘅主題街，唔係真實地圖。地標之間嘅距離、方向同比例都改過，例如石板街同摩天輪喺現實唔會喺同一條街。
 - 地標、車輛、單車都係神似造型。摩天輪畫咗 28 個車廂（真實係 42 個），鐘樓矮過真實比例，巴黎鐵塔同凱旋門都縮細咗好多。鐵塔任何時段都唔着燈，因為夜間燈光設計有版權。
 - 大阪：招牌係自己畫嘅塘鵝衝線，唔係固力果跑手；店名全部虛構；通天閣冇真廣告商名。道頓堀到大阪城喺現實要行好遠，次序同大細都改過；天守同石牆縮細咗。日夜跟路程轉，揀咗固定時段就唔轉。
-- 巴黎、台南同大阪嘅場景比香港三區複雜，載入慢啲，面數亦多啲。
+- 大澳：六個地方喺現實唔係一條直路，次序、距離同大細都改過，新基橋、酒店同廟都係神似造型。店名全部虛構。鳳凰山嘅方向同高度係為咗畫面而擺，唔係測量。棚屋群係自己設計，唔係照住某一戶人家；海豚同白鷺只係遠景點綴。直度手機畫面窄，鹽田嗰度多數見唔到太陽本身，只見到水面反光。
+- 巴黎、台南、大阪同大澳嘅場景比香港三區複雜，載入慢啲，面數亦多啲。
 - 行經地標嗰陣，街上嘅車會自動讓開，唔遮住個景。
 - 中文字用裝置本身嘅字體，唔同系統睇落會有少少唔同。
-- 要有 WebGL 2。效能唔夠會自動降解像度，同關倒影、光暈同柔焦。
+- 要有 WebGL 2。效能唔夠會自動降解像度，同關倒影、光暈同柔焦。大澳去到最低品質嗰陣，水面改用計出嚟嘅簡化倒影，唔係真係照住棚屋同船。
 
 ## 小知識資料來源
 
@@ -144,6 +149,9 @@ npm run thumbs   # 重新影選單縮圖，之後要再 build
 - 道頓堀招牌：[江崎固力果](https://www.glico.com/assets/files/20141023+NR%E3%82%B0%E3%83%AA%E3%82%B3%E3%82%B5%E3%82%A4%E3%83%B3%E7%82%B9%E7%81%AF%E5%BC%8F__1.pdf)（現時嗰代招牌 2026 年底開始更換，所以卡入面冇寫「而家着緊燈」：[Impress Watch](https://www.watch.impress.co.jp/docs/news/2148018.html)）　道頓堀川：[國土交通省](https://www.mlit.go.jp/tagengo-db/en/R4-00636.html)、[大阪市](https://www.city.osaka.lg.jp/kensetsu/cmsfiles/contents/0000116/116189/012_doutomboritte.pdf)
 - 心齋橋筋：[OSAKA-INFO](https://osaka-info.jp/spot/shinsaibashi-suji-shopping-street/)　黑門市場：[ニッポン旅マガジン](https://tabi-mag.jp/os0080/)　通天閣：[大阪市](https://www.city.osaka.lg.jp/toshiseibi/cmsfiles/contents/0000266/266754/TSUTENKAKU.pdf)、[OSAKA-INFO](https://osaka-info.jp/spot/tsutenkaku/)
 - 大阪城天守閣：[大阪市](https://www.city.osaka.lg.jp/hodoshiryo/cmsfiles/contents/0000637/637535/hukkoutennsyu_toukakusyoumeisyodezainn.pdf)　石牆：[大阪市](https://www.city.osaka.lg.jp/keizaisenryaku/cmsfiles/contents/0000626/626612/3syou_.pdf)
+- 永安街：[綠色和平](https://www.greenpeace.org/hongkong/issues/health/update/16010/)、[浸大圖書館](https://bcc.lib.hkbu.edu.hk/artcollection/779-026/)、[港大圖書館](https://digitalrepository.lib.hku.hk/catalog/0z709261b)　棚屋：[土木工程拓展署](https://sslo.cedd.gov.hk/en/exploring-more/stories/tai-o/)、[當代中國](https://www.ourchinastory.com/zh/11604)（講嘅係大澳棚屋整體，搵唔到淨係講石仔埗街嘅資料）
+- 新基橋：[Gwulo](https://gwulo.com/node/62412)、[e-cgo](https://e-cgo.org.hk/travel/zh-hant/trip-detail?id=59)　大澳文物酒店：[酒店網站](https://taioheritagehotel.com/en/about-us/history-of-the-hotel)、[Wikipedia](https://en.wikipedia.org/wiki/Old_Tai_O_Police_Station)
+- 楊侯古廟：[古物古蹟辦事處](https://www.amo.gov.hk/en/historic-buildings/monuments/outlying-islands/monuments_117/index.html)、[立法會文件](https://www.legco.gov.hk/yr17-18/chinese/subleg/brief/2017ln170_brf.pdf)　鹽田同紅樹林：[土木工程拓展署](https://sslo.cedd.gov.hk/en/exploring-more/nature-conservation/environment-biodiversity/index.html)、[Mangrove Alliance](https://www.mangrovealliance.org/news/guardians-of-the-pearl-river-delta)　中華白海豚：[Wikipedia](https://en.wikipedia.org/wiki/Tai_O)
 - 「關於」頁引文：[Simon Willison](https://simonwillison.net/2025/Jun/6/six-months-in-llms/)，逐字核對過原文
 
 ## 授權同鳴謝

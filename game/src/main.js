@@ -14,6 +14,7 @@ import { buildShatin } from './districts/shatin.js';
 import { buildParis } from './districts/paris.js';
 import { buildTainan } from './districts/tainan.js';
 import { buildOsaka } from './districts/osaka.js';
+import { buildTaiO } from './districts/taio.js';
 import { ICONS } from './icons.js';
 import { Sound, BGM, FX, playlist, videos, target, embed, onYouTube } from './sound.js';
 import { render as song, SCORES } from './music.js';
@@ -23,7 +24,7 @@ import { PARTS, TONE, PRESETS, PIECE, blank, clean, encode, decode, drift } from
 import { Post, TONES } from './atmos.js';
 import thumbs from 'thumbs';
 
-const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka };
+const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka, taio: buildTaiO };
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], opt = new URLSearchParams(location.hash.slice(1)); // 例：#quality=3；語言用 ?lang=ja
 
 /* ---------- state and preferences. Everything stays in this browser's localStorage; nothing is sent anywhere. ---------- */
@@ -86,7 +87,9 @@ function updateCamera(dt, snap) {
   const n = name === 'side' ? nearMark(34) : null; cam.lm = lerp(cam.lm, n ? smooth(26, 10, Math.abs(n.x)) : 0, snap ? 1 : 1 - Math.exp(-1.3 * dt)); cam.tall = lerp(cam.tall, n ? smooth(26, 10, Math.abs(n.x)) * (n.m.tall || 0) : 0, snap ? 1 : 1 - Math.exp(-1.3 * dt));
   if (!drag.on) { drag.tx = damp(drag.tx, 0, 0.9, dt); drag.ty = damp(drag.ty, 0, 0.9, dt); } drag.x = damp(drag.x, drag.tx, 9, dt); drag.y = damp(drag.y, drag.ty, 9, dt);
   // Free part of the window: the start panel takes the left (or the bottom on a phone held upright).
-  const beside = playing && !S.menu && ih <= 520 && iw >= 560 ? 224 : 0, box = S.menu ? panel() : { l: rtl() ? beside : 0, r: rtl() ? 0 : beside, t: low * 14, b: ih * (lerp(0.12, 0.2, low) * (1 - portrait) + (name === 'side' ? 0 : portrait * (0.17 + (name === 'rear' ? 0.1 : 0.04) * smooth(800, 730, ih)))) }, fw = iw - box.l - box.r, fh = ih - box.b - box.t; cam.ox = lerp(cam.ox, (box.r - box.l) / 2, k); cam.oy = lerp(cam.oy, (box.b - box.t) / 2, k);
+  // From the front the bill points at the right-hand edge, and swings further out when it turns to look; keep some room there, and more when a right-to-left card stands on that side.
+  const lean = name === 'front' ? iw * (0.07 * portrait + (rtl() && !(ih <= 520 && iw >= 560) ? 0.13 * (1 - portrait) : 0)) : 0;
+  const beside = playing && !S.menu && ih <= 520 && iw >= 560 ? 224 : 0, box = S.menu ? panel() : { l: rtl() ? beside : 0, r: (rtl() ? 0 : beside) + lean, t: low * 14, b: ih * (lerp(0.12, 0.2, low) * (1 - portrait) + (name === 'side' ? 0 : portrait * (0.17 + (name === 'rear' ? 0.1 : 0.04) * smooth(800, 730, ih)))) }, fw = iw - box.l - box.r, fh = ih - box.b - box.t; cam.ox = lerp(cam.ox, (box.r - box.l) / 2, k); cam.oy = lerp(cam.oy, (box.b - box.t) / 2, k);
   const fov = cam.fov + portrait * (S.menu ? 2 : 11) + cam.tall * lerp(7, 13, portrait) * (S.menu ? 0 : 1), T = Math.tan(fov * Math.PI / 360), needW = cam.w / (2 * T * asp * (fw / iw)), needH = 2.25 / (2 * T * (fh / ih)), r = Math.min(Math.max(cam.r * (1 - 0.3 * portrait * cam.tall), needW, needH), S.menu ? 12 : 6.6) * (1 + 0.08 * low) * (1 + 0.28 * cam.lm * (1 - portrait * 0.6) + 0.14 * cam.tall * (1 - portrait));
   // Stand the wheels just above the controls (and the card, on a phone): the rest of the picture goes to the place, right up to its roof.
   const keep = lerp(lerp(104, 72, low), playing ? 400 : 232, portrait), cy = clamp(cam.y + drag.y + portrait * 0.1, 0.35, 5), ground = cy + r * Math.tan(Math.atan((1 - 2 * keep / ih + 2 * cam.oy / ih) * T) - Math.atan(cy / (r - 0.1))), side = name === 'side', k2 = side ? Math.max(portrait, Math.min(1, cam.tall)) : 0, ease = lerp(cam.ty + 0.6 * cam.lm * (1 - portrait * 0.5), ground, k2), ty = side ? Math.min(ease, ground) : ease;
@@ -138,7 +141,7 @@ function mood() { // what the district's own weather needs each frame
 const aim = V(); function draw() { mood(); renderer.info.reset(); W.mirror?.render(renderer, scene, camera, W.hide); post.render(scene, camera); }
 
 /* ---------- start screen ---------- */
-const sound = new Sound(S), GROUPS = { district: ['#pd', DISTRICTS.map((d) => ({ id: d.id, c: { central: '#1f6b4f', ytm: '#8a2464', shatin: '#2b6f93', paris: '#8a6a2a', tainan: '#a3402c', osaka: '#1f4f9a' }[d.id] }))], rider: ['#pr', ROSTER.map((r) => ({ id: r.id, c: r.color, k: r.id === 'ou' || r.id === 'mui' ? '#1d2a33' : '#fff' }))], bike: ['#pb', BIKES.map((b) => ({ id: b.id, c: '#23303a' }))] };
+const sound = new Sound(S), GROUPS = { district: ['#pd', DISTRICTS.map((d) => ({ id: d.id, c: { central: '#1f6b4f', ytm: '#8a2464', shatin: '#2b6f93', paris: '#8a6a2a', tainan: '#a3402c', osaka: '#1f4f9a', taio: '#a85a24' }[d.id] }))], rider: ['#pr', ROSTER.map((r) => ({ id: r.id, c: r.color, k: r.id === 'ou' || r.id === 'mui' ? '#1d2a33' : '#fff' }))], bike: ['#pb', BIKES.map((b) => ({ id: b.id, c: '#23303a' }))] };
 for (const [key, [sel, items]] of Object.entries(GROUPS)) {
   const row = $(sel + ' .row'); row.innerHTML = items.map((o) => `<button class="opt" role="radio" data-id="${o.id}" style="--c:${o.c};--k:${o.k || '#fff'}">${thumbs[`${key}-${o.id}`] ? `<img alt="" src="${thumbs[`${key}-${o.id}`]}">` : ''}<span><b></b><small></small></span></button>`).join('');
   row.addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (b) pick(key, b.dataset.id); }); arrows(row, '.opt', (b) => pick(key, b.dataset.id));
