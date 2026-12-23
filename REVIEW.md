@@ -332,3 +332,10 @@ Johnson 評大澳 PR #3「90% 冇問題」，合併前加兩樣嘢，
 
 做完更新 PR #3，附截圖（大澳右下角署名 + Change Log 頁），
 等 Giselle 驗收、Johnson 批准先合併部署。
+
+### 更正（2026-12-23 Johnson 親口確認）：模型署名資料
+- George 角色同香港油尖旺（雨後油尖旺）係 OpenAI GPT-6.3 Astra 生成
+- 其餘舊版本全部係 Claude Opus 5.5 生成
+  （第一期、巴黎／台南、大阪／關於頁等，唔再寫「型號未記錄」）
+- 2026-12-23 大澳先係 Claude Opus 5.6（當日先有 Opus 5.6）
+Change Log 同場景右下角署名照呢個更正更新。
