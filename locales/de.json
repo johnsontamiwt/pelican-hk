@@ -148,6 +148,49 @@
     "philippe": "Besonderer Dank gilt Philippe M. de R. Er hat die französische Ausgabe und die Sonderreisen nach Paris und Tainan angeregt: Paris ist seine Heimat, Tainan die Heimatstadt seiner Frau. Dieses Geschenk ist für seine Tochter – joyeuses fêtes an sie alle.",
     "audrey": "Die Sonderreise nach Osaka und die japanische Ausgabe sind für meine Tochter Audrey, die in Osaka studiert. Möge sich jede Straße deiner neuen Stadt sicher unter deinen Rädern anfühlen, und mögest du immer weit vorausschauen."
   },
+  "log": {
+    "title": "Änderungsprotokoll",
+    "intro": "Welches KI-Modell jede Version erzeugt hat und was sich im Bild geändert hat, von der ersten Ausgabe an.",
+    "added": "Neue Bezirke",
+    "redone": "Neu gestalteter Bezirk",
+    "model": "Erzeugt von",
+    "rider": "{model} ({who})",
+    "v": {
+      "first": {
+        "name": "Erste Ausgabe",
+        "n1": "Drei Bezirke in Hongkong: Straßenbahn am Morgen, Neon bei Einbruch der Nacht, Nachmittag am Shing Mun River. Zwölf Stempel.",
+        "n2": "Fünf Figuren und neun Fahrräder, frei kombinierbar.",
+        "n3": "Fünf Sprachen, live erzeugte Musik, Farbpalette und gespeicherte Einstellungen."
+      },
+      "rain": {
+        "name": "Yau Tsim Mong nach dem Regen",
+        "n1": "Yau Tsim Mong als Nachtfahrt nach dem Regen neu gestaltet: Spiegelungen auf nasser Straße, Laternenketten, weich gezeichneter Hintergrund.",
+        "n2": "Neues Aussehen für George und das Retro-Rad; die Flügelspitzen liegen an den echten Griffen.",
+        "n3": "Behoben: Der Videoplayer verdeckte auf dem Handy Tasten."
+      },
+      "trip": {
+        "name": "Sonderreise Paris und Tainan",
+        "n1": "Zum ersten Mal ins Ausland: Paris in der Abenddämmerung und Tainan bei Sonnenuntergang. Zehn neue Stempel.",
+        "n2": "Französische Fassung und Sprachauswahl.",
+        "n3": "Mehrere YouTube-Links laufen nacheinander."
+      },
+      "osaka": {
+        "name": "Sonderreise Osaka",
+        "n1": "Vom Neonlicht und den Kanalspiegelungen in Dotonbori bis zur Burg Osaka in der Abenddämmerung. Fünf neue Stempel.",
+        "n2": "Neue Info-Seite.",
+        "n3": "Zwei Widmungen."
+      },
+      "taio": {
+        "name": "Sonderreise Tai O",
+        "n1": "Pfahlbauten im goldenen Licht, Watt bei Ebbe und Sonnenuntergang über den Salzfeldern. Sechs neue Stempel.",
+        "n2": "Gespiegelte Pfähle, Fischerboote und Reiher, in der Ferne Lantau Peak und Chinesische Weiße Delfine.",
+        "n3": "Dieses Änderungsprotokoll und eine Modellangabe in jeder Szene."
+      }
+    }
+  },
+  "credit": {
+    "by": "Erzeugt von {model}"
+  },
   "district": {
     "central": {
       "name": "Central & Western",

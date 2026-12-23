@@ -56,4 +56,7 @@ if (!only || 'en/'.includes(only) || only.startsWith('en/')) { const e = await o
   await en('03-neon-street', { d: 'ytm', r: 'ou', b: 'brompton', s: 67.5, hud: 1, back: 30, k: 1 });
   await en('04-central-wheel', { d: 'central', r: 'tong', b: 'road', s: 408, hud: 1, back: 8, off: 60 });
   await en('05-sha-tin-river', { d: 'shatin', r: 'george', b: 'vintage', s: 183, hud: 1, back: 8 }); }
+/* 更新日誌（桌面同手機）；大澳右下角署名嘅手機版，桌面版睇 districts/07-taio */
+for (const [w, h, k, name] of [[1440, 900, 1, 'desktop'], [390, 844, 2, 'phone']]) { if (only && !`ui/changelog-${name} ui/credit-${name}`.includes(only)) continue; const q = await open(w, h, k), o = { d: 'taio', r: 'tong', b: 'road', s: 126, back: 8, friends: away };
+  if (name === 'phone') await shoot(q, 'ui/credit-phone', { ...o, hud: 1 }); await pose(q, { ...o, menu: 1 }); await q.click('#abopen'); await q.click('#ab-log'); for (const [part, y] of [['', 0], ['-end', 1e6]]) { await q.evaluate((y) => { document.querySelector('#ablog').scrollTop = y; }, y); await q.waitForTimeout(150); await q.screenshot({ path: `${dir}ui/changelog-${name}${part}.jpg`, type: 'jpeg', quality: 90 }); n++; } await q.context().close(); }
 await b.close(); console.log(`${n} 張`);

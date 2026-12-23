@@ -148,6 +148,49 @@
     "philippe": "Un merci tout particulier à Philippe M. de R., qui a inspiré l’édition française et les chapitres spéciaux de Paris et de Tainan : Paris, sa ville, et Tainan, la ville natale de son épouse. Ce cadeau est pour sa fille — joyeuses fêtes à toutes.",
     "audrey": "Le chapitre spécial d’Osaka et l’édition japonaise sont pour ma fille Audrey, qui étudie à Osaka. Que chaque rue de ta nouvelle ville soit sûre sous tes roues, et que ton regard porte toujours loin."
   },
+  "log": {
+    "title": "Journal des versions",
+    "intro": "Quel modèle d’IA a généré chaque version, et ce qui a changé à l’image, depuis la première.",
+    "added": "Nouveaux quartiers",
+    "redone": "Quartier refait",
+    "model": "Généré par",
+    "rider": "{model} ({who})",
+    "v": {
+      "first": {
+        "name": "Première version",
+        "n1": "Trois quartiers de Hong Kong : le tramway du matin, les néons à la nuit tombée, l’après-midi au bord de la Shing Mun. Douze tampons.",
+        "n2": "Cinq personnages et neuf vélos, à combiner librement.",
+        "n3": "Cinq langues, musique synthétisée en direct, palette de couleurs et réglages enregistrés."
+      },
+      "rain": {
+        "name": "Yau Tsim Mong après la pluie",
+        "n1": "Yau Tsim Mong refait en balade nocturne après la pluie : reflets sur la chaussée mouillée, guirlandes de lanternes, arrière-plan adouci.",
+        "n2": "Nouvelle allure pour George et le vélo rétro ; le bout des ailes touche les vraies poignées.",
+        "n3": "Correction : le lecteur vidéo cachait des boutons sur téléphone."
+      },
+      "trip": {
+        "name": "Voyage spécial : Paris et Tainan",
+        "n1": "Premier voyage à l’étranger : Paris au crépuscule et Tainan au coucher du soleil. Dix nouveaux tampons.",
+        "n2": "Version française et choix de la langue.",
+        "n3": "Plusieurs liens YouTube peuvent s’enchaîner."
+      },
+      "osaka": {
+        "name": "Voyage spécial : Osaka",
+        "n1": "Des néons et des reflets du canal de Dotonbori jusqu’au château d’Osaka au crépuscule. Cinq nouveaux tampons.",
+        "n2": "Nouvelle page « À propos ».",
+        "n3": "Deux dédicaces."
+      },
+      "taio": {
+        "name": "Voyage spécial : Tai O",
+        "n1": "Maisons sur pilotis dans une lumière dorée, vasières à marée basse et coucher de soleil sur les salines. Six nouveaux tampons.",
+        "n2": "Reflets des pilotis, bateaux de pêche et aigrettes ; au loin, le pic Lantau et les dauphins blancs de Chine.",
+        "n3": "Ce journal, et le nom du modèle indiqué sur chaque scène."
+      }
+    }
+  },
+  "credit": {
+    "by": "Généré par {model}"
+  },
   "district": {
     "central": {
       "name": "Central et l’Ouest",
