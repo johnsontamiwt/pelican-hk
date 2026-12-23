@@ -142,11 +142,54 @@
     "q1": "Jeder braucht seinen eigenen Benchmark. Ich verlasse mich deshalb immer mehr auf meinen eigenen. Er begann als Scherz, erweist sich aber langsam tatsächlich als ein kleines bisschen nützlich!",
     "again": "Und weiter:",
     "q2": "Pelikane können nicht Fahrrad fahren. Sie haben die falsche Form!",
-    "why": "Genau deshalb zeigt ein Pelikan auf dem Fahrrad so gut, ob KI die physische Welt versteht. Wir haben seinen Scherz ernst genommen und den Pelikan auf die Straßen von Hongkong, Paris, Tainan und Osaka geschickt.",
+    "why": "Genau deshalb zeigt ein Pelikan auf dem Fahrrad so gut, ob KI die physische Welt versteht. Wir haben seinen Scherz ernst genommen und den Pelikan auf die Straßen von Hongkong, Paris, Tainan, Osaka und Tai O geschickt.",
     "source": "Quelle",
     "gifts": "Widmungen",
     "philippe": "Besonderer Dank gilt Philippe M. de R. Er hat die französische Ausgabe und die Sonderreisen nach Paris und Tainan angeregt: Paris ist seine Heimat, Tainan die Heimatstadt seiner Frau. Dieses Geschenk ist für seine Tochter – joyeuses fêtes an sie alle.",
     "audrey": "Die Sonderreise nach Osaka und die japanische Ausgabe sind für meine Tochter Audrey, die in Osaka studiert. Möge sich jede Straße deiner neuen Stadt sicher unter deinen Rädern anfühlen, und mögest du immer weit vorausschauen."
+  },
+  "log": {
+    "title": "Änderungsprotokoll",
+    "intro": "Welches KI-Modell jede Version erzeugt hat und was sich im Bild geändert hat, von der ersten Ausgabe an.",
+    "added": "Neue Bezirke",
+    "redone": "Neu gestalteter Bezirk",
+    "model": "Erzeugt von",
+    "rider": "{model} ({who})",
+    "v": {
+      "first": {
+        "name": "Erste Ausgabe",
+        "n1": "Drei Bezirke in Hongkong: Straßenbahn am Morgen, Neon bei Einbruch der Nacht, Nachmittag am Shing Mun River. Zwölf Stempel.",
+        "n2": "Fünf Figuren und neun Fahrräder, frei kombinierbar.",
+        "n3": "Fünf Sprachen, live erzeugte Musik, Farbpalette und gespeicherte Einstellungen."
+      },
+      "rain": {
+        "name": "Yau Tsim Mong nach dem Regen",
+        "n1": "Yau Tsim Mong als Nachtfahrt nach dem Regen neu gestaltet: Spiegelungen auf nasser Straße, Laternenketten, weich gezeichneter Hintergrund.",
+        "n2": "Neues Aussehen für George und das Retro-Rad; die Flügelspitzen liegen an den echten Griffen.",
+        "n3": "Behoben: Der Videoplayer verdeckte auf dem Handy Tasten."
+      },
+      "trip": {
+        "name": "Sonderreise Paris und Tainan",
+        "n1": "Zum ersten Mal ins Ausland: Paris in der Abenddämmerung und Tainan bei Sonnenuntergang. Zehn neue Stempel.",
+        "n2": "Französische Fassung und Sprachauswahl.",
+        "n3": "Mehrere YouTube-Links laufen nacheinander."
+      },
+      "osaka": {
+        "name": "Sonderreise Osaka",
+        "n1": "Vom Neonlicht und den Kanalspiegelungen in Dotonbori bis zur Burg Osaka in der Abenddämmerung. Fünf neue Stempel.",
+        "n2": "Neue Info-Seite.",
+        "n3": "Zwei Widmungen."
+      },
+      "taio": {
+        "name": "Sonderreise Tai O",
+        "n1": "Pfahlbauten im goldenen Licht, Watt bei Ebbe und Sonnenuntergang über den Salzfeldern. Sechs neue Stempel.",
+        "n2": "Gespiegelte Pfähle, Fischerboote und Reiher, in der Ferne Lantau Peak und Chinesische Weiße Delfine.",
+        "n3": "Dieses Änderungsprotokoll und eine Modellangabe in jeder Szene."
+      }
+    }
+  },
+  "credit": {
+    "by": "Erzeugt von {model}"
   },
   "district": {
     "central": {
@@ -178,6 +221,11 @@
       "name": "Osaka",
       "mood": "Sonderreise · Neon am Kanal",
       "story": "Mit Takoyaki bis zur Burg"
+    },
+    "taio": {
+      "name": "Tai O",
+      "mood": "Sonderreise · Pfahlbauten im Abendlicht",
+      "story": "Von Garnelenpaste bis Abendrot"
     }
   },
   "rider": {
@@ -348,6 +396,30 @@
     "castle": {
       "name": "Burg Osaka",
       "fact": "Bekannt als Burg von Toyotomi Hideyoshi, doch die meisten heutigen Mauern stammen aus der Tokugawa-Zeit. Spenden der Bürger finanzierten den Turm von {opened:year}."
+    },
+    "wingon": {
+      "name": "Markt in der Wing On Street",
+      "fact": "Die Hauptstraße am Priel, in einer Gegend, die für Salzfisch und Garnelenpaste bekannt ist. Einst war sie ein Deich der Salzfelder."
+    },
+    "stilt": {
+      "name": "Pfahlbauten, Shek Tsai Po",
+      "fact": "Die Pfahlbauten haben über 200 Jahre Geschichte. Auf der luftigen Plattform, dem Pang Tau, knüpfte man Netze und trocknete Fisch."
+    },
+    "sunki": {
+      "name": "Sun-Ki-Brücke",
+      "fact": "Anwohner bezahlten und bauten diese Holzbrücke {opened:year} selbst. Die Mitte lässt sich für Boote öffnen."
+    },
+    "heritage": {
+      "name": "Tai O Heritage Hotel",
+      "fact": "{built:year} als Wache der Wasserpolizei gegen Piraten gebaut. Nach der Sanierung wurde sie {hotel:year} ein Hotel mit neun Zimmern."
+    },
+    "yeunghau": {
+      "name": "Yeung-Hau-Tempel",
+      "fact": "Ältestes Stück ist eine Eisenglocke von {bell:year}; so alt ist wohl auch der Tempel mindestens. Die Keramik am Dach stammt von {ridge:year}."
+    },
+    "salt": {
+      "name": "Salzfelder und Mangroven",
+      "fact": "Tai O gewann einst Salz. Viele alte Salzfelder sind heute Mangroven; von {from:year} bis {to:year} wurde neu gepflanzt."
     }
   }
 }

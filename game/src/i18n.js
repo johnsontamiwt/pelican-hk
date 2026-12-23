@@ -22,11 +22,11 @@ export function match(tag) {
 /** ?lang= in the address, then the player's saved choice, then the browser's own list in order, then Traditional Chinese. Nothing detected is ever saved: only a choice made by hand is. */
 export function detect({ url = null, saved = null, browser = navigator.languages || [navigator.language] } = {}) { return match(url) || (exists(saved) ? saved : null) || browser.map(match).find(Boolean) || 'zh-Hant'; }
 
-/* Numbers and dates always go through Intl. In a text: {n:number} {n:meter} {d:year} {d:month}. Dates are 'YYYY' or 'YYYY-MM'. */
+/* Numbers and dates always go through Intl. In a text: {n:number} {n:meter} {d:year} {d:month} {d:day}. Dates are 'YYYY', 'YYYY-MM' or 'YYYY-MM-DD'. */
 const KIND = {
-  number: ['NumberFormat', {}], meter: ['NumberFormat', { style: 'unit', unit: 'meter', unitDisplay: 'short', maximumFractionDigits: 0 }], year: ['DateTimeFormat', { year: 'numeric', timeZone: 'UTC' }], month: ['DateTimeFormat', { year: 'numeric', month: 'long', timeZone: 'UTC' }],
+  number: ['NumberFormat', {}], meter: ['NumberFormat', { style: 'unit', unit: 'meter', unitDisplay: 'short', maximumFractionDigits: 0 }], year: ['DateTimeFormat', { year: 'numeric', timeZone: 'UTC' }], month: ['DateTimeFormat', { year: 'numeric', month: 'long', timeZone: 'UTC' }], day: ['DateTimeFormat', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }],
 };
-export function format(value, kind = 'number', l = all[cur]) { const [type, o] = KIND[kind] || KIND.number; let f = l.f[kind]; if (!f) { try { f = new Intl[type](l.tag, o); } catch { f = new Intl[type]('en', o); } l.f[kind] = f; } return f.format(type === 'DateTimeFormat' ? Date.UTC(+String(value).slice(0, 4), (+String(value).slice(5, 7) || 1) - 1) : value); }
+export function format(value, kind = 'number', l = all[cur]) { const [type, o] = KIND[kind] || KIND.number; let f = l.f[kind]; if (!f) { try { f = new Intl[type](l.tag, o); } catch { f = new Intl[type]('en', o); } l.f[kind] = f; } return f.format(type === 'DateTimeFormat' ? Date.UTC(+String(value).slice(0, 4), (+String(value).slice(5, 7) || 1) - 1, +String(value).slice(8, 10) || 1) : value); }
 
 /** Text for a key. A missing or empty entry falls back along the chain; a player never sees a key name. */
 export function t(key, vars = {}) {

@@ -7,6 +7,7 @@ import { Pelican } from './rider/pelican.js';
 import { Bike } from './bikes/bike.js';
 import { Butterfly } from './butterfly.js';
 import { DISTRICTS, district } from './districts/data.js';
+import { LOG, madeBy } from './history.js';
 import { LOOP, makeSky } from './districts/kit.js';
 import { buildCentral } from './districts/central.js';
 import { buildYTM } from './districts/ytm.js';
@@ -14,6 +15,7 @@ import { buildShatin } from './districts/shatin.js';
 import { buildParis } from './districts/paris.js';
 import { buildTainan } from './districts/tainan.js';
 import { buildOsaka } from './districts/osaka.js';
+import { buildTaiO } from './districts/taio.js';
 import { ICONS } from './icons.js';
 import { Sound, BGM, FX, playlist, videos, target, embed, onYouTube } from './sound.js';
 import { render as song, SCORES } from './music.js';
@@ -23,7 +25,7 @@ import { PARTS, TONE, PRESETS, PIECE, blank, clean, encode, decode, drift } from
 import { Post, TONES } from './atmos.js';
 import thumbs from 'thumbs';
 
-const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka };
+const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka, taio: buildTaiO };
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], opt = new URLSearchParams(location.hash.slice(1)); // 例：#quality=3；語言用 ?lang=ja
 
 /* ---------- state and preferences. Everything stays in this browser's localStorage; nothing is sent anywhere. ---------- */
@@ -86,10 +88,13 @@ function updateCamera(dt, snap) {
   const n = name === 'side' ? nearMark(34) : null; cam.lm = lerp(cam.lm, n ? smooth(26, 10, Math.abs(n.x)) : 0, snap ? 1 : 1 - Math.exp(-1.3 * dt)); cam.tall = lerp(cam.tall, n ? smooth(26, 10, Math.abs(n.x)) * (n.m.tall || 0) : 0, snap ? 1 : 1 - Math.exp(-1.3 * dt));
   if (!drag.on) { drag.tx = damp(drag.tx, 0, 0.9, dt); drag.ty = damp(drag.ty, 0, 0.9, dt); } drag.x = damp(drag.x, drag.tx, 9, dt); drag.y = damp(drag.y, drag.ty, 9, dt);
   // Free part of the window: the start panel takes the left (or the bottom on a phone held upright).
-  const beside = playing && !S.menu && ih <= 520 && iw >= 560 ? 224 : 0, box = S.menu ? panel() : { l: rtl() ? beside : 0, r: rtl() ? 0 : beside, t: low * 14, b: ih * (lerp(0.12, 0.2, low) * (1 - portrait) + (name === 'side' ? 0 : portrait * (0.17 + (name === 'rear' ? 0.1 : 0.04) * smooth(800, 730, ih)))) }, fw = iw - box.l - box.r, fh = ih - box.b - box.t; cam.ox = lerp(cam.ox, (box.r - box.l) / 2, k); cam.oy = lerp(cam.oy, (box.b - box.t) / 2, k);
+  // From the front the bill points at the right-hand edge, and swings further out when it turns to look; keep some room there, and more when a right-to-left card stands on that side.
+  const lean = name === 'front' ? iw * (0.07 * portrait + (rtl() && !(ih <= 520 && iw >= 560) ? 0.13 * (1 - portrait) : 0)) : 0;
+  // On an upright phone the card stands 10 px higher, to leave a line for the scene's credit; the picture moves up with it.
+  const up = iw <= 620 && !S.menu && !playing ? 10 * portrait : 0, beside = playing && !S.menu && ih <= 520 && iw >= 560 ? 224 : 0, box = S.menu ? panel() : { l: rtl() ? beside : 0, r: (rtl() ? 0 : beside) + lean, t: low * 14, b: ih * (lerp(0.12, 0.2, low) * (1 - portrait) + (name === 'side' ? 0 : portrait * (0.17 + (name === 'rear' ? 0.1 : 0.04) * smooth(800, 730, ih)))) + { side: 0, front: 1, rear: 2.6 }[name] * up }, fw = iw - box.l - box.r, fh = ih - box.b - box.t; cam.ox = lerp(cam.ox, (box.r - box.l) / 2, k); cam.oy = lerp(cam.oy, (box.b - box.t) / 2, k);
   const fov = cam.fov + portrait * (S.menu ? 2 : 11) + cam.tall * lerp(7, 13, portrait) * (S.menu ? 0 : 1), T = Math.tan(fov * Math.PI / 360), needW = cam.w / (2 * T * asp * (fw / iw)), needH = 2.25 / (2 * T * (fh / ih)), r = Math.min(Math.max(cam.r * (1 - 0.3 * portrait * cam.tall), needW, needH), S.menu ? 12 : 6.6) * (1 + 0.08 * low) * (1 + 0.28 * cam.lm * (1 - portrait * 0.6) + 0.14 * cam.tall * (1 - portrait));
   // Stand the wheels just above the controls (and the card, on a phone): the rest of the picture goes to the place, right up to its roof.
-  const keep = lerp(lerp(104, 72, low), playing ? 400 : 232, portrait), cy = clamp(cam.y + drag.y + portrait * 0.1, 0.35, 5), ground = cy + r * Math.tan(Math.atan((1 - 2 * keep / ih + 2 * cam.oy / ih) * T) - Math.atan(cy / (r - 0.1))), side = name === 'side', k2 = side ? Math.max(portrait, Math.min(1, cam.tall)) : 0, ease = lerp(cam.ty + 0.6 * cam.lm * (1 - portrait * 0.5), ground, k2), ty = side ? Math.min(ease, ground) : ease;
+  const keep = lerp(lerp(104, 72, low), playing ? 400 : 232, portrait) + up, cy = clamp(cam.y + drag.y + portrait * 0.1, 0.35, 5), ground = cy + r * Math.tan(Math.atan((1 - 2 * keep / ih + 2 * cam.oy / ih) * T) - Math.atan(cy / (r - 0.1))), side = name === 'side', k2 = side ? Math.max(portrait, Math.min(1, cam.tall)) : 0, ease = lerp(cam.ty + 0.6 * cam.lm * (1 - portrait * 0.5), ground, k2), ty = side ? Math.min(ease, ground) : ease;
   // Tracking shot: riding side-on, the camera drifts a little ahead and behind, as if from another bicycle. It settles beside a landmark and under the player's own hand.
   cam.glide = lerp(cam.glide, W.focus && name === 'side' && !calm && !drag.on && !S.paused ? 1 - cam.lm : 0, snap ? 1 : 1 - Math.exp(-1.3 * dt)); const gl = cam.glide * (1 - 0.5 * portrait), T2 = S.time;
   const az = cam.az + drag.x + gl * (0.07 * Math.sin(T2 * 0.34) + 0.022 * Math.sin(T2 * 0.78)), br = S.paused ? 0 : 1; camera.position.set(cam.tx + Math.cos(az) * r, clamp(cam.y + drag.y + gl * 0.05 * Math.sin(T2 * 0.45 - 0.98) + 0.014 * Math.sin(S.time * 1.3) * br + portrait * 0.1, 0.35, 5), Math.sin(az) * r);
@@ -138,7 +143,7 @@ function mood() { // what the district's own weather needs each frame
 const aim = V(); function draw() { mood(); renderer.info.reset(); W.mirror?.render(renderer, scene, camera, W.hide); post.render(scene, camera); }
 
 /* ---------- start screen ---------- */
-const sound = new Sound(S), GROUPS = { district: ['#pd', DISTRICTS.map((d) => ({ id: d.id, c: { central: '#1f6b4f', ytm: '#8a2464', shatin: '#2b6f93', paris: '#8a6a2a', tainan: '#a3402c', osaka: '#1f4f9a' }[d.id] }))], rider: ['#pr', ROSTER.map((r) => ({ id: r.id, c: r.color, k: r.id === 'ou' || r.id === 'mui' ? '#1d2a33' : '#fff' }))], bike: ['#pb', BIKES.map((b) => ({ id: b.id, c: '#23303a' }))] };
+const sound = new Sound(S), GROUPS = { district: ['#pd', DISTRICTS.map((d) => ({ id: d.id, c: { central: '#1f6b4f', ytm: '#8a2464', shatin: '#2b6f93', paris: '#8a6a2a', tainan: '#a3402c', osaka: '#1f4f9a', taio: '#a85a24' }[d.id] }))], rider: ['#pr', ROSTER.map((r) => ({ id: r.id, c: r.color, k: r.id === 'ou' || r.id === 'mui' ? '#1d2a33' : '#fff' }))], bike: ['#pb', BIKES.map((b) => ({ id: b.id, c: '#23303a' }))] };
 for (const [key, [sel, items]] of Object.entries(GROUPS)) {
   const row = $(sel + ' .row'); row.innerHTML = items.map((o) => `<button class="opt" role="radio" data-id="${o.id}" style="--c:${o.c};--k:${o.k || '#fff'}">${thumbs[`${key}-${o.id}`] ? `<img alt="" src="${thumbs[`${key}-${o.id}`]}">` : ''}<span><b></b><small></small></span></button>`).join('');
   row.addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (b) pick(key, b.dataset.id); }); arrows(row, '.opt', (b) => pick(key, b.dataset.id));
@@ -149,7 +154,7 @@ function arrows(row, sel, act) { row.addEventListener('keydown', (e) => { const 
 function pick(key, id) { if (S[key] === id) return; S[key] = id; marks(); palette(); persist(); if (key === 'district') { veil(() => { travel(id); world(0); }); sound.music(); } else cast(); }
 function marks() {
   for (const [key, [sel]] of Object.entries(GROUPS)) $$(sel + ' .opt').forEach((b) => { const on = b.dataset.id === S[key]; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; if (on) { const r = b.parentElement; if (r.scrollWidth > r.clientWidth) { const p = r.getBoundingClientRect(), q = b.getBoundingClientRect(); r.scrollLeft += q.left + q.width / 2 - p.left - p.width / 2; } } });
-  const D = district(S.district), here = tn('district', S.district); $('#sum').innerHTML = `${t('menu.summary', { rider: tn('rider', S.rider), bike: tn('bike', S.bike), district: here })}<small>${t('menu.story', { story: t(`district.${S.district}.story`) })}</small>`; $('#pen').textContent = here === D.en ? D.zh : D.en; $('#pzh').textContent = here; $('#pzh').classList.toggle('la', !/[\u3040-\u9fff]/.test(here)); badges();
+  const D = district(S.district), here = tn('district', S.district); $('#sum').innerHTML = `${t('menu.summary', { rider: tn('rider', S.rider), bike: tn('bike', S.bike), district: here })}<small>${t('menu.story', { story: t(`district.${S.district}.story`) })}</small>`; $('#made').textContent = credit(madeBy(S.district)); $('#pen').textContent = here === D.en ? D.zh : D.en; $('#pzh').textContent = here; $('#pzh').classList.toggle('la', !/[\u3040-\u9fff]/.test(here)); badges();
 }
 /** Cover the stage while a district is being built (about a second). */
 function veil(fn) { const B = document.body, p = $('#boot p'); p.textContent = t('app.going', { district: tn('district', S.district) }); B.classList.add('busy'); B.classList.remove('ready'); setTimeout(() => { fn(); updateCamera(0, true); renderer.compile(scene, camera); draw(); born = performance.now(); B.classList.remove('busy'); B.classList.add('ready'); }, 40); }
@@ -159,8 +164,19 @@ let tab = 'pick'; function setTab(id) { tab = id; for (const k of ['pick', 'pal'
 $$('[data-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab))); arrows($('.tabs'), 'button', (b) => setTab(b.dataset.tab));
 
 /* ---------- about ---------- */
-function about(on) { const a = $('#about'); if (a.hidden === !on) return; a.hidden = !on; for (const s of ['#menu', '.lang', '#player']) $(s).inert = on; if (on) { $('#abread').scrollTop = 0; $('#abx').focus(); } else $('#abopen').focus(); }
+let page = 'about'; const PAGES = { about: '#abread', log: '#ablog' };
+function about(on) { const a = $('#about'); if (a.hidden === !on) return; if (on) turn('about'); a.hidden = !on; for (const s of ['#menu', '.lang', '#player']) $(s).inert = on; if (on) $('#abx').focus(); else $('#abopen').focus(); }
 $('#abopen').addEventListener('click', () => about(true)); $('#abx').addEventListener('click', () => about(false)); $('#about').addEventListener('click', (e) => { if (e.target.id === 'about') about(false); }); $('#about').addEventListener('keydown', (e) => { if (e.key === 'Escape') about(false); });
+
+/** Two pages in one window: about, and the change log. */
+function turn(id) { page = id; for (const [k, s] of Object.entries(PAGES)) { $(s).hidden = k !== id; const b = $('#ab-' + k); b.setAttribute('aria-selected', k === id); b.tabIndex = k === id ? 0 : -1; } $(PAGES[id]).scrollTop = 0; $('#abh').textContent = t(id + '.title'); }
+$$('[data-ab]').forEach((b) => b.addEventListener('click', () => turn(b.dataset.ab))); arrows($('.abtabs'), 'button', (b) => turn(b.dataset.ab));
+/** The scene's credit line: which model made it. */
+const credit = (model) => model ? t('credit.by', { model }) : '';
+function logUI() {
+  const model = (v) => [v.model, ...Object.entries(v.riders || {}).map(([r, m]) => t('log.rider', { model: m, who: tn('rider', r) }))].map((x) => `<span>${x}</span>`).join(''), row = (k, v) => `<div><dt>${t('log.' + k)}</dt><dd>${v}</dd></div>`, where = (ids) => ids.map((d) => tn('district', d)).join(' · ');
+  $('#log').innerHTML = LOG.map((v) => `<li data-v="${v.id}"><p class="when"><time datetime="${v.date}">${format(v.date, 'day')}</time>${v.pr ? `<span dir="ltr">PR #${v.pr}</span>` : ''}</p><h3>${t(`log.v.${v.id}.name`)}</h3><dl>${['added', 'redone'].filter((k) => v[k]).map((k) => row(k, where(v[k]))).join('')}${row('model', model(v))}</dl><ul>${Array.from({ length: v.notes }, (_, i) => `<li>${t(`log.v.${v.id}.n${i + 1}`)}</li>`).join('')}</ul></li>`).join('');
+}
 
 /* ---------- language ---------- */
 const langList = () => { $('#lang').innerHTML = i18n.locales().map((l) => `<option value="${l.code}" lang="${l.tag}" dir="${l.dir}">${l.name} · ${l.short}</option>`).join(''); };
@@ -170,7 +186,7 @@ function setLang(id) {
   $$('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); }); $$('[data-a]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.a))); $$('[data-p]').forEach((e) => { e.placeholder = t(e.dataset.p); }); $$('.stamp span').forEach((e, i) => { e.textContent = t(i ? 'hud.stampBottom' : 'hud.stampTop'); });
   for (const [key, [sel]] of Object.entries(GROUPS)) $$(sel + ' .opt').forEach((b) => { b.querySelector('b').textContent = tn(key, b.dataset.id); b.querySelector('small').textContent = ts(key, b.dataset.id); });
   $$('.tr8').forEach((e) => { e.hidden = e.previousElementSibling.textContent.slice(1, -1) === e.textContent; });       // the quotes are in English: no need to say them twice
-  $('#card').classList.remove('show'); setPaused(S.paused); marks(); palette(); syncSpeed(); soundUI(); note(); arm(false); if (W) hud();
+  $('#card').classList.remove('show'); logUI(); turn(page); setPaused(S.paused); marks(); palette(); syncSpeed(); soundUI(); note(); arm(false); if (W) hud();
 }
 
 /* ---------- palette ---------- */

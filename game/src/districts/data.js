@@ -22,7 +22,7 @@ export const DISTRICTS = [
       { id: 'pagoda', s: 300, tall: 1, v: { opened: '1957', statues: 13000 } },
       { id: 'amah', s: 412, tall: 0.6 },
     ] },
-  // 特別篇：海外三站
+  // 特別篇
   { id: 'paris', en: 'Paris', zh: '巴黎',
     marks: [
       { id: 'arc', s: 62, tall: 1.35, v: { begun: '1806', opened: '1836', length: 1910 } },
@@ -46,6 +46,15 @@ export const DISTRICTS = [
       { id: 'kuromon', s: 238, tall: 0.2, v: { length: 580 } },
       { id: 'tsutenkaku', s: 324, tall: 1.3, v: { first: '1912', opened: '1956', height: 108 } },
       { id: 'castle', s: 434, tall: 1.4, v: { opened: '1931' } },
+    ] },
+  { id: 'taio', en: 'Tai O, Lantau', zh: '大嶼山大澳',
+    marks: [
+      { id: 'wingon', s: 46, tall: 0.12 },
+      { id: 'stilt', s: 126 },
+      { id: 'sunki', s: 196, tall: 0.1, v: { opened: '1979' } },
+      { id: 'heritage', s: 276, tall: 0.9, v: { built: '1902', hotel: '2012' } },
+      { id: 'yeunghau', s: 354, tall: 0.45, v: { bell: '1699', ridge: '1888' } },
+      { id: 'salt', s: 430, v: { from: '2005', to: '2007' } },
     ] },
 ];
 export const district = (id) => DISTRICTS.find((d) => d.id === id) || DISTRICTS[0];

@@ -1,4 +1,4 @@
-// 影選單縮圖：五個角色頭像、九款單車、六區實景。改咗造型之後再行一次，然後 npm run build。只影一張：node game/tools/thumbs.mjs district-osaka
+// 影選單縮圖：五個角色頭像、九款單車、七區實景。改咗造型之後再行一次，然後 npm run build。只影一張：node game/tools/thumbs.mjs district-osaka
 import { mkdirSync } from 'node:fs';
 import { launch, studio, save as write, root } from './browser.mjs';
 import { bundle } from './build.mjs';
@@ -10,7 +10,7 @@ for (const [id, bg, dy] of [['tong', '#f0cfc2', 0], ['ou', '#cfe3ef', 0], ['mui'
 }
 for (const id of await p.evaluate(() => STUDIO.BIKES.map((b) => b.id))) { const url = await p.evaluate((id) => { const S = STUDIO; S.build(null, id); S.pose(0.6); return S.shot({ p: [0.1, 0.62, 5.2], t: [0.06, 0.52, 0], f: 13.6, w: 1280, h: 800 }); }, id); save(`${dir}bike-${id}.webp`, await shrink(p, url, 320, 172)); }
 await bundle(root + '.scratch/thumbs.html'); const q = await b.newPage({ viewport: { width: 1120, height: 660 } }); await q.goto(`file://${root}.scratch/thumbs.html#quality=3&go`); await q.waitForFunction(() => window.PELICAN); await q.evaluate(() => { PELICAN.manual(); document.body.classList.add('nohud'); });
-for (const [d, s, v] of [['central', 412, [[-1, 2.0, 2], [1, 10, -30], 50]], ['ytm', 46, [[-3, 2.2, 1.4], [10, 5.0, -5], 58]], ['shatin', 66, [[2, 2.6, 4], [2, 5.0, -20], 60]], ['paris', 412, [[-6, 2.0, 2], [0, 17, -98], 46]], ['tainan', 200, [[-6, 2.4, 3], [3, 6.2, -28], 50]], ['osaka', 64, [[-3, 2.6, 2], [1, 9, -31], 52]]]) {
+for (const [d, s, v] of [['central', 412, [[-1, 2.0, 2], [1, 10, -30], 50]], ['ytm', 46, [[-3, 2.2, 1.4], [10, 5.0, -5], 58]], ['shatin', 66, [[2, 2.6, 4], [2, 5.0, -20], 60]], ['paris', 412, [[-6, 2.0, 2], [0, 17, -98], 46]], ['tainan', 200, [[-6, 2.4, 3], [3, 6.2, -28], 50]], ['osaka', 64, [[-3, 2.6, 2], [1, 9, -31], 52]], ['taio', 128, [[-5, 2.5, -1.2], [2, 2.3, -16], 50]]]) {
   await q.evaluate(([d, s, v]) => { const G = PELICAN; G.set({ district: d }); G.at(s); for (const l of G.W.traffic?.lanes || []) l.off = 40; G.run(0.2); G.team.visible = G.fly.root.visible = false; G.shot('side', { p: v[0], t: v[1], f: v[2] }); G.team.visible = G.fly.root.visible = true; }, [d, s, v]);
   save(`${dir}district-${d}.webp`, await shrink(q, 'data:image/png;base64,' + (await q.screenshot()).toString('base64'), 320, 188));
 }
