@@ -49,6 +49,39 @@ export const DISTRICTS = [
       { id: 'apleichau', s: 336, tall: 0.4, v: { opened: '1980', twin: '1994' } },
       { id: 'stanley', s: 436, tall: 0.75, v: { moved: '1982', pier: '2007-07' } },
     ] },
+  // 九龍（十八區 B 批）
+  { id: 'shamshuipo', zone: 'kowloon', c: '#2f6b55', en: 'Sham Shui Po', zh: '深水埗',
+    marks: [
+      { id: 'apliu', s: 59, tall: 0.2 },
+      { id: 'gardenhill', s: 154, tall: 1.4, v: { height: 90 } },
+      { id: 'meiho', s: 238, tall: 0.7, v: { built: '1954', museum: '2013' } },
+      { id: 'cswfactory', s: 334, tall: 0.5, v: { from: '1957', to: '1965' } },
+      { id: 'sspier', s: 424, tall: 0.65, v: { opened: '1931', closed: '1992' } },
+    ] },
+  { id: 'kowlooncity', zone: 'kowloon', c: '#a83a4c', en: 'Kowloon City', zh: '九龍城',
+    marks: [
+      { id: 'walledcity', s: 58, tall: 0.35, v: { cleared: '1994', opened: '1995' } },
+      { id: 'kcmarket', s: 150, tall: 0.9 },
+      { id: 'sungwongtoi', s: 238, tall: 0.3 },
+      { id: 'tokwawan', s: 326, tall: 0.15, v: { park: '1972' } },
+      { id: 'kaitak', s: 424, tall: 1.1, v: { closed: '1998', opened: '2013-06' } },
+    ] },
+  { id: 'wongtaisin', zone: 'kowloon', c: '#a8661a', en: 'Wong Tai Sin', zh: '黃大仙',
+    marks: [
+      { id: 'wtstemple', s: 60, tall: 0.65, v: { built: '1921' } },
+      { id: 'diamondhill', s: 152, tall: 0.85, v: { cleared: '2001' } },
+      { id: 'lionrock', s: 244, tall: 1.3, v: { height: 495, park: '1977' } },
+      { id: 'tszwanshan', s: 336, tall: 0.9, v: { blocks: 60 } },
+      { id: 'choihung', s: 428, tall: 1.1, v: { blocks: 11, award: '1965' } },
+    ] },
+  { id: 'kwuntong', zone: 'kowloon', c: '#1f5f7a', en: 'Kwun Tong', zh: '觀塘',
+    marks: [
+      { id: 'ngautaukok', s: 58, tall: 0.75, v: { first: '2003', second: '2010' } },
+      { id: 'ktfactory', s: 150, tall: 1.05, v: { decided: '1954' } },
+      { id: 'tsuiping', s: 238, tall: 0.3, v: { opened: '2024-12', length: 1000 } },
+      { id: 'ktprom', s: 330, tall: 0.6, v: { first: '2010', second: '2015' } },
+      { id: 'ktpier', s: 424, tall: 1.15 },
+    ] },
   // 特別篇
   { id: 'paris', zone: 'special', c: '#8a6a2a', en: 'Paris', zh: '巴黎',
     marks: [
