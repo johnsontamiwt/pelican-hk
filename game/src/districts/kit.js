@@ -33,7 +33,7 @@ export class Street {
   /** Something that moves by itself but belongs to a place. */
   place(obj, s) { obj.userData.s = s; this.items.push(obj); this.root.add(obj); return obj; }
   finish() {
-    this.chunks = this.buckets.map((b, i) => { const g = new THREE.Group(); for (const [key, parts] of b) { const [mat, far] = key.split('|'), m = this.mats[mat], o = new THREE.Mesh(parts.geometry(), m); o.castShadow = !far && !m.isMeshBasicMaterial; o.receiveShadow = !m.isMeshBasicMaterial; g.add(o); } g.userData.s = (i + 0.5) * CHUNK; this.root.add(g); return g; }); this.buckets = null; return this;
+    this.chunks = this.buckets.map((b, i) => { const g = new THREE.Group(); for (const [key, parts] of b) { const [mat, far] = key.split('|'), m = this.mats[mat], o = new THREE.Mesh(parts.geometry(), m); o.castShadow = !far && !m.isMeshBasicMaterial; o.userData.far = !!far; o.receiveShadow = !m.isMeshBasicMaterial; g.add(o); } g.userData.s = (i + 0.5) * CHUNK; this.root.add(g); return g; }); this.buckets = null; return this;
   }
   update(dist) { for (const o of [...this.chunks, ...this.items]) { const x = wrap(o.userData.s - dist, LOOP); o.position.x = x; o.visible = Math.abs(x) < (o.userData.range || 232); } }
 }

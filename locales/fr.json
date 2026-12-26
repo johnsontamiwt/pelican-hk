@@ -31,7 +31,14 @@
     "which": "Quel vélo",
     "summary": "{rider} part pour {district}. Monture : {bike}.",
     "story": "Histoire : {story}",
-    "go": "En selle !"
+    "go": "En selle !",
+    "zones": "Zones",
+    "zone": {
+      "island": "Île de HK",
+      "kowloon": "Kowloon",
+      "nt": "Nouveaux Territoires",
+      "special": "Hors-série"
+    }
   },
   "hud": {
     "change": "Changer",
@@ -185,6 +192,12 @@
         "n1": "Maisons sur pilotis dans une lumière dorée, vasières à marée basse et coucher de soleil sur les salines. Six nouveaux tampons.",
         "n2": "Reflets des pilotis, bateaux de pêche et aigrettes ; au loin, le pic Lantau et les dauphins blancs de Chine.",
         "n3": "Ce journal, et le nom du modèle indiqué sur chaque scène."
+      },
+      "island": {
+        "name": "Les dix-huit districts (1) : l’île de Hong Kong",
+        "n1": "Nouveaux : Wan Chai, Eastern et Southern, cinq tampons chacun et une lumière propre : heure bleue, aube brumeuse, midi d’été.",
+        "n2": "Le choix du quartier devient une bande de cartes qui défile, classée par zone, avec de la place pour les vingt et un lieux à venir.",
+        "n3": "Trois nouvelles musiques, des oiseaux de mer et la cloche du tram."
       }
     }
   },
@@ -206,6 +219,21 @@
       "name": "Sha Tin",
       "mood": "Après-midi sur les rives",
       "story": "Une journée en famille sur la Shing Mun"
+    },
+    "wanchai": {
+      "name": "Wan Chai",
+      "mood": "L’heure bleue au port",
+      "story": "De la Maison bleue à la mer"
+    },
+    "eastern": {
+      "name": "Eastern District",
+      "mood": "Aube brumeuse",
+      "story": "Vers le phare au lever du jour"
+    },
+    "southern": {
+      "name": "Southern District",
+      "mood": "Plein midi d’été",
+      "story": "Entre plages et bateaux de pêche"
     },
     "paris": {
       "name": "Paris",
@@ -336,6 +364,66 @@
     "amah": {
       "name": "Rocher Amah",
       "fact": "Un rocher naturel au sommet d’une colline. Selon la légende, une femme de pêcheur, son enfant sur le dos, y attendit son mari chaque jour jusqu’à devenir pierre."
+    },
+    "bluehouse": {
+      "name": "Maison bleue",
+      "fact": "Immeuble de quatre niveaux achevé en {built:year}. Sa rénovation a gardé les murs et les habitants, et reçu en {award:year} la plus haute distinction de l’UNESCO pour le patrimoine en Asie-Pacifique."
+    },
+    "leetung": {
+      "name": "Lee Tung Street",
+      "fact": "Les imprimeurs s’y installent dès les années 1950, et les faire-part de mariage font sa renommée. Démolie en {cleared:year}, elle est devenue une rue piétonne."
+    },
+    "valley": {
+      "name": "Tram de Happy Valley",
+      "fact": "Ici, le tram roule à sens unique sur une boucle à voie unique d’environ {track:meter} autour de l’hippodrome. La première course date de {first:year}."
+    },
+    "wcpier": {
+      "name": "Embarcadère de Wan Chai",
+      "fact": "Les ferries partent d’ici pour Tsim Sha Tsui. L’ancien quai datait de {old:year} ; à cause des remblais, il a été remplacé par celui-ci en {opened:year}."
+    },
+    "bauhinia": {
+      "name": "Bauhinia dorée",
+      "fact": "Cette fleur de {height:meter} fut offerte par le gouvernement central à la création de la région de Hong Kong en {year:year}. Lever du drapeau chaque jour à 8 h."
+    },
+    "taikoo": {
+      "name": "Taikoo Place",
+      "fact": "Une raffinerie de sucre a fonctionné ici dès {sugar:year}, d’où nos morceaux de sucre. Des bureaux l’ont remplacée ; la première grande tour date de {office:year}."
+    },
+    "skwtram": {
+      "name": "Terminus de Shau Kei Wan",
+      "fact": "C’est le terminus le plus à l’est du tramway. Il s’est installé ici après le prolongement de la ligne en {extended:year}."
+    },
+    "leiyuemun": {
+      "name": "Phare de Lei Yue Mun",
+      "fact": "Il se dresse sur un récif à l’entrée est du port. Installé en {beacon:year}, il n’a eu sa lumière qu’en {lit:year}. Sa forme actuelle date de {rebuilt:year}."
+    },
+    "saiwanho": {
+      "name": "Front de mer de Sai Wan Ho",
+      "fact": "Un chantier naval a ouvert tout près en {dockyard:year}. Les Archives du film de Hong Kong, qui conservent le cinéma de la ville, ont ouvert en {archive:year}."
+    },
+    "chaiwan": {
+      "name": "Usines de Chai Wan",
+      "fact": "Achevé en {built:year} : cinq niveaux en forme de H, sans ascenseur, {units:number} ateliers. C’est aujourd’hui un immeuble de {homes:number} logements publics."
+    },
+    "cablecar": {
+      "name": "Téléphérique d’Ocean Park",
+      "fact": "Le parc a ouvert en {opened:year}. Le téléphérique, long d’environ {length:meter}, franchit les collines côtières et relie le bas du parc au sommet."
+    },
+    "repulse": {
+      "name": "Repulse Bay",
+      "fact": "L’hôtel, ouvert en {opened:year}, fut démoli en {cleared:year}. Une réplique de son bâtiment central est devenue un restaurant en {rebuilt:year}. L’origine du nom anglais reste un mystère."
+    },
+    "aberdeen": {
+      "name": "Abri d’Aberdeen",
+      "fact": "C’était déjà un village de pêche animé à l’arrivée des Britanniques en {arrived:year}. Des pêcheurs ont fondé le temple de Tin Hau voisin en {temple:year}."
+    },
+    "apleichau": {
+      "name": "Pont d’Ap Lei Chau",
+      "fact": "On croit voir un pont, il y en a deux côte à côte. Le premier a ouvert en {opened:year} ; le second, en {twin:year}, a doublé le nombre de voies."
+    },
+    "stanley": {
+      "name": "Stanley Main Street",
+      "fact": "Murray House, ancien logement militaire à Central, fut démontée en {moved:year}, puis remontée ici. Le toit de Blake Pier vient aussi de Central ; il a rouvert en {pier:month}."
     },
     "arc": {
       "name": "Arc de Triomphe et Champs-Élysées",

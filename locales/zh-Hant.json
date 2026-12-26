@@ -34,7 +34,14 @@
     "which": "踩邊架",
     "summary": "{rider}踩 {bike}，去{district}。",
     "story": "故事：{story}",
-    "go": "出發！"
+    "go": "出發！",
+    "zones": "分區",
+    "zone": {
+      "island": "港島",
+      "kowloon": "九龍",
+      "nt": "新界離島",
+      "special": "特別篇"
+    }
   },
   "hud": {
     "change": "揀過",
@@ -188,6 +195,12 @@
         "n1": "黃昏金光下的棚屋、潮退泥灘與鹽田日落，六個新打卡。",
         "n2": "木柱倒影、漁船、白鷺，遠處有鳳凰山與中華白海豚。",
         "n3": "新增更新日誌，每個場景標明生成模型。"
+      },
+      "island": {
+        "name": "十八區（一）：港島補完",
+        "n1": "新增灣仔、東區、南區，每區五個打卡位，各有自己嘅光：藍調時刻、日出薄霧、夏日正午。",
+        "n2": "地區選單改成橫向卡帶，分港島、九龍、新界離島同特別篇，將來加夠廿一個地區都放得落。",
+        "n3": "三首新配樂，仲有海鳥聲同電車叮叮聲。"
       }
     }
   },
@@ -209,6 +222,21 @@
       "name": "沙田",
       "mood": "午後城門河",
       "story": "城門河家庭日"
+    },
+    "wanchai": {
+      "name": "灣仔",
+      "mood": "入夜前藍調時刻",
+      "story": "由藍屋踩到海邊"
+    },
+    "eastern": {
+      "name": "東區",
+      "mood": "日出海邊薄霧",
+      "story": "追住日出去睇燈塔"
+    },
+    "southern": {
+      "name": "南區",
+      "mood": "夏日正午碧海",
+      "story": "沙灘漁港一日遊"
     },
     "paris": {
       "name": "巴黎",
@@ -339,6 +367,66 @@
     "amah": {
       "name": "望夫石",
       "fact": "山頂天然大石，傳說係漁夫妻子揹住孩子，日日等丈夫返嚟化成。"
+    },
+    "bluehouse": {
+      "name": "藍屋",
+      "fact": "{built:year}落成嘅四層唐樓。活化計劃留屋又留人，{award:year}攞到聯合國教科文組織亞太區文物保護最高級別嘅獎。"
+    },
+    "leetung": {
+      "name": "利東街・喜帖街",
+      "fact": "五十年代起多印刷舖，後來印喜帖出名，人稱「喜帖街」。舊樓 {cleared:year}清拆，重建成而家條步行街。"
+    },
+    "valley": {
+      "name": "跑馬地電車",
+      "fact": "電車喺度行單程，圍住馬場兜一個約 {track:meter}嘅單軌大圈。馬場第一場賽馬，早喺 {first:year}就有。"
+    },
+    "wcpier": {
+      "name": "灣仔碼頭",
+      "fact": "渡輪由呢度過海去尖沙咀。舊碼頭 {old:year}啟用，後來因為填海，{opened:year}搬到而家呢座。"
+    },
+    "bauhinia": {
+      "name": "金紫荊廣場",
+      "fact": "「永遠盛開的紫荊花」高 {height:meter}，係中央人民政府為 {year:year}特區成立送嘅禮物。每朝八點，廣場會升旗。"
+    },
+    "taikoo": {
+      "name": "太古坊",
+      "fact": "{sugar:year}起呢度係糖廠，所以我哋擺咗堆方糖向佢致敬。糖廠清拆後改建商廈，首座甲級寫字樓 {office:year}落成。"
+    },
+    "skwtram": {
+      "name": "筲箕灣電車總站",
+      "fact": "港島電車最東嘅總站。電車路 {extended:year}延長之後，總站先搬到而家呢個位。"
+    },
+    "leiyuemun": {
+      "name": "鯉魚門燈塔",
+      "fact": "企喺維港東面入口嘅礁石上。{beacon:year}設立，到 {lit:year}先有燈，而家個樣係 {rebuilt:year}重建。"
+    },
+    "saiwanho": {
+      "name": "西灣河海濱",
+      "fact": "附近以前係 {dockyard:year}啟用嘅船塢。香港電影資料館 {archive:year}喺呢度開幕，專門保存香港電影。"
+    },
+    "chaiwan": {
+      "name": "柴灣工廠大廈",
+      "fact": "{built:year}落成，五層高、H 形、冇電梯，有 {units:number} 個單位。活化之後變咗公屋，住得落 {homes:number} 伙。"
+    },
+    "cablecar": {
+      "name": "海洋公園纜車",
+      "fact": "公園 {opened:year}開幕。約 {length:meter}長嘅纜車沿住海邊翻過山頭，連接山下同山頂兩個園區。"
+    },
+    "repulse": {
+      "name": "淺水灣",
+      "fact": "淺水灣酒店 {opened:year}開業、{cleared:year}拆卸，{rebuilt:year}照原貌重建咗中間嗰座做餐廳。個英文名點嚟，至今冇定論。"
+    },
+    "aberdeen": {
+      "name": "香港仔避風塘",
+      "fact": "{arrived:year}英國人嚟到嗰陣，呢度已經係熱鬧漁村。山腳座天后廟，係漁民喺 {temple:year}起嘅。"
+    },
+    "apleichau": {
+      "name": "鴨脷洲大橋",
+      "fact": "望落似一條，其實係兩條孖住：第一條 {opened:year}通車，第二條 {twin:year}加建，來回由各一線變成各兩線。"
+    },
+    "stanley": {
+      "name": "赤柱大街",
+      "fact": "美利樓原本係中環嘅軍營宿舍，{moved:year}拆散，後來喺赤柱砌返。卜公碼頭個上蓋都係中環搬嚟，{pier:month}重開。"
     },
     "arc": {
       "name": "凱旋門・香榭麗舍",
