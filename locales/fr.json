@@ -252,7 +252,7 @@
     },
     "taio": {
       "name": "Tai O",
-      "mood": "Voyage spécial · pilotis au couchant",
+      "mood": "Pilotis au couchant",
       "story": "De la pâte de crevettes au couchant"
     }
   },
@@ -383,7 +383,7 @@
     },
     "bauhinia": {
       "name": "Bauhinia dorée",
-      "fact": "Cette fleur de {height:meter} fut offerte par le gouvernement central à la création de la région de Hong Kong en {year:year}. Lever du drapeau chaque jour à 8 h."
+      "fact": "Cette fleur de {height:meter} fut offerte par le gouvernement central à la création de la région de Hong Kong en {year:year}. La place donne sur le port."
     },
     "taikoo": {
       "name": "Taikoo Place",

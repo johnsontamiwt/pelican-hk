@@ -252,7 +252,7 @@
     },
     "taio": {
       "name": "Tai O",
-      "mood": "Sonderreise · Pfahlbauten im Abendlicht",
+      "mood": "Pfahlbauten im Abendlicht",
       "story": "Von Garnelenpaste bis Abendrot"
     }
   },
@@ -383,7 +383,7 @@
     },
     "bauhinia": {
       "name": "Goldene Bauhinia",
-      "fact": "Die {height:meter} hohe Blüte schenkte die Zentralregierung zur Gründung der Sonderverwaltungsregion {year:year}. Jeden Morgen um 8 Uhr wird die Flagge gehisst."
+      "fact": "Die {height:meter} hohe Blüte schenkte die Zentralregierung zur Gründung der Sonderverwaltungsregion {year:year}. Der Platz liegt direkt am Hafen."
     },
     "taikoo": {
       "name": "Taikoo Place",

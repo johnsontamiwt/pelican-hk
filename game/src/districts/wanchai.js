@@ -5,7 +5,7 @@ import { row, bladeSign } from './row.js';
 import * as P from './props.js';
 import { TONES } from '../atmos.js';
 import { range } from './shore.js';
-import { SEA, Sea, quay, skyline, city, block, streetPaint, railPaint, TramLoop, ferry, junk, yacht, Fleet, planter, globeLamp, crowd, bench, Glows, Pals, tenement, tramWires, shelter, flag, sub, pick, dim, bell, peak, rough, tuck } from './island.js';
+import { SEA, Sea, quay, skyline, city, block, streetPaint, railPaint, TramLoop, ferry, junk, yacht, Fleet, planter, globeLamp, crowd, bench, Glows, Pals, tenement, tramWires, shelter, sub, pick, dim, bell, peak, rough, tuck } from './island.js';
 const { box, cyl, ball, tube, rod, taperTube, surface } = P;
 const PORT = [290, 477], EDGE = -16, LOOPT = { s: 232, z: -14.2, L: 52, W: 11, r: 5 };
 
@@ -26,7 +26,7 @@ export function buildWanChai() {
   row(st, { zf: -9.4, dir: 1, gaps: [[25, 80], [126, 154], [200, 268], [284, 480]], shops: front, facades: F, plan: ['tong', 'tong', 'grid', 'tong', 'ribs'], tints: TINTS, seed: 23, tiles: [1, 3], signs, awn: ['#2f7a5c', '#c8463c', '#3f5fb0', '#d9a23c'] });
   row(st, { zf: 10.4, dir: -1, gaps: [], shops: front, facades: F, plan: ['glass', 'ribs', 'tong', 'grid', 'glass'], tints: TINTS, seed: 71, tiles: [2, 4], signs });
 
-  blueHouse(st, R, { front, hall, S, G }); leeTung(st, R, { front, F, arch, xi, G }); const loop = happyValley(st, R, { F, stop, dest, G }), fleet = new Fleet(st), pierL = pier(st, R, { pierB, fleet, G, X }), flags = square(st, R, { X, G });
+  blueHouse(st, R, { front, hall, S, G }); leeTung(st, R, { front, F, arch, xi, G }); const loop = happyValley(st, R, { F, stop, dest, G }), fleet = new Fleet(st), pierL = pier(st, R, { pierB, fleet, G, X }); square(st, R, { X, G });
 
   /* ---------- the promenade ---------- */
   quay(st, PORT[0], PORT[1], EDGE, { c: '#8f929c', cap: '#b9bac0' });
@@ -62,7 +62,7 @@ export function buildWanChai() {
     cam: { y: 1.05 },
     update(dt, t, dist, speed, riderZ, L) {
       const s = ((dist % 480) + 480) % 480, wet = smooth(PORT[0] - 14, PORT[0] + 14, s) * smooth(PORT[1] + 2, PORT[1] - 14, s), T = this.tone; this.s = s; tuck(st, L); this.cam.y = 1.05 + 0.75 * wet; mirror.near = s > PORT[0] - 60 || s < 4;
-      st.update(dist); mist.update(t, dist); ground.update(t, dist, riderZ); sea.update(t, dist); if (this.toned !== T) { this.toned = T; sea.tone(T); } far.update(dist); traffic.update(dt, speed, this.hush); loop.update(dt); fleet.update(t); pals.update(dt, t, speed, this.hush); for (const f of flags) if (f.visible) f.wave(t); void pierL; void uN;
+      st.update(dist); mist.update(t, dist); ground.update(t, dist, riderZ); sea.update(t, dist); if (this.toned !== T) { this.toned = T; sea.tone(T); } far.update(dist); traffic.update(dt, speed, this.hush); loop.update(dt); fleet.update(t); pals.update(dt, t, speed, this.hush); void pierL; void uN;
       const k = T === 'dawn' ? [2.2, 0.12, '#cfe0ff'] : T === 'dusk' ? [1.25, 0.8, '#ffd0b4'] : T === 'night' ? [0.5, 1, '#b4c4ff'] : [1, 0.95, '#ffffff']; far.day.color.set(k[2]).multiplyScalar(k[0]); far.lit.opacity = k[1]; hills.material.color.set(k[2]).multiplyScalar(k[0]);
     } };
 }
@@ -129,12 +129,9 @@ function square(st, R, { X, G }) {
   for (let i = 0; i < 5; i++) g('gild', surface((u, v, p) => { const q = v * 2 - 1, open = i === 0 ? 0.8 : 1.05, a = u ** 0.85, w = 0.78 * Math.sin(Math.PI * Math.min(1, a * 0.86 + 0.05)) ** 0.62 * q, r = 0.16 + open * 1.42 * a ** 1.25; p.set(r + 0.16 * q * q * a, 1.9 * a ** 0.8 - 0.55 * a * a * a + 0.09 * Math.cos(q * 9) * a * a, w * (1 + 0.06 * Math.sin(a * 9))); }, 14, 10), GD, at(0, 1.44, 0.05, 0, i * 1.25664 + 0.3)); for (let i = 0; i < 6; i++) g('gild', tube([V(0, 1.5, 0), V(Math.cos(i) * 0.16, 2.3, Math.sin(i) * 0.16), V(Math.cos(i) * 0.4 + 0.1, 3.0, Math.sin(i) * 0.4)], 0.035, 8, 6), GD);
   for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283; f('matte', box(0.3, 0.24, 0.3), '#3a3f4a', at(Math.cos(a) * 2.9, 0.4, Math.sin(a) * 2.9)); f('glow', box(0.2, 0.05, 0.2), '#fff2cc', at(Math.cos(a) * 2.9, 0.54, Math.sin(a) * 2.9)); } G.add(s0, 5.2, -11.2, '#ffc65a', 9, 8, 0.36); G.add(s0, 1.2, -10.6, '#ffd890', 9, 3, 0.3);
   for (let i = 0; i < 14; i++) { const a = Math.PI * (0.12 + 0.76 * i / 13); P.folk(f, P.FOLK[(i * 5) % 6], at(Math.cos(a) * 4.8, 0, Math.sin(a) * 3.4, 0, a + Math.PI / 2 + Math.PI / 2)); if (i % 3 === 0) planter(st.frame(s0 - 14 + i * 2.2, 0, -14.6), R, 1.8, '#a9a9ae', ['#c85a8a', '#5d9350', '#e08ab0']); }
-  // flagpoles
-  const star = (c, x, y, r, a = 0) => { c.beginPath(); for (let i = 0; i < 10; i++) { const q = -Math.PI / 2 + a + i * Math.PI / 5, k = i % 2 ? r * 0.382 : r; c.lineTo(x + Math.cos(q) * k, y + Math.sin(q) * k); } c.closePath(); c.fill(); }, cn = (c) => { c.fillStyle = '#ee1c25'; c.fillRect(0, 0, 384, 256); c.fillStyle = '#ffff00'; star(c, 64, 64, 38.4); for (const [x, y] of [[128, 25.6], [153.6, 51.2], [153.6, 89.6], [128, 115.2]]) star(c, x, y, 12.8, Math.atan2(64 - y, 64 - x) + Math.PI / 2); }, hk = (c) => { c.fillStyle = '#ee1c25'; c.fillRect(0, 0, 384, 256); for (let i = 0; i < 5; i++) { c.save(); c.translate(192, 128); c.rotate(i * 1.2566); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(0, -8); c.bezierCurveTo(-44, -26, -34, -78, 6, -76); c.bezierCurveTo(40, -70, 26, -30, 0, -8); c.fill(); c.strokeStyle = c.fillStyle = '#ee1c25'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -14); c.quadraticCurveTo(-12, -36, 2, -52); c.stroke(); star(c, 3, -56, 5); c.restore(); } };
-  const flags = [[-6.6, 11.4, cn, 1.12], [-9.8, 10.4, hk, 0.9]].map(([x, h, art, k]) => { const p = st.frame(s0 + x, 0, -13.6); p('metal', cyl(0.08, 0.05, h, 10), '#dfe6ee', at(0, h / 2, 0)); p('metal', ball(0.13, 10, 8), GD, at(0, h + 0.08, 0)); p('matte', cyl(0.5, 0.5, 0.3, 16), '#a59fa2', at(0, 0.15, 0)); const o = flag(art, 2.4 * k, 1.6 * k); o.position.set(0, h - 0.95 * k, -13.6); o.geometry.translate(1.25 * k, 0, 0); return st.place(o, s0 + x); });
   // 會展新翼：glass hall under three overlapping wings, on its own island
   const h = st.frame(456, 0, -58), RF = '#c4d2e4'; h('matte', box(58, 1.6, 30), '#8f929c', at(0, -0.7, 0)); for (let i = 0; i < 6; i++) { h('wall', uvQuad(8.4, 9, X.hall, i % 2 > 0), '#ffffff', at(-21 + i * 8.4, 4.6, 12)); if (i > 0 && i < 5) h('wall', uvQuad(8.4, 6, X.hall, i % 2 > 0), '#ffffff', at(-21 + i * 8.4, 12, 8)); } for (const e of [-1, 1]) for (let i = 0; i < 3; i++) h('wall', uvQuad(8, 9, X.hall), '#ffffff', at(e * 25.2, 4.6, 8 - i * 8, 0, e * Math.PI / 2)); h('matte', box(50, 9, 23), '#54709a', at(0, 4.5, 0)); h('matte', box(33, 8, 16), '#54709a', at(0, 12, -0.4)); h('matte', box(56, 0.5, 28), '#dfe6ee', at(0, 0.3, 0));
   const wing = (w, y, rise, z0, z1, lift) => { for (const flip of [false, true]) h('matte', surface((u, v, p) => { const q = u * 2 - 1, a = Math.abs(q); p.set(q * w / 2, y + rise * Math.cos(q * 1.5) ** 1.1 + lift * a ** 5 - (flip ? 0.4 : 0), lerp(z0 + 3.4 * (1 - a * a), z1, v)); }, 30, 4, { flip }), flip ? '#8fa6c8' : RF); h('glow', tube(Array.from({ length: 15 }, (_, i) => { const q = i / 7 - 1, a = Math.abs(q); return V(q * w / 2, y + rise * Math.cos(q * 1.5) ** 1.1 + lift * a ** 5 - 0.25, z0 + 3.4 * (1 - a * a) + 0.05); }), 0.09, 40, 5), '#ffe2b0'); };
   wing(66, 7.4, 4.6, 14, -14, 2.4); wing(46, 12.6, 4.8, 10.5, -12, 1.8); wing(26, 16.6, 4.4, 7, -9, 1.2); for (const x of [-18, -6, 6, 18]) G.add(456 + x, 5, -43, '#ffc88a', 16, 9, 0.12);
-  for (const [x, n] of [[-6, 5], [8, 4]]) { const b = st.frame(470 + x, 0, -70); void n; b('matte', box(0.1, 0.1, 0.1), '#8f929c', at(0, -1.2, 0)); } void ID; return flags;
+  for (const [x, n] of [[-6, 5], [8, 4]]) { const b = st.frame(470 + x, 0, -70); void n; b('matte', box(0.1, 0.1, 0.1), '#8f929c', at(0, -1.2, 0)); } void ID;
 }

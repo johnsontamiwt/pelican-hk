@@ -251,7 +251,7 @@
     },
     "taio": {
       "name": "Tai O",
-      "mood": "Special trip · stilt houses at dusk",
+      "mood": "Stilt houses at dusk",
       "story": "From Shrimp Paste to Sunset"
     }
   },
@@ -382,7 +382,7 @@
     },
     "bauhinia": {
       "name": "Golden Bauhinia",
-      "fact": "This {height:meter} flower was a gift from the Central People’s Government when the Hong Kong SAR was set up in {year:year}. The flag goes up daily at 8 am."
+      "fact": "This {height:meter} flower was a gift from the Central People’s Government when the Hong Kong SAR was set up in {year:year}. The square faces the harbour."
     },
     "taikoo": {
       "name": "Taikoo Place",
