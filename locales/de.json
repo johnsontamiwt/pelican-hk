@@ -31,7 +31,14 @@
     "which": "Welches Rad",
     "summary": "{rider} fährt nach {district}. Rad: {bike}.",
     "story": "Geschichte: {story}",
-    "go": "Los!"
+    "go": "Los!",
+    "zones": "Gebiete",
+    "zone": {
+      "island": "HK Island",
+      "kowloon": "Kowloon",
+      "nt": "New Territories",
+      "special": "Extratouren"
+    }
   },
   "hud": {
     "change": "Ändern",
@@ -185,6 +192,12 @@
         "n1": "Pfahlbauten im goldenen Licht, Watt bei Ebbe und Sonnenuntergang über den Salzfeldern. Sechs neue Stempel.",
         "n2": "Gespiegelte Pfähle, Fischerboote und Reiher, in der Ferne Lantau Peak und Chinesische Weiße Delfine.",
         "n3": "Dieses Änderungsprotokoll und eine Modellangabe in jeder Szene."
+      },
+      "island": {
+        "name": "Achtzehn Bezirke (1): Hong Kong Island",
+        "n1": "Neu: Wan Chai, Eastern und Southern mit je fünf Stempeln und eigenem Licht: blaue Stunde, Morgendunst, Sommermittag.",
+        "n2": "Die Bezirksauswahl ist jetzt ein seitlich laufendes Kartenband, nach Gebieten sortiert, mit Platz für alle einundzwanzig Orte.",
+        "n3": "Drei neue Musikstücke, dazu Seevögel und Tramglocken."
       }
     }
   },
@@ -207,6 +220,21 @@
       "mood": "Nachmittag am Fluss",
       "story": "Familientag am Shing Mun"
     },
+    "wanchai": {
+      "name": "Wan Chai",
+      "mood": "Blaue Stunde am Hafen",
+      "story": "Vom Blauen Haus zum Meer"
+    },
+    "eastern": {
+      "name": "Eastern District",
+      "mood": "Sonnenaufgang im Dunst",
+      "story": "Im Morgenlicht zum Leuchtturm"
+    },
+    "southern": {
+      "name": "Southern District",
+      "mood": "Heller Sommermittag",
+      "story": "Strände und Fischerboote"
+    },
     "paris": {
       "name": "Paris",
       "mood": "Sonderreise · goldenes Licht",
@@ -224,7 +252,7 @@
     },
     "taio": {
       "name": "Tai O",
-      "mood": "Sonderreise · Pfahlbauten im Abendlicht",
+      "mood": "Pfahlbauten im Abendlicht",
       "story": "Von Garnelenpaste bis Abendrot"
     }
   },
@@ -336,6 +364,66 @@
     "amah": {
       "name": "Amah Rock",
       "fact": "Ein natürlicher Fels auf dem Gipfel. Der Sage nach wartete hier eine Fischersfrau mit Kind, bis sie zu Stein wurde."
+    },
+    "bluehouse": {
+      "name": "Blaues Haus",
+      "fact": "Das viergeschossige Wohnhaus wurde {built:year} fertig. Bei der Sanierung blieben Haus und Bewohner; dafür gab es {award:year} den höchsten UNESCO-Denkmalpreis für Asien-Pazifik."
+    },
+    "leetung": {
+      "name": "Lee Tung Street",
+      "fact": "Ab den 1950ern siedelten sich hier Druckereien an, bekannt für Hochzeitskarten. {cleared:year} wurden die alten Häuser abgerissen; heute ist hier eine Fußgängerstraße."
+    },
+    "valley": {
+      "name": "Tram in Happy Valley",
+      "fact": "Hier fährt die Tram nur in eine Richtung: auf einer eingleisigen Schleife von etwa {track:meter} um die Rennbahn. Das erste Rennen gab es schon {first:year}."
+    },
+    "wcpier": {
+      "name": "Fähranleger Wan Chai",
+      "fact": "Von hier fahren Fähren nach Tsim Sha Tsui. Der alte Anleger stammte von {old:year}; wegen Landgewinnung zog er {opened:year} hierher um."
+    },
+    "bauhinia": {
+      "name": "Goldene Bauhinia",
+      "fact": "Die {height:meter} hohe Blüte schenkte die Zentralregierung zur Gründung der Sonderverwaltungsregion {year:year}. Der Platz liegt direkt am Hafen."
+    },
+    "taikoo": {
+      "name": "Taikoo Place",
+      "fact": "Ab {sugar:year} stand hier eine Zuckerfabrik, daher unsere Zuckerwürfel. Danach kamen Büros; der erste große Büroturm wurde {office:year} fertig."
+    },
+    "skwtram": {
+      "name": "Endstation Shau Kei Wan",
+      "fact": "Die östlichste Endstation der Tram. Sie zog hierher um, nachdem die Strecke {extended:year} verlängert worden war."
+    },
+    "leiyuemun": {
+      "name": "Leuchtturm Lei Yue Mun",
+      "fact": "Er steht auf einem Riff an der Osteinfahrt des Hafens. {beacon:year} errichtet, bekam er erst {lit:year} Licht. Die heutige Form stammt von {rebuilt:year}."
+    },
+    "saiwanho": {
+      "name": "Ufer von Sai Wan Ho",
+      "fact": "In der Nähe öffnete {dockyard:year} eine Werft. Das Hong Kong Film Archive, das die Filme der Stadt bewahrt, wurde {archive:year} eröffnet."
+    },
+    "chaiwan": {
+      "name": "Fabrikhaus Chai Wan",
+      "fact": "{built:year} fertig: fünf Geschosse in H-Form, kein Aufzug, {units:number} Werkstätten. Heute sind es {homes:number} Sozialwohnungen."
+    },
+    "cablecar": {
+      "name": "Seilbahn im Ocean Park",
+      "fact": "Der Park öffnete {opened:year}. Die etwa {length:meter} lange Seilbahn führt über die Küstenhügel und verbindet den unteren Teil mit dem Gipfel."
+    },
+    "repulse": {
+      "name": "Repulse Bay",
+      "fact": "Das Hotel öffnete {opened:year} und wurde {cleared:year} abgerissen. Ein Nachbau des Mittelbaus ist seit {rebuilt:year} Restaurant. Woher der englische Name kommt, ist ungeklärt."
+    },
+    "aberdeen": {
+      "name": "Taifunhafen Aberdeen",
+      "fact": "Als die Briten {arrived:year} kamen, war dies schon ein lebhaftes Fischerdorf. Den Tin-Hau-Tempel in der Nähe gründeten Fischer {temple:year}."
+    },
+    "apleichau": {
+      "name": "Ap-Lei-Chau-Brücke",
+      "fact": "Sieht aus wie eine Brücke, sind aber zwei. Die erste öffnete {opened:year}; mit der zweiten verdoppelten sich {twin:year} die Fahrspuren."
+    },
+    "stanley": {
+      "name": "Stanley Main Street",
+      "fact": "Murray House war eine Offiziersunterkunft in Central. {moved:year} zerlegt, wurde es später hier wieder aufgebaut. Auch das Dach des Blake Pier kam aus Central; Neueröffnung {pier:month}."
     },
     "arc": {
       "name": "Triumphbogen & Champs-Élysées",

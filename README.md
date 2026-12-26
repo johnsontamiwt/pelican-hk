@@ -2,7 +2,7 @@
 
 原創 IP：塘鵝阿塘同家人朋友喺香港 18 區踩單車，每區一條主題街道、一個故事。
 
-**狀態：第一期已公開。巴黎、台南、大阪係特別篇。大阪篇同「關於」頁 2026-12-15 經 Giselle 驗收、Johnson 批准。第七區大嶼山大澳（特別篇）2026-12-23 經 Giselle 驗收、Johnson 批准，已公開。**
+**狀態：第一期已公開。巴黎、台南、大阪係特別篇。大阪篇同「關於」頁 2026-12-15 經 Giselle 驗收、Johnson 批准。第七區大嶼山大澳（特別篇）2026-12-23 經 Giselle 驗收、Johnson 批准，已公開。「香港十八區」A 批（灣仔、東區、南區）2026-12-26 完成製作，等緊 Giselle 驗收，未批准公開。**
 
 網上版：<https://johnsontamiwt.github.io/pelican-hk/>（push `main` 會自動更新）。公司 hosting（<https://pelicanride.hk>）喺 `index.html` 有改動時由 [upload.yml](.github/workflows/upload.yml) 自動上載，密碼放喺 GitHub Secrets。
 
@@ -14,8 +14,8 @@
 
 下載成個 repo，用瀏覽器打開根目錄嘅 `index.html` 就玩得，唔使裝嘢。除非你自己撳「播放」YouTube 歌單，否則唔會向外連線。
 
-1. 揀地區、角色、單車（7 區 × 5 角色 × 9 車，自由配搭），撳「出發！」。
-2. 一直向前踩，街道無限循環（一圈 480 米）。經過地標會自動打卡，彈出一句小知識，右上角徽章會着。七區共 33 個，記錄存喺你自己部機。
+1. 揀地區、角色、單車（10 區 × 5 角色 × 9 車，自由配搭），撳「出發！」。地區係一條橫向卡帶，上面「港島／九龍／新界離島／特別篇」一撳就跳去嗰組；手機可以掃，電腦可以撳箭嘴或者用方向鍵。
+2. 一直向前踩，街道無限循環（一圈 480 米）。經過地標會自動打卡，彈出一句小知識，右上角徽章會着。十區共 48 個，記錄存喺你自己部機。
 3. 拖曳畫面可以轉視角。「揀過」返去開始畫面。
 4. 第一次打開會跟瀏覽器語言。開始畫面右上角嘅地球牌可以轉，揀過之後就記住。「調色」同「聲音」喺選單另外兩頁，「關於」掣有作者、項目目的、致敬同兩段獻詞，入面第二頁係「更新日誌」。遊玩途中撳喇叭都可以改聲音。
 
@@ -36,17 +36,20 @@
 - **巴黎**（特別篇・黃昏）：凱旋門同香榭麗舍、協和廣場方尖碑、塞納河橋、巴黎鐵塔；梧桐樹、露天咖啡座、河上遊船。
 - **台南**（特別篇・日落）：孔廟、林百貨式老百貨、赤崁樓、國華街小食、神農街、安平古堡；紅磚老街、燕尾脊、榕樹、機車。
 - **大阪**（特別篇・由霓虹夜踩到黃昏）：道頓堀固力果式招牌、心齋橋筋拱廊、黑門市場、通天閣、大阪城；運河倒影、章魚燒攤、觀光船、自動售賣機。同油尖旺分開：嗰邊係濕馬路加霓虹光管，呢邊係乾身石路、實色燈箱招牌疊滿成幅牆，倒影喺運河入面。
-- **大澳**（特別篇・黃昏金光到日落）：永安街、石仔埗街棚屋、新基橋、大澳文物酒店、楊侯古廟、鹽田同紅樹林。潮退泥灘、木柱倒影、蝦醬缸、鹹魚、晾衫、漁船、白鷺，遠處有鳳凰山，偶然有中華白海豚躍出。成區係金色斜陽，最後一段太陽先至落到山邊。
+- **大澳**（新界離島・黃昏金光到日落）：永安街、石仔埗街棚屋、新基橋、大澳文物酒店、楊侯古廟、鹽田同紅樹林。潮退泥灘、木柱倒影、蝦醬缸、鹹魚、晾衫、漁船、白鷺，遠處有鳳凰山，偶然有中華白海豚躍出。成區係金色斜陽，最後一段太陽先至落到山邊。
+- **灣仔**（十八區 A 批・入夜前藍調時刻）：藍屋、利東街、跑馬地電車總站、灣仔碼頭、金紫荊廣場同會展式大樓。夜燈啱啱着，維港對岸成排樓影喺水面。
+- **東區**（十八區 A 批・日出薄霧）：太古坊式商廈群、筲箕灣電車總站、鯉魚門燈塔遠景、西灣河海濱、柴灣工廠大廈。日出嗰面係粉橙色霧海。
+- **南區**（十八區 A 批・夏日正午）：海洋公園纜車遠景、淺水灣、香港仔避風塘、鴨脷洲大橋、赤柱大街。成區碧海藍天，沙灘水邊有深淺。
 - **單車**：Road Bike、Mountain Bike、Dahon 式、Brompton 式、Birdy 式、Alex Moulton 式、Strida 式、Pacific Reach 式、復古車。
 - **角色**：阿塘、小鷗、塘妹、塘叔、George，造型講解見 [characters/README.md](characters/README.md)。
 - **語言**：繁中、簡中、英、日、德、法，介面、知識卡、故事標題全部跟住轉。街上招牌保留當地原文，唔譯。
-- **音樂**：「海岸合成曲」（七區各一個版本，巴黎係手風琴圓舞曲，大阪係箏聲五聲音階，大澳係顫音琴同輕掃弦）同「順風」（季節風意象嘅原創曲），都係用 Web Audio 即時合成，冇音訊檔。合成思路移植自 `references/george-reference.html` 嘅 `seaSong`，旋律重新寫。亦可以貼自己嘅 YouTube 播放清單，或者一次過貼幾條影片連結，會順住次序播。
+- **音樂**：「海岸合成曲」（十區各一個版本，巴黎係手風琴圓舞曲，大阪係箏聲五聲音階，大澳係顫音琴同輕掃弦，灣仔係帶搖擺嘅顫音琴同電鋼琴，東區係慢板笛聲，南區係輕快木琴）同「順風」（季節風意象嘅原創曲），都係用 Web Audio 即時合成，冇音訊檔。合成思路移植自 `references/george-reference.html` 嘅 `seaSong`，旋律重新寫。亦可以貼自己嘅 YouTube 播放清單，或者一次過貼幾條影片連結，會順住次序播。
 - **音效**：風聲跟車速、踏板聲跟 cadence、鏈聲跟踩踏發力、街聲，四個掣各自開關，預設全關。
 - **調色**：六套現成色、場景朝早／黃昏／夜晚、四隻自訂顏色。`HK1-…` 代碼可以複製俾朋友貼返。改到離角色標誌色太遠會提示。
 - **記住設定**：語言、區、角色、車、調色、音樂、歌單連結、音效、鏡頭、車速同打卡，只存喺你部機嘅 localStorage。「重設偏好」會清返晒設定，但留返徽章。
-- **更新日誌**：由第一期開始逐版寫低日期、新增地區、生成模型同主要變化，六語。每個場景右下角有細字署名，標明邊個模型生成。兩樣都由 `game/src/history.js` 一份資料出，日期照 REVIEW.md，模型照 Johnson 2026-12-23 親口確認：George 同油尖旺係 OpenAI GPT-6.3 Astra，大澳係 Claude Opus 5.6，其餘係 Claude Opus 5.5。加新一版：喺 `LOG` 尾加一項，再喺六個語言檔加 `log.v.<id>`。
+- **更新日誌**：由第一期開始逐版寫低日期、新增地區、生成模型同主要變化，六語。每個場景右下角有細字署名，標明邊個模型生成。兩樣都由 `game/src/history.js` 一份資料出，日期照 REVIEW.md，模型照 Johnson 2026-12-23 親口確認：George 同油尖旺係 OpenAI GPT-6.3 Astra，大澳同十八區 A 批（灣仔、東區、南區）係 Claude Opus 5.6，其餘係 Claude Opus 5.5。加新一版：喺 `LOG` 尾加一項，再喺六個語言檔加 `log.v.<id>`。
 
-截圖全部由成品影出嚟：[districts](screenshots/districts)、[landmarks](screenshots/landmarks)、[bikes](screenshots/bikes)、[characters](screenshots/characters)、[ui](screenshots/ui)。[en](screenshots/en) 係英文介面宣傳圖，影相時收起咗標題同路牌嗰行細中文副題，遊戲入面仲有。
+截圖全部由當時嘅成品影出嚟，舊區冇逐版重影，所以右上角打卡總數可能仲係舊數：[districts](screenshots/districts)、[landmarks](screenshots/landmarks)、[bikes](screenshots/bikes)、[characters](screenshots/characters)、[ui](screenshots/ui)。[en](screenshots/en) 係英文介面宣傳圖，影相時收起咗標題同路牌嗰行細中文副題，遊戲入面仲有。
 
 ## 架構
 
@@ -59,7 +62,7 @@ game/src/
   main.js             狀態、鏡頭、打卡、介面、自適應畫質
   rider/              塘鵝：身體、羽毛、嘴、衣物、IK 腳；minirider.js 係沿途單車友
   bikes/              specs.js 九款車嘅參數，frames.js 車架，bike.js 組裝同傳動
-  districts/          kit.js 街道工具，props.js 街道傢俬同車輛，每區一個檔，trip.js 係特別篇共用嘅零件，shore.js 同 village.js 係大澳嘅水、泥灘、山、船同棚屋，data.js 地標資料
+  districts/          kit.js 街道工具，props.js 街道傢俬同車輛，每區一個檔，trip.js 係特別篇共用嘅零件，shore.js 同 village.js 係大澳嘅水、泥灘、山、船同棚屋，island.js 係港島三區共用嘅海面、海旁、天際線、電車圈同船，data.js 地標資料同選單分區
   history.js          更新日誌同場景署名：日期、地區、生成模型
   atmos.js            霧、光暈、遠景柔焦、調色、三種時段
   i18n.js             語言引擎：偵測、後備、Intl 格式；冇任何譯文
@@ -94,7 +97,7 @@ npm run thumbs   # 重新影選單縮圖，之後要再 build
 
 - 45 個角色×單車配搭，每個量 24 個踩踏位置：腳掌同踏板、翼尖同把套、身體同車架、小腿同車架。
 - 九款車由側面鏡頭望過去，遠側腳同踏板有冇俾車架遮住（阿塘做樣板）。踩一圈入面有啲位置，遠側腳行到車架後面係正常，截圖會自動揀最清楚嗰格。
-- 315 個地區×角色×單車配搭逐個載入，冇 JavaScript 錯誤，冇自動對外連線。
+- 450 個地區×角色×單車配搭逐個載入，冇 JavaScript 錯誤，冇自動對外連線。
 - 六個語言檔條目齊全、括號一致；後備、`?lang=`、記住語言、`Intl` 格式、程式入面冇寫死文字。
 - 調色代碼來回、識別色提示、即時預覽、重新開頁後設定仲喺度、重設偏好、爛咗嘅記錄唔會整死個頁。
 - 八首音樂嘅音量、靜位同循環接口（睇數據，唔係用耳仔聽）；音效各自開關。
@@ -104,13 +107,16 @@ npm run thumbs   # 重新影選單縮圖，之後要再 build
 - 翼尖同握把：5 角色 × 9 車 × 24 個踩踏位置 × 左中右轉，量真實握把同煞把外形。3,240 個姿勢最深穿入 0.39 毫米，每邊最少 4 處分開接觸。
 - 快速轉歌、重複開關、合成失敗、舊請求遲到之後靜音，1.2 秒後冇背景音源（數音源節點，唔係用耳仔聽）。
 - 「關於」頁：六語乘三種螢幕（1280×720、模擬 390×844 同 740×360），打開、捲到底見到獻詞、閂返、鍵盤焦點、出處連結、英文引文。
-- 「更新日誌」：同一組六語 × 三種螢幕，五版文字、日期格式、型號逐項對，捲到底，冇打橫爆出去。場景署名七區 × 六語逐個對字；下面九個視窗大細同手機播放器測試，都有檢查署名冇疊住打卡、控制列、知識卡、播放器同主角。
+- 「更新日誌」：同一組六語 × 三種螢幕，五版文字、日期格式、型號逐項對，捲到底，冇打橫爆出去。場景署名十區 × 六語逐個對字；下面九個視窗大細同手機播放器測試，都有檢查署名冇疊住打卡、控制列、知識卡、播放器同主角。
 - 大阪：5 角色 × 9 車喺九個位置逐個影相，再逐個影腳踏同把手近鏡，由 Claude Code 用眼睇過兩輪以上。真正嘅造型驗收要由 Giselle 做。
 - 大澳：5 角色 × 9 車分佈喺九個位置，逐個影全身、腳踏同把手近鏡，由 Claude Code 用眼睇過兩輪；六個打卡位另外睇過直向、橫向、朝早同夜晚。真正嘅造型驗收要由 Giselle 做。
+- 灣仔、東區、南區：5 角色 × 9 車分佈喺十五個打卡位，每個配搭影一格近鏡（一個踩踏位置），由 Claude Code 用眼睇過腳踏同把手；十五個打卡位嘅全景睇過兩輪以上。真正嘅造型驗收要由 Giselle 做。
 - 加咗大澳之後，舊六區每區四格同上一個公開版逐格比對：場景一樣，差別只係車輛、雀仔同飄葉嘅隨機位置。之後先將直度手機嘅前鏡推左約 14 像素，費事擰頭嗰陣嘴尖出界，呢個改動七區都有。
+- 加咗灣仔、東區、南區之後，舊七區每區四格（固定隨機數、收起介面）同上一個公開版逐點比對：28 格零差別。只係比呢 28 格，唔係成條街每一米。
+- 地區選單：四個分區掣、方向鍵、揀中嗰張卡一定見到；另外塞 21 張卡入去，1280×720、390×844、844×390 三種大細選單高度都冇變。
 - 選單、三鏡頭、車速、暫停、拖曳、打卡。
 - 九個視窗大細，由 360×740 到 1920×1080，乘繁中、日文、德文、法文，再加一種特長同一種由右至左嘅假語言，檢查介面有冇出界、疊住、字爆框或者遮住主角同架車。
-- 流暢度（`node game/tools/perf.mjs`，油尖旺 170 米起、George × 復古車、Chrome 無頭模式、Radeon Pro 560X）：自動品質喺 1600×900、1440×900 DPR 2、模擬 390×844 同 844×390 都量到約 60 fps，P95 約 16.8 毫秒。自動品質喺 DPR 2 桌面會由 Q2 降到 Q1，畫面少啲景深同接觸陰影。巴黎（塞納河橋、鐵塔）同台南（赤崁樓）同大阪（道頓堀、黑門市場、大阪城）用 George 同復古車量自動品質，四個大細都約 60 fps。大澳用同一對、時速 28 公里踩足一圈（480 米）：四個大細平均 59.6 至 60.0 fps，P95 約 16.8 毫秒；行到棚屋密嗰段最慢，40 米平均 56 fps，轉品質嗰下最長一格 67 毫秒。手動最高畫質 Q3 重好多，1440×900 DPR 2 只有約 16 fps，截圖先用。
+- 流暢度（`node game/tools/perf.mjs`，油尖旺 170 米起、George × 復古車、Chrome 無頭模式、Radeon Pro 560X）：自動品質喺 1600×900、1440×900 DPR 2、模擬 390×844 同 844×390 都量到約 60 fps，P95 約 16.8 毫秒。自動品質喺 DPR 2 桌面會由 Q2 降到 Q1，畫面少啲景深同接觸陰影。巴黎（塞納河橋、鐵塔）同台南（赤崁樓）同大阪（道頓堀、黑門市場、大阪城）用 George 同復古車量自動品質，四個大細都約 60 fps。大澳用同一對、時速 28 公里踩足一圈（480 米）：四個大細平均 59.6 至 60.0 fps，P95 約 16.8 毫秒；行到棚屋密嗰段最慢，40 米平均 56 fps，轉品質嗰下最長一格 67 毫秒。灣仔、東區、南區用同一對、同一個方法踩足一圈：最後一次量度，十二個組合平均 59.6 至 60.0 fps，P95 約 16.8 毫秒，1440×900 DPR 2 開頭會降到 Q1。但第一輪量度，灣仔同南區喺 1600×900 只有平均 53.7 同 55.8 fps（最慢 40 米約 35 同 29 fps），喺 1440×900 DPR 2 降到最低嘅 Q0；重跑冇再出現，估計係部機當時有背景工作，但未證實。手動最高畫質 Q3 重好多，1440×900 DPR 2 只有約 16 fps，截圖先用。
 
 ## 已知限制
 
@@ -123,12 +129,15 @@ npm run thumbs   # 重新影選單縮圖，之後要再 build
 - 復古車嘅鏈罩仍然會喺一圈入面嘅部分位置遮住遠側踏板；側鏡已經轉前 15° 減少，但冇完全消除（`node game/tools/sweep.mjs` 有數）。
 - 簡中、日、英、德、法譯文由 Claude Code 撰寫，**未經母語人士校對**，包括大阪知識卡嘅日文。「關於」頁正文嘅繁中同英文，同埋獻詞嘅中英日法，係照 REVIEW.md 定稿；其餘係翻譯。故事正文只有繁中。
 - 場景署名係成區一個名，唔會逐件物件分開寫。手機直度開住 YouTube 播放器嗰陣，署名會企喺播放器左邊，唔係最右下角；撳 `H` 收起介面會連署名一齊收起。
+- 1024×768 前鏡，主角隨機擰頭嗰下，個頭偶然會掂到打卡板邊。上一個公開版已經係咁，兩版抽樣出現率差唔多：法文每 600 次約 1 次、最多 1.3 像素；特長假語言約百分之一、最多約 4 像素。所以 `SIZE=1024 node game/tools/test.mjs layout` 有時會報一項未過（A 批修正前跑四次、修正後跑一次，五次都中，全部係特長假語言）。
 - 由右至左嘅版面只用假語言試過，未有真嘅阿拉伯文檔。
 - 唔係開放世界：只可以向前踩，冇轉彎、碰撞同交通燈。
 - 每區係濃縮咗嘅主題街，唔係真實地圖。地標之間嘅距離、方向同比例都改過，例如石板街同摩天輪喺現實唔會喺同一條街。
 - 地標、車輛、單車都係神似造型。摩天輪畫咗 28 個車廂（真實係 42 個），鐘樓矮過真實比例，巴黎鐵塔同凱旋門都縮細咗好多。鐵塔任何時段都唔着燈，因為夜間燈光設計有版權。
 - 大阪：招牌係自己畫嘅塘鵝衝線，唔係固力果跑手；店名全部虛構；通天閣冇真廣告商名。道頓堀到大阪城喺現實要行好遠，次序同大細都改過；天守同石牆縮細咗。日夜跟路程轉，揀咗固定時段就唔轉。
 - 大澳：六個地方喺現實唔係一條直路，次序、距離同大細都改過，新基橋、酒店同廟都係神似造型。店名全部虛構。鳳凰山嘅方向同高度係為咗畫面而擺，唔係測量。棚屋群係自己設計，唔係照住某一戶人家；海豚同白鷺只係遠景點綴。直度手機畫面窄，鹽田嗰度多數見唔到太陽本身，只見到水面反光。
+- 灣仔、東區、南區：每區五個地方喺現實唔係一條直路，次序、方向、距離同大細都改過。藍屋、會展、太古坊、柴灣工廠大廈、海洋公園、美利樓等全部係神似造型，唔係測量圖；店名同招牌全部虛構。太古坊嗰堆方糖、西灣河嗰條菲林帶棚都係自己設計，現實冇。鯉魚門燈塔嘅紅白色同大細、遠山同對岸天際線係為畫面而擺。電車圈、纜車同橋上嘅車只係循環動畫。
+- 大澳喺選單歸入「新界離島」，卡上副題由 A 批開始唔再寫「特別篇」。更新日誌嗰項仍然叫「大澳特別篇」，因為係當時發佈嘅名。
 - 巴黎、台南、大阪同大澳嘅場景比香港三區複雜，載入慢啲，面數亦多啲。
 - 行經地標嗰陣，街上嘅車會自動讓開，唔遮住個景。
 - 中文字用裝置本身嘅字體，唔同系統睇落會有少少唔同。
@@ -156,6 +165,14 @@ npm run thumbs   # 重新影選單縮圖，之後要再 build
 - 永安街：[綠色和平](https://www.greenpeace.org/hongkong/issues/health/update/16010/)、[浸大圖書館](https://bcc.lib.hkbu.edu.hk/artcollection/779-026/)、[港大圖書館](https://digitalrepository.lib.hku.hk/catalog/0z709261b)　棚屋：[土木工程拓展署](https://sslo.cedd.gov.hk/en/exploring-more/stories/tai-o/)、[當代中國](https://www.ourchinastory.com/zh/11604)（講嘅係大澳棚屋整體，搵唔到淨係講石仔埗街嘅資料）
 - 新基橋：[Gwulo](https://gwulo.com/node/62412)、[e-cgo](https://e-cgo.org.hk/travel/zh-hant/trip-detail?id=59)　大澳文物酒店：[酒店網站](https://taioheritagehotel.com/en/about-us/history-of-the-hotel)、[Wikipedia](https://en.wikipedia.org/wiki/Old_Tai_O_Police_Station)
 - 楊侯古廟：[古物古蹟辦事處](https://www.amo.gov.hk/en/historic-buildings/monuments/outlying-islands/monuments_117/index.html)、[立法會文件](https://www.legco.gov.hk/yr17-18/chinese/subleg/brief/2017ln170_brf.pdf)　鹽田同紅樹林：[土木工程拓展署](https://sslo.cedd.gov.hk/en/exploring-more/nature-conservation/environment-biodiversity/index.html)、[Mangrove Alliance](https://www.mangrovealliance.org/news/guardians-of-the-pearl-river-delta)　中華白海豚：[Wikipedia](https://en.wikipedia.org/wiki/Tai_O)
+- 藍屋：[Wikipedia](https://en.wikipedia.org/wiki/Blue_House_(Hong_Kong))、[政府新聞公報](https://www.info.gov.hk/gia/general/201711/01/P2017110100922.htm)、[發展局](https://www.devb.gov.hk/filemanager/en/content_1044/20180705_06.html)　利東街：[Wikipedia](https://en.wikipedia.org/wiki/Lee_Tung_Street)
+- 跑馬地電車：[運輸署](https://www.td.gov.hk/mini_site/atd/2005/eng/ch5/ch5_16.html)、[Wikipedia（總站）](https://en.wikipedia.org/wiki/Happy_Valley_Terminus)、[Wikipedia（馬場）](https://en.wikipedia.org/wiki/Happy_Valley_Racecourse)　灣仔碼頭：[Wikipedia](https://en.wikipedia.org/wiki/Wan_Chai_Pier)、[灣仔區議會文件](https://www.districtcouncils.gov.hk/archive/wc_d/pdf/dptc/2011/22nd/WC_DPTC_2011_32_C.pdf)
+- 金紫荊廣場：[Wikipedia](https://en.wikipedia.org/wiki/Golden_Bauhinia_Square)、[當代中國](https://www.ourchinastory.com/zh/17069/金紫荊與金紫荊廣場)　太古坊：[Wikipedia](https://en.wikipedia.org/wiki/Taikoo_Sugar_Refinery)、[香港記憶](https://www.hkmemory.hk/en/collections-swire-swire_ground_bldg-swire_gb_introduction.html)、[太古公司](https://www.swirepacific.com/en/news-hub/creative-transformation)
+- 筲箕灣電車總站：[Wikipedia](https://en.wikipedia.org/wiki/Shau_Kei_Wan_Terminus)、[港大圖書館](https://digitalrepository.lib.hku.hk/catalog/7h149w61k)　鯉魚門燈塔：[旅遊事務署](https://www.tourism.gov.hk/LYMProject/en/ip3.html)
+- 西灣河：[政府新聞公報](https://www.info.gov.hk/gia/general/200101/03/0103091.htm)、[Wikipedia（太古船塢）](https://en.wikipedia.org/wiki/Taikoo_Dockyard)　柴灣工廠大廈：[房屋委員會](https://www.housingauthority.gov.hk/en/about-us/publications-and-statistics/housing-dimensions/article/20170915/20170915_newmoves3.html)、[房委會（華廈邨）](https://hos.housingauthority.gov.hk/50A/TreasureHunt/en/wahha.html)
+- 海洋公園：[公園網站](https://corporate.oceanpark.com.hk/en/about-us)、[Wikipedia](https://en.wikipedia.org/wiki/Ocean_Park_Hong_Kong)　淺水灣：[旅發局](https://www.discoverhongkong.com/uk/explore/great-outdoor/wellness/repulse-bay.html)、[香港記憶](https://www.hkmemory.hk/MHK/collections/hkplaces/AllItems/images/201107/t20110722_41244_cht.html)、[Wikipedia](https://en.wikipedia.org/wiki/Repulse_Bay_Beach)
+- 香港仔：[港大圖書館](https://digitalrepository.lib.hku.hk/catalog/v405zh50z)、[立法會文件](https://www.legco.gov.hk/yr20-21/chinese/panels/edev/papers/edevcb4-1688-1-c.pdf)、[Gwulo](https://gwulo.com/node/41536)　鴨脷洲大橋：[Wikipedia](https://en.wikipedia.org/wiki/Ap_Lei_Chau_Bridge)
+- 赤柱：[Gwulo（美利樓）](https://gwulo.com/murray-house)、[Wikipedia（卜公碼頭）](https://en.wikipedia.org/wiki/Blake_Pier_at_Stanley)、[當代中國](https://www.ourchinastory.com/zh/14016)
 - 「關於」頁引文：[Simon Willison](https://simonwillison.net/2025/Jun/6/six-months-in-llms/)，逐字核對過原文
 
 ## 授權同鳴謝

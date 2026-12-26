@@ -6,7 +6,7 @@ import { BIKES, bikeSpec } from './bikes/specs.js';
 import { Pelican } from './rider/pelican.js';
 import { Bike } from './bikes/bike.js';
 import { Butterfly } from './butterfly.js';
-import { DISTRICTS, district } from './districts/data.js';
+import { DISTRICTS, district, ORDER, ZONES } from './districts/data.js';
 import { LOG, madeBy } from './history.js';
 import { LOOP, makeSky } from './districts/kit.js';
 import { buildCentral } from './districts/central.js';
@@ -16,6 +16,9 @@ import { buildParis } from './districts/paris.js';
 import { buildTainan } from './districts/tainan.js';
 import { buildOsaka } from './districts/osaka.js';
 import { buildTaiO } from './districts/taio.js';
+import { buildWanChai } from './districts/wanchai.js';
+import { buildEastern } from './districts/eastern.js';
+import { buildSouthern } from './districts/southern.js';
 import { ICONS } from './icons.js';
 import { Sound, BGM, FX, playlist, videos, target, embed, onYouTube } from './sound.js';
 import { render as song, SCORES } from './music.js';
@@ -25,7 +28,7 @@ import { PARTS, TONE, PRESETS, PIECE, blank, clean, encode, decode, drift } from
 import { Post, TONES } from './atmos.js';
 import thumbs from 'thumbs';
 
-const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka, taio: buildTaiO };
+const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka, taio: buildTaiO, wanchai: buildWanChai, eastern: buildEastern, southern: buildSouthern };
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], opt = new URLSearchParams(location.hash.slice(1)); // 例：#quality=3；語言用 ?lang=ja
 
 /* ---------- state and preferences. Everything stays in this browser's localStorage; nothing is sent anywhere. ---------- */
@@ -135,7 +138,7 @@ const Q = [{ dpr: 0.85, shadow: 1024, refl: 0 }, { dpr: 1, shadow: 1536, refl: 0
 let level = opt.has('quality') ? clamp(+opt.get('quality') | 0, 0, 3) : matchMedia('(pointer: coarse)').matches ? 1 : 2, locked = opt.has('quality'), lastAvg = 0, born = 0, acc = 0, frames = 0;
 function applyQuality() { const q = Q[level]; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, q.dpr)); if (W?.mirror) W.mirror.on = q.refl > 0; edge.visible = !!W?.focus && level > 0; if (sun.shadow.mapSize.x !== q.shadow) { sun.shadow.mapSize.set(q.shadow, q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; } resize(); born = performance.now(); acc = frames = 0; }
 function resize() { const w = innerWidth, h = innerHeight, d = renderer.getPixelRatio() * (Q[level].refl || 0.1); renderer.setSize(w, h, false); post.size(renderer.domElement.width, renderer.domElement.height, level); camera.aspect = w / h; W?.mirror?.size(w * d, h * d); }
-addEventListener('resize', () => { resize(); if (W && bike) updateCamera(0, true); });
+addEventListener('resize', () => { resize(); reveal(true); if (W && bike) updateCamera(0, true); });
 function tune(avg) { if (lastAvg && avg > lastAvg * 0.94) { level++; locked = true; } else if (avg > 1 / 54 && level > 0) { lastAvg = avg; level--; } else { lastAvg = 0; return; } applyQuality(); }
 function mood() { // what the district's own weather needs each frame
   if (!W.focus) return; for (const o of LAMPS) o.intensity = o.userData.w * lerp(0.25, 1, W.dark) * (1 + 0.12 * Math.sin(S.time * o.userData.f)); edge.position.z = team.position.z; const u = post.mC.uniforms; u.subject.value = camera.position.distanceTo(aim.set(0.1, 1, team.position.z)); u.night.value = W.dark; u.reveal.value = S.menu ? 0 : cam.lm; u.lens.value = 2 * Math.tan(camera.fov * Math.PI / 360);
@@ -143,18 +146,31 @@ function mood() { // what the district's own weather needs each frame
 const aim = V(); function draw() { mood(); renderer.info.reset(); W.mirror?.render(renderer, scene, camera, W.hide); post.render(scene, camera); }
 
 /* ---------- start screen ---------- */
-const sound = new Sound(S), GROUPS = { district: ['#pd', DISTRICTS.map((d) => ({ id: d.id, c: { central: '#1f6b4f', ytm: '#8a2464', shatin: '#2b6f93', paris: '#8a6a2a', tainan: '#a3402c', osaka: '#1f4f9a', taio: '#a85a24' }[d.id] }))], rider: ['#pr', ROSTER.map((r) => ({ id: r.id, c: r.color, k: r.id === 'ou' || r.id === 'mui' ? '#1d2a33' : '#fff' }))], bike: ['#pb', BIKES.map((b) => ({ id: b.id, c: '#23303a' }))] };
+const sound = new Sound(S), GROUPS = { district: ['#pd', ORDER], rider: ['#pr', ROSTER.map((r) => ({ id: r.id, c: r.color, k: r.id === 'ou' || r.id === 'mui' ? '#1d2a33' : '#fff' }))], bike: ['#pb', BIKES.map((b) => ({ id: b.id, c: '#23303a' }))] };
 for (const [key, [sel, items]] of Object.entries(GROUPS)) {
   const row = $(sel + ' .row'); row.innerHTML = items.map((o) => `<button class="opt" role="radio" data-id="${o.id}" style="--c:${o.c};--k:${o.k || '#fff'}">${thumbs[`${key}-${o.id}`] ? `<img alt="" src="${thumbs[`${key}-${o.id}`]}">` : ''}<span><b></b><small></small></span></button>`).join('');
   row.addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (b) pick(key, b.dataset.id); }); arrows(row, '.opt', (b) => pick(key, b.dataset.id));
 }
+/* The districts are one long strip, zone by zone, with a button per zone that jumps to it: room for all eighteen districts and the special trips. */
+const strip = $('#pd .row'), cards = $$('#pd .opt'), zoneOf = (b) => district(b.dataset.id).zone; let held = 0;
+ORDER.forEach((d, i) => { if (i && ORDER[i - 1].zone !== d.zone) cards[i].insertAdjacentHTML('beforebegin', '<i class="cut"></i>'); }); $('#zones').innerHTML = ZONES.map((z) => `<button data-zone="${z}"></button>`).join('');
+function zone(id) { $$('#zones button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.zone === id)); }
+/** Bring a card to the start of the strip. */
+function slide(b, quick) { const p = strip.getBoundingClientRect(), q = b.getBoundingClientRect(); if (!p.width) return; held = performance.now() + (quick ? 120 : 700); strip.scrollTo({ left: strip.scrollLeft + (rtl() ? q.right - p.right + 3 : q.left - p.left - 3), behavior: quick || calm ? 'instant' : 'smooth' }); }
+function inView(b, k = 0.98) { const p = strip.getBoundingClientRect(), q = b.getBoundingClientRect(); return Math.min(p.right, q.right) - Math.max(p.left, q.left) >= q.width * k; }
+function ends() { const x = Math.abs(strip.scrollLeft); $('#pd .prev').hidden = x < 4; $('#pd .more').hidden = x > strip.scrollWidth - strip.clientWidth - 4; }
+strip.addEventListener('scroll', () => { ends(); if (performance.now() > held) zone(zoneOf(cards.find((b) => inView(b, 0.5)) || cards[0])); }, { passive: true });
+$('#zones').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; zone(b.dataset.zone); slide(cards.find((c) => zoneOf(c) === b.dataset.zone)); });
+for (const [s, k] of [['.prev', -1], ['.more', 1]]) $('#pd ' + s).addEventListener('click', () => { const i = cards.findIndex((b) => inView(b, 0.5)); slide(cards[clamp(i + k * 3, 0, cards.length - 1)]); held = 0; });
+/** Show the chosen district: leave the strip alone if its card is already in full view. */
+function reveal(quick) { const b = cards.find((c) => c.dataset.id === S.district); if (!inView(b)) slide(b, quick); zone(zoneOf(b)); ends(); }
 /** Arrow keys move through a group of choices, following the reading direction. */
 function rtl() { return i18n.locale().dir === 'rtl'; }
-function arrows(row, sel, act) { row.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], L = [...row.querySelectorAll(sel)], i = L.indexOf(document.activeElement); if (!d || i < 0) return; e.preventDefault(); e.stopPropagation(); const k = /Left|Right/.test(e.key) && rtl() ? -d : d, n = L[(i + k + L.length) % L.length]; act(n); n.focus(); }); }
+function arrows(row, sel, act) { row.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], L = [...row.querySelectorAll(sel)], i = L.indexOf(document.activeElement); if (!d || i < 0) return; e.preventDefault(); e.stopPropagation(); const k = /Left|Right/.test(e.key) && rtl() ? -d : d, n = L[(i + k + L.length) % L.length]; act(n); n.focus({ preventScroll: true }); }); }
 function pick(key, id) { if (S[key] === id) return; S[key] = id; marks(); palette(); persist(); if (key === 'district') { veil(() => { travel(id); world(0); }); sound.music(); } else cast(); }
 function marks() {
-  for (const [key, [sel]] of Object.entries(GROUPS)) $$(sel + ' .opt').forEach((b) => { const on = b.dataset.id === S[key]; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; if (on) { const r = b.parentElement; if (r.scrollWidth > r.clientWidth) { const p = r.getBoundingClientRect(), q = b.getBoundingClientRect(); r.scrollLeft += q.left + q.width / 2 - p.left - p.width / 2; } } });
-  const D = district(S.district), here = tn('district', S.district); $('#sum').innerHTML = `${t('menu.summary', { rider: tn('rider', S.rider), bike: tn('bike', S.bike), district: here })}<small>${t('menu.story', { story: t(`district.${S.district}.story`) })}</small>`; $('#made').textContent = credit(madeBy(S.district)); $('#pen').textContent = here === D.en ? D.zh : D.en; $('#pzh').textContent = here; $('#pzh').classList.toggle('la', !/[\u3040-\u9fff]/.test(here)); badges();
+  for (const [key, [sel]] of Object.entries(GROUPS)) $$(sel + ' .opt').forEach((b) => { const on = b.dataset.id === S[key]; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; if (on && key !== 'district') { const r = b.parentElement; if (r.scrollWidth > r.clientWidth) { const p = r.getBoundingClientRect(), q = b.getBoundingClientRect(); r.scrollLeft += q.left + q.width / 2 - p.left - p.width / 2; } } });
+  reveal(); const D = district(S.district), here = tn('district', S.district); $('#sum').innerHTML = `${t('menu.summary', { rider: tn('rider', S.rider), bike: tn('bike', S.bike), district: here })}<small>${t('menu.story', { story: t(`district.${S.district}.story`) })}</small>`; $('#made').textContent = credit(madeBy(S.district)); $('#pen').textContent = here === D.en ? D.zh : D.en; $('#pzh').textContent = here; $('#pzh').classList.toggle('la', !/[\u3040-\u9fff]/.test(here)); badges();
 }
 /** Cover the stage while a district is being built (about a second). */
 function veil(fn) { const B = document.body, p = $('#boot p'); p.textContent = t('app.going', { district: tn('district', S.district) }); B.classList.add('busy'); B.classList.remove('ready'); setTimeout(() => { fn(); updateCamera(0, true); renderer.compile(scene, camera); draw(); born = performance.now(); B.classList.remove('busy'); B.classList.add('ready'); }, 40); }
@@ -185,6 +201,7 @@ function setLang(id) {
   const l = i18n.use(id), root = document.documentElement; root.lang = l.tag; root.dir = l.dir; document.title = t('app.title'); $('#lang').value = l.code; $('.lang b').textContent = l.name; $('.lang i').textContent = l.short; $('#over').textContent = t('app.small'); $('#over').lang = /[\u3400-\u9fff]/.test(t('app.small')) ? 'zh-Hant-HK' : 'en';
   $$('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); }); $$('[data-a]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.a))); $$('[data-p]').forEach((e) => { e.placeholder = t(e.dataset.p); }); $$('.stamp span').forEach((e, i) => { e.textContent = t(i ? 'hud.stampBottom' : 'hud.stampTop'); });
   for (const [key, [sel]] of Object.entries(GROUPS)) $$(sel + ' .opt').forEach((b) => { b.querySelector('b').textContent = tn(key, b.dataset.id); b.querySelector('small').textContent = ts(key, b.dataset.id); });
+  $$('#zones button').forEach((b) => { b.textContent = t('menu.zone.' + b.dataset.zone); }); reveal(true);
   $$('.tr8').forEach((e) => { e.hidden = e.previousElementSibling.textContent.slice(1, -1) === e.textContent; });       // the quotes are in English: no need to say them twice
   $('#card').classList.remove('show'); logUI(); turn(page); setPaused(S.paused); marks(); palette(); syncSpeed(); soundUI(); note(); arm(false); if (W) hud();
 }
