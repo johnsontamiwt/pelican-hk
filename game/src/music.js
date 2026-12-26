@@ -77,7 +77,7 @@ function part(S, Q, bar, from, dur, tail, len, rate) {
     brush(to, t, v) { const g = G(0, to); env(g, t, 0.006, v, 0.24); hiss(t, 0.35, 'bandpass', 1900, 0.6, g); }, hat(to, t, v) { const g = G(0, to); env(g, t, 0.001, v, 0.06); hiss(t, 0.1, 'highpass', 8200, 0.7, g); },
   };
   const lead = bus(0.08, 0.6), comp = bus(-0.26, 0.4), comp2 = bus(0.3, 0.4), low = bus(0, 0.06), spark = bus(0.42, 1), kit = bus(0.04, 0.14);
-  if (bar >= 0) for (const { t, m, d } of line(S.tune)) if (t >= bar * S.beats && t < (bar + 2) * S.beats) V[S.lead](lead, at(t) + hum(), m, { marimba: 0.34, vibes: 0.24, flute: 0.17, voice: 0.22, accordion: 0.15, koto: 0.5 }[S.lead] * (0.88 + rnd() * 0.2), d * Q);
+  if (bar >= 0) for (const { t, m, d } of line(S.tune)) if (t >= bar * S.beats && t < (bar + 2) * S.beats) V[S.lead](lead, at(t) + hum(), m, { marimba: 0.34, vibes: 0.24, flute: 0.17, voice: 0.22, accordion: 0.15, koto: 0.5, ep: 0.2, glock: 0.2 }[S.lead] * (0.88 + rnd() * 0.2), d * Q);
   chords.forEach((c, b) => {
     if (bar < 0 || b < bar || b > bar + 1) return;
     const B = b * S.beats, notes = c.tones.map((n) => { let m = 48 + n; while (m < 55) m += 12; while (m > 69) m -= 12; return m; }).sort((x, y) => x - y), bass = 36 + c.bass + (c.bass < 4 ? 12 : 0);

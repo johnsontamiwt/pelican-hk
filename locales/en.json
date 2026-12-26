@@ -575,23 +575,23 @@
     },
     "cswfactory": {
       "name": "Cheung Sha Wan factories",
-      "fact": "Hong Kong’s first public factory estate went up in stages from {from:year} to {to:year} and gave small workshops a proper home. Some blocks are now gone."
+      "fact": "Hong Kong’s first public factory estate, built in stages from {from:year} to {to:year} to give small workshops a proper home. Some blocks are gone."
     },
     "sspier": {
       "name": "Sham Shui Po pier",
-      "fact": "The concrete pier opened in {opened:year}, moved once, and closed in {closed:year}. The sea here has been filled in: the site is now dry land near Nam Cheong station."
+      "fact": "The pier opened in {opened:year}, moved once, and closed in {closed:year}. The sea was filled in, so the site is now dry land near Nam Cheong station."
     },
     "walledcity": {
       "name": "Kowloon Walled City Park",
-      "fact": "The crowded Walled City was cleared by {cleared:year}. In {opened:year} it became a garden in the Jiangnan style. The old yamen is its only surviving Qing building."
+      "fact": "The crowded Walled City was cleared by {cleared:year}. In {opened:year} it became a Jiangnan-style garden. The old Qing yamen still stands."
     },
     "kcmarket": {
       "name": "Kowloon City market",
-      "fact": "The streets around it are known as Little Thailand. From the seventies on, Thai shops opened one after another near the old airport, with herbs, spices and fruit."
+      "fact": "The area is known as Little Thailand. From the seventies on, Thai shops opened here near the old airport, with herbs, spices and fruit."
     },
     "sungwongtoi": {
       "name": "Sung Wong Toi Garden",
-      "fact": "This stone is part of a huge boulder from Sacred Hill, saved for the garden after the hill was levelled. Its three carved characters read Sung Wong Toi."
+      "fact": "This stone is part of a huge boulder from Sacred Hill, saved when the hill was levelled. The three carved characters read Sung Wong Toi."
     },
     "tokwawan": {
       "name": "To Kwa Wan waterfront",
@@ -615,7 +615,7 @@
     },
     "tszwanshan": {
       "name": "Tsz Wan Shan",
-      "fact": "In the early seventies this was Hong Kong’s largest resettlement estate, with more than {blocks:number} blocks on the hillside. It has since been rebuilt in stages."
+      "fact": "In the early seventies this was Hong Kong’s largest resettlement estate, with more than {blocks:number} blocks. It has since been rebuilt in stages."
     },
     "choihung": {
       "name": "Choi Hung Estate",
@@ -627,7 +627,7 @@
     },
     "ktfactory": {
       "name": "Kwun Tong workshops",
-      "fact": "In {decided:year} the government chose Kwun Tong as its first post-war satellite town. Factories peaked in the seventies; many buildings now hold studios."
+      "fact": "In {decided:year} Kwun Tong was picked as the first post-war satellite town. Factories peaked in the seventies; many buildings now hold studios."
     },
     "tsuiping": {
       "name": "Tsui Ping River",
