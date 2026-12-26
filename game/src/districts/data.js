@@ -1,6 +1,6 @@
 // 分區同地標。s = 地標喺環形街道嘅位置（米）；tall = 幾高（0–1），側面鏡頭會按呢個數退後同抬高，留返個頂喺畫面。
 // v = 知識卡入面嘅數字同年份，顯示時按語言用 Intl 格式化；文字喺 locales/*.json。en、zh 係路牌用字，唔譯。資料來源見 README。
-// zone = 選單入面嘅分區，c = 揀咗之後嘅底色。加新地區只需填返 zone，選單會自己排好。
+// zone = 選單入面嘅分區，c = 揀咗之後嘅底色。加新地區只需填返 zone，選單會自己排好；id 用返 map.js 嗰個區名（唔同名就加 map），地圖會自動著色。
 export const ZONES = ['island', 'kowloon', 'nt', 'special'];
 export const DISTRICTS = [
   { id: 'central', zone: 'island', c: '#1f6b4f', en: 'Central & Western', zh: '中西區',
@@ -74,7 +74,7 @@ export const DISTRICTS = [
       { id: 'tsutenkaku', s: 324, tall: 1.3, v: { first: '1912', opened: '1956', height: 108 } },
       { id: 'castle', s: 434, tall: 1.4, v: { opened: '1931' } },
     ] },
-  { id: 'taio', zone: 'nt', c: '#a85a24', en: 'Tai O, Lantau', zh: '大嶼山大澳',
+  { id: 'taio', map: 'islands', zone: 'nt', c: '#a85a24', en: 'Tai O, Lantau', zh: '大嶼山大澳',
     marks: [
       { id: 'wingon', s: 46, tall: 0.12 },
       { id: 'stilt', s: 126 },

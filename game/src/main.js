@@ -8,6 +8,7 @@ import { Bike } from './bikes/bike.js';
 import { Butterfly } from './butterfly.js';
 import { DISTRICTS, district, ORDER, ZONES } from './districts/data.js';
 import { LOG, madeBy } from './history.js';
+import { picker } from './map.js';
 import { LOOP, makeSky } from './districts/kit.js';
 import { buildCentral } from './districts/central.js';
 import { buildYTM } from './districts/ytm.js';
@@ -184,6 +185,9 @@ let page = 'about'; const PAGES = { about: '#abread', log: '#ablog' };
 function about(on) { const a = $('#about'); if (a.hidden === !on) return; if (on) turn('about'); a.hidden = !on; for (const s of ['#menu', '.lang', '#player']) $(s).inert = on; if (on) $('#abx').focus(); else $('#abopen').focus(); }
 $('#abopen').addEventListener('click', () => about(true)); $('#abx').addEventListener('click', () => about(false)); $('#about').addEventListener('click', (e) => { if (e.target.id === 'about') about(false); }); $('#about').addEventListener('keydown', (e) => { if (e.key === 'Escape') about(false); });
 
+/** The map of the eighteen districts: another way to choose, beside the strip of cards. Opening it leaves the ride alone. */
+const map = picker({ got: S.got, here: () => S.district, pick: (id) => pick('district', id), block: (on) => { for (const s of ['#menu', '.lang', '#player']) $(s).inert = on; } });
+
 /** Two pages in one window: about, and the change log. */
 function turn(id) { page = id; for (const [k, s] of Object.entries(PAGES)) { $(s).hidden = k !== id; const b = $('#ab-' + k); b.setAttribute('aria-selected', k === id); b.tabIndex = k === id ? 0 : -1; } $(PAGES[id]).scrollTop = 0; $('#abh').textContent = t(id + '.title'); }
 $$('[data-ab]').forEach((b) => b.addEventListener('click', () => turn(b.dataset.ab))); arrows($('.abtabs'), 'button', (b) => turn(b.dataset.ab));
@@ -203,7 +207,7 @@ function setLang(id) {
   for (const [key, [sel]] of Object.entries(GROUPS)) $$(sel + ' .opt').forEach((b) => { b.querySelector('b').textContent = tn(key, b.dataset.id); b.querySelector('small').textContent = ts(key, b.dataset.id); });
   $$('#zones button').forEach((b) => { b.textContent = t('menu.zone.' + b.dataset.zone); }); reveal(true);
   $$('.tr8').forEach((e) => { e.hidden = e.previousElementSibling.textContent.slice(1, -1) === e.textContent; });       // the quotes are in English: no need to say them twice
-  $('#card').classList.remove('show'); logUI(); turn(page); setPaused(S.paused); marks(); palette(); syncSpeed(); soundUI(); note(); arm(false); if (W) hud();
+  $('#card').classList.remove('show'); logUI(); map.draw(); turn(page); setPaused(S.paused); marks(); palette(); syncSpeed(); soundUI(); note(); arm(false); if (W) hud();
 }
 
 /* ---------- palette ---------- */
@@ -291,7 +295,7 @@ langList(); setLang(i18n.locale().code); setTab('pick'); $('#boot p').textConten
 setTimeout(() => {
   setView(S.view, true); S.speed = 14 / 3.6; travel(S.district); cast(); setMenu(opt.get('go') == null); world(0); updateCamera(0, true); hud(); renderer.compile(scene, camera); draw(); document.body.classList.add('ready'); prev = performance.now(); requestAnimationFrame(frame);
   /* 俾 game/tools 影相同測試用 */
-  window.PELICAN = { post, light, sound, song, SCORES, i18n, ids: { rider: ROSTER.map((r) => r.id), bike: BIKES.map((b) => b.id) }, langList, setLang, setPal, setTab, encode, decode, drift, playlist, videos, target, embed, clean, card, S, VIEWS, THREE, scene, camera, renderer, cam, get W() { return W; }, get bird() { return bird; }, get bike() { return bike; }, get team() { return team; }, fly, setView, setSpeed, setPaused, setMenu, district,
+  window.PELICAN = { map, DISTRICTS, post, light, sound, song, SCORES, i18n, ids: { rider: ROSTER.map((r) => r.id), bike: BIKES.map((b) => b.id) }, langList, setLang, setPal, setTab, encode, decode, drift, playlist, videos, target, embed, clean, card, S, VIEWS, THREE, scene, camera, renderer, cam, get W() { return W; }, get bird() { return bird; }, get bike() { return bike; }, get team() { return team; }, fly, setView, setSpeed, setPaused, setMenu, district,
     manual(on = true) { manual = on; if (!on) { prev = performance.now(); requestAnimationFrame(frame); } }, run(sec) { for (let i = 0, n = Math.round(sec * 60); i < n; i++) { step(1 / 60); tick(1 / 60); } },
     set(o) { const go = o.district && o.district !== S.district; Object.assign(S, o); marks(); palette(); if (go) travel(S.district); cast(); world(0); }, at(s) { S.dist = s; for (const k in seen) seen[k] = false; world(0); settle(); },
     shot(view, ov = null) { if (view) setView(view, true); override = ov; updateCamera(0, true); hud(); draw(); draw(); }, stats: () => ({ level, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }) };

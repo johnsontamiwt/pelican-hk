@@ -43,6 +43,33 @@
       "special": "特別篇"
     }
   },
+  "map": {
+    "open": "地圖揀區",
+    "title": "撳地圖揀區",
+    "go": "揀呢區",
+    "soon": "即將推出",
+    "note": "簡化地圖，唔係官方界線",
+    "place": {
+      "central": "中西區",
+      "wanchai": "灣仔",
+      "eastern": "東區",
+      "southern": "南區",
+      "ytm": "油尖旺",
+      "shamshuipo": "深水埗",
+      "kowlooncity": "九龍城",
+      "wongtaisin": "黃大仙",
+      "kwuntong": "觀塘",
+      "kwaitsing": "葵青",
+      "tsuenwan": "荃灣",
+      "tuenmun": "屯門",
+      "yuenlong": "元朗",
+      "north": "北區",
+      "taipo": "大埔",
+      "shatin": "沙田",
+      "saikung": "西貢",
+      "islands": "離島"
+    }
+  },
   "hud": {
     "change": "揀過",
     "stamps": "打卡",
