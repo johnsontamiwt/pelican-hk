@@ -39,6 +39,33 @@
       "special": "Special trips"
     }
   },
+  "map": {
+    "open": "Pick on map",
+    "title": "Pick a district on the map",
+    "go": "Choose this one",
+    "soon": "Coming soon",
+    "note": "Simplified map, not the official boundaries",
+    "place": {
+      "central": "Central & Western",
+      "wanchai": "Wan Chai",
+      "eastern": "Eastern District",
+      "southern": "Southern District",
+      "ytm": "Yau Tsim Mong",
+      "shamshuipo": "Sham Shui Po",
+      "kowlooncity": "Kowloon City",
+      "wongtaisin": "Wong Tai Sin",
+      "kwuntong": "Kwun Tong",
+      "kwaitsing": "Kwai Tsing",
+      "tsuenwan": "Tsuen Wan",
+      "tuenmun": "Tuen Mun",
+      "yuenlong": "Yuen Long",
+      "north": "North District",
+      "taipo": "Tai Po",
+      "shatin": "Sha Tin",
+      "saikung": "Sai Kung",
+      "islands": "Islands District"
+    }
+  },
   "hud": {
     "change": "Change",
     "stamps": "Stamps",

@@ -40,6 +40,33 @@
       "special": "特別編"
     }
   },
+  "map": {
+    "open": "地図でえらぶ",
+    "title": "地図で地区をえらぶ",
+    "go": "この地区にする",
+    "soon": "近日公開",
+    "note": "簡略化した地図です。公式の境界線ではありません",
+    "place": {
+      "central": "中西区",
+      "wanchai": "湾仔",
+      "eastern": "東区",
+      "southern": "南区",
+      "ytm": "油尖旺",
+      "shamshuipo": "深水埗",
+      "kowlooncity": "九龍城",
+      "wongtaisin": "黄大仙",
+      "kwuntong": "観塘",
+      "kwaitsing": "葵青",
+      "tsuenwan": "荃湾",
+      "tuenmun": "屯門",
+      "yuenlong": "元朗",
+      "north": "北区",
+      "taipo": "大埔",
+      "shatin": "沙田",
+      "saikung": "西貢",
+      "islands": "離島"
+    }
+  },
   "hud": {
     "change": "変更",
     "stamps": "スタンプ",
