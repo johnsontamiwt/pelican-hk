@@ -27,6 +27,9 @@ import { buildKwunTong } from './districts/kwuntong.js';
 import { buildTsuenWan } from './districts/tsuenwan.js';
 import { buildKwaiTsing } from './districts/kwaitsing.js';
 import { buildTuenMun } from './districts/tuenmun.js';
+import { buildNorth } from './districts/north.js';
+import { buildTaiPo } from './districts/taipo.js';
+import { buildSaiKung } from './districts/saikung.js';
 import { buildYuenLong } from './districts/yuenlong.js';
 import { ICONS } from './icons.js';
 import { Sound, BGM, FX, playlist, videos, target, embed, onYouTube } from './sound.js';
@@ -37,7 +40,7 @@ import { PARTS, TONE, PRESETS, PIECE, blank, clean, encode, decode, drift } from
 import { Post, TONES } from './atmos.js';
 import thumbs from 'thumbs';
 
-const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka, taio: buildTaiO, wanchai: buildWanChai, eastern: buildEastern, southern: buildSouthern, shamshuipo: buildShamShuiPo, kowlooncity: buildKowloonCity, wongtaisin: buildWongTaiSin, kwuntong: buildKwunTong, tsuenwan: buildTsuenWan, kwaitsing: buildKwaiTsing, tuenmun: buildTuenMun, yuenlong: buildYuenLong };
+const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka, taio: buildTaiO, wanchai: buildWanChai, eastern: buildEastern, southern: buildSouthern, shamshuipo: buildShamShuiPo, kowlooncity: buildKowloonCity, wongtaisin: buildWongTaiSin, kwuntong: buildKwunTong, tsuenwan: buildTsuenWan, kwaitsing: buildKwaiTsing, tuenmun: buildTuenMun, yuenlong: buildYuenLong, north: buildNorth, taipo: buildTaiPo, saikung: buildSaiKung };
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], opt = new URLSearchParams(location.hash.slice(1)); // 例：#quality=3；語言用 ?lang=ja
 
 /* ---------- state and preferences. Everything stays in this browser's localStorage; nothing is sent anywhere. ---------- */
@@ -45,6 +48,7 @@ const KEY = 'pelican-hk', load = () => { try { return JSON.parse(localStorage.ge
 const has = (list) => (v) => list.some((d) => d.id === v), one = (list) => (v) => list.includes(v), order = ['side', 'rear', 'front'];
 const S = { time: 0, dist: 0, wheel: 0, speed: 0, target: 16 / 3.6, paused: false, steer: 0, menu: true, got: new Set(Array.isArray(saved.got) ? saved.got.filter((id) => DISTRICTS.some((d) => d.marks.some((m) => m.id === id))) : []) };
 const PREF = { // name: [default, is it valid?]
+  fps: [false, (v) => typeof v === 'boolean'],
   lang: [null, i18n.exists], district: ['central', has(DISTRICTS)], rider: ['tong', has(ROSTER)], bike: ['road', has(BIKES)], view: ['side', one(order)], kmh: [16, (v) => v >= 6 && v <= 32], bgm: ['none', one(BGM)], yt: ['', (v) => typeof v === 'string' && v.length < 3001],
 };
 for (const [k, [d, ok]] of Object.entries(PREF)) { const v = opt.get(k) || saved[k]; S[k] = ok(v) ? v : d; } S.pal = clean(saved.pal); S.fx = Object.fromEntries(FX.map((k) => [k, saved.fx?.[k] === true])); S.url = new URLSearchParams(location.search).get('lang'); i18n.use(i18n.detect({ url: S.url, saved: S.lang }));
@@ -131,14 +135,48 @@ function step(dt) {
 function world(dt) { const u = W.ground.u; u.uWA.value = bike.REAR.x; u.uWB.value = bike.FRONT.x; W.update(dt, S.time, S.dist, S.speed, team.position.z, L); sky.userData.u.uT.value = S.time; }
 
 /* ---------- landmarks ---------- */
+// Rebuild the award from the original stamp IDs, including Tai O for Islands.
+const localRoutes = DISTRICTS.filter((d) => d.zone !== 'special');
+const finishedHK = () => localRoutes.length === 18 && localRoutes.every((d) => d.marks.every((m) => S.got.has(m.id)));
+const finale = $('#finale'), medal = $('#medal');
+let pending = false, wasPaused = false;
+function celebrate() {
+  pending = false;
+  wasPaused = S.paused;
+  setPaused(true);
+  finale.showModal();
+}
+medal.addEventListener('click', celebrate);
+$('#continue').addEventListener('click', () => finale.close());
+finale.addEventListener('close', () => setPaused(wasPaused));
+
 const seen = {}; let cardT = 0;
 const ahead = (m) => wrap(m.s - S.dist, LOOP);
 function nearMark(d) { for (const m of district(S.district).marks) { const x = ahead(m); if (Math.abs(x) < d) return { m, x }; } return null; }
 function checkIn() {
-  for (const m of district(S.district).marks) { const x = ahead(m); if (x < 7 && x > 0 && !seen[m.id]) { seen[m.id] = true; const fresh = !S.got.has(m.id); S.got.add(m.id); persist(); card(tn('mark', m.id), t(`mark.${m.id}.fact`, m.v)); badges(fresh ? m.id : null); if (fresh) sound.stamp(); } else if (x < -30) seen[m.id] = false; }
+  for (const m of district(S.district).marks) {
+    const x = ahead(m);
+    if (x < 7 && x > 0 && !seen[m.id]) {
+      seen[m.id] = true;
+      const fresh = !S.got.has(m.id);
+      S.got.add(m.id);
+      persist();
+      card(tn('mark', m.id), t(`mark.${m.id}.fact`, m.v), false, m.source);
+      badges(fresh ? m.id : null);
+      if (fresh) {
+        sound.stamp();
+        if (district(S.district).zone !== 'special' && finishedHK()) pending = true;
+      }
+    } else if (x < -30) seen[m.id] = false;
+  }
 }
-function card(h, p, plain) { const c = $('#card'); c.classList.remove('show'); void c.offsetWidth; c.querySelector('h2').textContent = h; c.querySelector('p').textContent = p; c.classList.toggle('plain', !!plain); c.classList.add('show'); cardT = plain ? 5 : 9; }
+function card(h, p, plain, source) {
+  const link = $('#card a');
+  link.hidden = !source;
+  if (source) link.href = source;
+  const c = $('#card'); c.classList.remove('show'); void c.offsetWidth; c.querySelector('h2').textContent = h; c.querySelector('p').textContent = p; c.classList.toggle('plain', !!plain); c.classList.add('show'); cardT = plain ? 5 : 9; }
 function badges(fresh) {
+  medal.hidden = !finishedHK();
   const D = district(S.district), n = D.marks.filter((m) => S.got.has(m.id)).length; $('#marks').innerHTML = `<p><span>${t('hud.stamps')}</span><span dir="ltr">${format(S.got.size)} / ${format(DISTRICTS.reduce((a, d) => a + d.marks.length, 0))}</span></p><ol>${D.marks.map((m) => `<li class="bdg${S.got.has(m.id) ? ' got' : ''}${fresh === m.id ? ' new' : ''}" role="img" title="${tn('mark', m.id)}" aria-label="${tn('mark', m.id)}: ${t(S.got.has(m.id) ? 'hud.collected' : 'hud.notYet')}"><svg viewBox="0 0 24 24"><path d="${ICONS[m.id]}"/></svg></li>`).join('')}</ol>`; return n;
 }
 
@@ -183,7 +221,7 @@ function marks() {
 }
 /** Cover the stage while a district is being built (about a second). */
 function veil(fn) { const B = document.body, p = $('#boot p'); p.textContent = t('app.going', { district: tn('district', S.district) }); B.classList.add('busy'); B.classList.remove('ready'); setTimeout(() => { fn(); updateCamera(0, true); renderer.compile(scene, camera); draw(); born = performance.now(); B.classList.remove('busy'); B.classList.add('ready'); }, 40); }
-function setMenu(on) { S.menu = on; document.body.classList.toggle('menu', on); $('#card').classList.remove('show'); popSound(false); (on ? $('#t-snd') : $('#pop')).append($('#sndbox')); setPaused(false); setSpeed(on ? 14 : S.kmh, true); hud(); if (!on) { document.activeElement?.blur(); bird.nextLook = 0.6; } born = performance.now(); acc = frames = 0; }
+function setMenu(on) { pending = false; S.menu = on; document.body.classList.toggle('menu', on); $('#card').classList.remove('show'); popSound(false); (on ? $('#t-snd') : $('#pop')).append($('#sndbox')); setPaused(false); setSpeed(on ? 14 : S.kmh, true); hud(); if (!on) { document.activeElement?.blur(); bird.nextLook = 0.6; } born = performance.now(); acc = frames = 0; }
 $('#go').addEventListener('click', () => { setMenu(false); for (const m of district(S.district).marks) seen[m.id] = false; card(t(`district.${S.district}.story`), ts('district', S.district), true); }); $('#back').addEventListener('click', () => setMenu(true));
 let tab = 'pick'; function setTab(id) { tab = id; for (const k of ['pick', 'pal', 'snd']) { $('#t-' + k).hidden = k !== id; const b = $('#tb-' + k); b.setAttribute('aria-selected', k === id); b.tabIndex = k === id ? 0 : -1; } $('#resetrow').hidden = id === 'pick'; arm(false); }
 $$('[data-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab))); arrows($('.tabs'), 'button', (b) => setTab(b.dataset.tab));
@@ -276,12 +314,86 @@ $('#reset').addEventListener('click', () => { if (!armed) { arm(true); return; }
 
 /* ---------- controls ---------- */
 function setView(v, quiet) { S.view = v; if (!quiet) persist(); if (bird) bird.nextLook = Math.min(bird.nextLook, 0.5); $$('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === v)); }
-function setPaused(p) { S.paused = p; document.body.classList.toggle('paused', p); $('#play').setAttribute('aria-label', t(p ? 'hud.resume' : 'hud.pause')); $('#play span').textContent = t(p ? 'hud.resume' : 'hud.pause'); }
+// Measure actual animation intervals, independent of the capped physics clock.
+const fpsButton = $('#fps'), fpsValue = $('#fps b'), lapButton = $('#lap'), laps = $('#laps');
+const results = new Map(); // Last complete lap per route, for this page only.
+let lastFrame, lastDist, windowMs, windowFrames, lap, pausedBeforeLaps;
+const rate = n => Number.isFinite(n) ? format(Math.round(n * 10) / 10) : '—';
+function paintLap() {
+  $('#avg').textContent = rate(lap.frames * 1000 / lap.ms);
+  $('#min').textContent = rate(lap.min);
+  $('#lapIcon').textContent = lap.done ? '✓' : '›';
+  $('#meter').style.setProperty('--lap', Math.min(100, 100 * lap.dist / LOOP) + '%');
+  lapButton.title = t('hud.laps');
+  lapButton.setAttribute('aria-label', [t('hud.laps'), t('hud.avg'), $('#avg').textContent, t('hud.min'), $('#min').textContent].join(' '));
+}
+function resetFps() {
+  // Pause and tab changes break the interval, but keep the distance and samples.
+  lastFrame = null;
+  if (!lap || !S.fps || S.menu || lap.id !== S.district) {
+    lap = { id: S.district, dist: 0, frames: 0, ms: 0, min: Infinity, done: false };
+    windowMs = windowFrames = 0;
+  }
+  fpsButton.title = t('hud.fps');
+  fpsButton.setAttribute('aria-pressed', String(S.fps));
+  lapButton.hidden = fpsValue.hidden = !S.fps;
+  fpsValue.textContent = S.fps ? '—' : '';
+  if (S.fps) paintLap();
+}
+function sampleFps(now) {
+  if (lastFrame === null) { lastFrame = now; lastDist = S.dist; return; }
+  const ms = now - lastFrame, distance = S.dist - lastDist;
+  lastFrame = now;
+  lastDist = S.dist;
+  if (ms <= 0) return;
+  windowMs += ms;
+  windowFrames++;
+  const full = windowMs >= 1000;
+  if (full) {
+    const current = windowFrames * 1000 / windowMs;
+    fpsValue.textContent = rate(current);
+    if (!lap.done) lap.min = Math.min(lap.min, current);
+    windowMs = windowFrames = 0;
+  }
+  if (lap.done) return;
+  lap.ms += ms;
+  lap.frames++;
+  lap.dist += distance;
+  if (lap.dist >= LOOP) {
+    lap.done = true;
+    results.set(lap.id, { avg: lap.frames * 1000 / lap.ms, min: lap.min });
+  }
+  if (full || lap.done) paintLap();
+}
+fpsButton.addEventListener('click', (e) => {
+  S.fps = !S.fps;
+  resetFps();
+  persist();
+  if (e.detail) fpsButton.blur();
+});
+lapButton.addEventListener('click', () => {
+  pausedBeforeLaps = S.paused;
+  setPaused(true);
+  $('#lapNow').textContent = tn('district', lap.id) + ' · ' + Math.min(LOOP, Math.floor(lap.dist)) + ' / ' + LOOP + ' m' + (lap.done ? ' ✓' : '');
+  const table = $('#laps table'), rows = table.tBodies[0];
+  rows.replaceChildren();
+  table.hidden = !results.size;
+  for (const [id, result] of results) {
+    const row = rows.insertRow();
+    for (const value of [tn('district', id), rate(result.avg), rate(result.min)]) row.insertCell().textContent = value;
+  }
+  laps.showModal();
+});
+$('#laps button').addEventListener('click', () => laps.close());
+laps.addEventListener('close', () => setPaused(pausedBeforeLaps));
+document.addEventListener('visibilitychange', resetFps);
+function setPaused(p) { S.paused = p; resetFps(); document.body.classList.toggle('paused', p); $('#play').setAttribute('aria-label', t(p ? 'hud.resume' : 'hud.pause')); $('#play span').textContent = t(p ? 'hud.resume' : 'hud.pause'); }
 function syncSpeed() { $('#speed').value = S.kmh; $('#spd').textContent = format(Math.round(S.kmh)); }
 function setSpeed(k, quiet) { k = clamp(k, 6, 32); S.target = k / 3.6; if (!quiet) { S.kmh = Math.round(k); syncSpeed(); persist(); } }
 $$('[data-view]').forEach((b) => b.addEventListener('click', () => { setView(b.dataset.view); b.blur(); })); $('#play').addEventListener('click', (e) => { setPaused(!S.paused); e.currentTarget.blur(); }); $('#speed').addEventListener('input', (e) => setSpeed(+e.target.value));
 addEventListener('keydown', (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey || S.menu || (e.target.matches?.('input:not([type=range]),select,textarea'))) return; if (!$('#pop').hidden && e.code !== 'Escape' && e.target.closest?.('#pop')) return; const c = e.code;
+  if (finale.open || laps.open || e.metaKey || e.ctrlKey || e.altKey || S.menu || (e.target.matches?.('input:not([type=range]),select,textarea'))) return; if (!$('#pop').hidden && e.code !== 'Escape' && e.target.closest?.('#pop')) return; const c = e.code;
+  if (c === 'Space' && $('#meter').contains(e.target)) return;
   if (c === 'Space') { e.preventDefault(); if (!e.repeat) setPaused(!S.paused); } else if (c === 'KeyC' && !e.repeat) setView(order[(order.indexOf(S.view) + 1) % 3]); else if (/^Digit[123]$/.test(c)) setView(order[+c[5] - 1]);
   else if (c === 'ArrowUp' || c === 'ArrowDown') { e.preventDefault(); setSpeed(S.target * 3.6 + (c === 'ArrowUp' ? 2 : -2)); } else if (c === 'KeyH' && !e.repeat) document.body.classList.toggle('nohud'); else if (c === 'KeyM' && !e.repeat) setBgm(S.bgm === 'none' ? lastSong : 'none'); else if (c === 'Escape') $('#pop').hidden ? setMenu(true) : popSound(false);
 });
@@ -293,10 +405,15 @@ function hud() {
 
 /* ---------- loop ---------- */
 let prev = 0, hudT = 0, manual = false;
-function tick(dt) { if (cardT > 0 && !S.paused && (cardT -= dt) <= 0) $('#card').classList.remove('show'); if ((hudT -= dt) < 0) { hudT = 0.25; hud(); } }
+function tick(dt) {
+  if (cardT > 0 && !S.paused && (cardT -= dt) <= 0) $('#card').classList.remove('show');
+  if (pending && cardT <= 0 && !S.menu && !S.paused && $('#pop').hidden) celebrate();
+  if ((hudT -= dt) < 0) { hudT = 0.25; hud(); }
+}
 function frame(now) {
   if (manual) return; requestAnimationFrame(frame); const raw = (now - prev) / 1000; prev = now; const dt = clamp(raw, 0, 0.05);
   if (!S.paused) step(dt); updateCamera(dt); draw(); sound.update(W, crank, bike.gear); tick(dt);
+  if (S.fps && !S.paused && !S.menu && !document.hidden) sampleFps(now);
   if (!locked && raw < 0.25 && now - born > 1500) { acc += raw; if (++frames === 50) { tune(acc / 50); acc = frames = 0; } }
 }
 langList(); setLang(i18n.locale().code); setTab('pick'); $('#boot p').textContent = t('app.loading'); syncSpeed();

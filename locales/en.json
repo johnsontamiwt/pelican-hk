@@ -67,6 +67,12 @@
     }
   },
   "hud": {
+    "fps": "Show frames per second (FPS)",
+    "avg": "AVG",
+    "min": "MIN",
+    "laps": "Lap FPS comparison",
+    "lastLap": "Last full lap",
+    "lapNote": "Average and minimum FPS lock after 480 m. The minimum is the lowest one-second reading. Toggle FPS off and on to retest. Reloading clears results.",
     "change": "Change",
     "stamps": "Stamps",
     "collected": "collected",
@@ -236,6 +242,12 @@
         "n1": "New: Tsuen Wan, Kwai Tsing, Tuen Mun and Yuen Long, with five stamps each and a light of their own: winter blue, a port before dawn, lifting mist, a salted-egg sunset.",
         "n2": "Light Rail runs through the streets of Tuen Mun and Yuen Long. Traffic crosses the Tsing Ma and Ting Kau bridges, and the port cranes work all night.",
         "n3": "Four new tunes."
+      },
+      "nteast": {
+        "name": "All 18 districts · The final three",
+        "n1": "Ride through morning mist in North, spring sunshine in Tai Po and golden light in Sai Kung. Each has its own tune.",
+        "n2": "Open the source on any of the fifteen new cards to read on.",
+        "n3": "Collect every Hong Kong stamp for a medal and a postcard. The three special trips are optional."
       }
     }
   },
@@ -332,6 +344,21 @@
       "name": "Yuen Long",
       "mood": "Salted-egg sunset",
       "story": "Main Road to Lau Fau Shan"
+    },
+    "north": {
+      "name": "North",
+      "mood": "Village mist",
+      "story": "Follow first light along the Ng Tung"
+    },
+    "taipo": {
+      "name": "Tai Po",
+      "mood": "Spring sunshine",
+      "story": "Send a wish from Lam Tsuen to Tolo Harbour"
+    },
+    "saikung": {
+      "name": "Sai Kung",
+      "mood": "Golden tide",
+      "story": "Chase the sun from the pier to Clear Water Bay"
     }
   },
   "rider": {
@@ -746,6 +773,74 @@
     "laufaushan": {
       "name": "Lau Fau Shan",
       "fact": "Oysters have been farmed on Deep Bay for centuries, on floating rafts since the 1980s. At sunset the rafts turn to gold."
+    },
+    "fanlingwai": {
+      "name": "Fanling Wai",
+      "fact": "The pond is shaped like a half moon. The three circles on the brick gatehouse are feng shui motifs too."
+    },
+    "ssmarket": {
+      "name": "Shek Wu Hui Market",
+      "fact": "Shopping in Sheung Shui? Lunch is upstairs on the second floor of the municipal building on Chi Cheong Road."
+    },
+    "ngtung": {
+      "name": "Ng Tung River",
+      "fact": "Follow a drop of water into the Shenzhen River and on southwest to Deep Bay."
+    },
+    "lukkeng": {
+      "name": "Luk Keng",
+      "fact": "Freshwater marshes survive around Luk Keng and Nam Chung. Look for a bittern hiding in the reeds."
+    },
+    "chungying": {
+      "name": "Chung Ying Street",
+      "fact": "Look towards Sha Tau Kok. Boundary stones along the street mark an old border."
+    },
+    "lamtsuen": {
+      "name": "Lam Tsuen Wishing Trees",
+      "fact": "Aim a paper wish at the replica tree in the square. The custom lives on while the old tree gets a rest."
+    },
+    "tpmarket": {
+      "name": "Tai Po Hui Market",
+      "fact": "Lunch upstairs? The food hall on the second floor of Tai Po Complex opened in {opened:year}."
+    },
+    "tszshan": {
+      "name": "Tsz Shan Guanyin",
+      "fact": "That white figure is painted bronze. With its lotus throne and base, it stands {height:meter} tall."
+    },
+    "tppark": {
+      "name": "Tai Po Waterfront Park",
+      "fact": "Beyond the lawns and open-air theatre, a lookout tower offers a view across Tolo Harbour."
+    },
+    "tolo": {
+      "name": "Tolo Harbour",
+      "fact": "On Ma Shi Chau, the Permian rocks of the Tolo Harbour Formation predate the dinosaurs."
+    },
+    "skmarket": {
+      "name": "Sai Kung Market",
+      "fact": "This market is on Yi Chun Street. Its neighbour in Tui Min Hoi is on Hong Kin Road."
+    },
+    "skprom": {
+      "name": "Sai Kung waterfront",
+      "fact": "Seafood Street leads inland from the piers along the shore. Can you spot a mantis shrimp in the tanks?"
+    },
+    "sharp": {
+      "name": "Sharp Island",
+      "fact": "At low tide a strip of sand and gravel about {length:meter} long appears, joining Sharp Island to Kiu Tau."
+    },
+    "highisland": {
+      "name": "High Island East Dam",
+      "fact": "Nature built this wall. Six-sided columns of volcanic rock stand shoulder to shoulder beside the dam."
+    },
+    "clearwater": {
+      "name": "Clear Water Bay",
+      "fact": "First Beach is the smaller, quieter one. A short stretch of stones separates it from Second Beach."
     }
+  },
+  "finish": {
+    "source": "Source",
+    "badge": "18-district medal",
+    "title": "All the way round Hong Kong!",
+    "story": "One last stamp, and there’s still room on the back of the postcard. Whose name would you write there for the next ride?",
+    "ride": "Keep riding",
+    "replay": "See the ending again"
   }
 }

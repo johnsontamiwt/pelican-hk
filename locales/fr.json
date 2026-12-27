@@ -68,6 +68,12 @@
     }
   },
   "hud": {
+    "fps": "Afficher les images par seconde (FPS)",
+    "avg": "MOY",
+    "min": "MIN",
+    "laps": "Comparatif FPS par tour",
+    "lastLap": "Dernier tour complet",
+    "lapNote": "La moyenne et le minimum se figent après 480 m. Le minimum est le relevé le plus bas sur une seconde. Désactivez puis réactivez les FPS pour recommencer. Recharger la page efface les résultats.",
     "change": "Changer",
     "stamps": "Tampons",
     "collected": "obtenu",
@@ -237,6 +243,12 @@
         "n1": "Nouveaux : Tsuen Wan, Kwai Tsing, Tuen Mun et Yuen Long, cinq tampons chacun et une lumière propre : bleu d’hiver, port avant l’aube, brume, soleil jaune d’œuf.",
         "n2": "Le tramway circule dans les rues de Tuen Mun et de Yuen Long. Les ponts Tsing Ma et Ting Kau ont leur trafic, et les grues du port travaillent toute la nuit.",
         "n3": "Quatre nouvelles musiques."
+      },
+      "nteast": {
+        "name": "Les 18 districts sont là !",
+        "n1": "Brume du Nord, soleil de printemps à Tai Po et lumière du soir à Sai Kung. Chaque balade a sa mélodie.",
+        "n2": "Les quinze nouvelles fiches ont chacune un lien vers leur source.",
+        "n3": "Tous les tampons de Hong Kong donnent droit à une médaille et une carte postale. Les trois voyages spéciaux restent facultatifs."
       }
     }
   },
@@ -333,6 +345,21 @@
       "name": "Yuen Long",
       "mood": "Soleil jaune d’œuf",
       "story": "Jusqu’à Lau Fau Shan"
+    },
+    "north": {
+      "name": "Nord",
+      "mood": "Brume matinale",
+      "story": "Suivre les premières lueurs le long du Ng Tung"
+    },
+    "taipo": {
+      "name": "Tai Po",
+      "mood": "Soleil printanier",
+      "story": "Porter un vœu de Lam Tsuen à Tolo Harbour"
+    },
+    "saikung": {
+      "name": "Sai Kung",
+      "mood": "Marée dorée",
+      "story": "Suivre le soleil du quai à Clear Water Bay"
     }
   },
   "rider": {
@@ -747,6 +774,74 @@
     "laufaushan": {
       "name": "Lau Fau Shan",
       "fact": "On élève des huîtres sur la Deep Bay depuis des siècles, sur radeaux depuis les années 1980. Au couchant, tout devient doré."
+    },
+    "fanlingwai": {
+      "name": "Fanling Wai",
+      "fact": "Le bassin dessine une demi-lune. Les trois cercles sur la porte en brique sont aussi des motifs feng shui."
+    },
+    "ssmarket": {
+      "name": "Marché de Shek Wu Hui",
+      "fact": "À Sheung Shui, après les courses, les cuisines du marché t’attendent au deuxième étage du bâtiment municipal de Chi Cheong Road."
+    },
+    "ngtung": {
+      "name": "Rivière Ng Tung",
+      "fact": "Suis une goutte d’eau du Ng Tung à la rivière Shenzhen, puis vers le sud-ouest jusqu’à Deep Bay."
+    },
+    "lukkeng": {
+      "name": "Luk Keng",
+      "fact": "Des marais d’eau douce subsistent vers Luk Keng et Nam Chung. Un oiseau se cache peut-être dans les roseaux."
+    },
+    "chungying": {
+      "name": "Chung Ying Street",
+      "fact": "Au loin, à Sha Tau Kok, des bornes le long de la rue marquent une frontière historique."
+    },
+    "lamtsuen": {
+      "name": "Arbre à vœux",
+      "fact": "À Lam Tsuen, on lance ses vœux sur un arbre artificiel de la place. La tradition continue et le vieil arbre se repose."
+    },
+    "tpmarket": {
+      "name": "Marché de Tai Po Hui",
+      "fact": "On mange à l’étage ? Les cuisines du deuxième étage du Tai Po Complex ont ouvert en {opened:year}."
+    },
+    "tszshan": {
+      "name": "Guanyin de Tsz Shan",
+      "fact": "Cette statue blanche est en bronze peint. Avec son trône de lotus et son socle, elle mesure {height:meter}."
+    },
+    "tppark": {
+      "name": "Parc de Tai Po",
+      "fact": "Au-delà des pelouses et du théâtre en plein air, une tour offre une vue sur Tolo Harbour."
+    },
+    "tolo": {
+      "name": "Tolo Harbour",
+      "fact": "À Ma Shi Chau, les roches du Permien de la formation de Tolo Harbour sont plus anciennes que les dinosaures."
+    },
+    "skmarket": {
+      "name": "Marché de Sai Kung",
+      "fact": "Ce marché se trouve sur Yi Chun Street. Celui de Tui Min Hoi donne sur Hong Kin Road."
+    },
+    "skprom": {
+      "name": "Quais de Sai Kung",
+      "fact": "Depuis les quais, Seafood Street longe la mer. Peux-tu repérer une crevette-mante dans un vivier ?"
+    },
+    "sharp": {
+      "name": "Sharp Island",
+      "fact": "À marée basse, une bande de sable et de galets d’environ {length:meter} relie l’île à Kiu Tau."
+    },
+    "highisland": {
+      "name": "Barrage de High Island",
+      "fact": "La nature a bâti ce mur. Des colonnes de roche volcanique à six côtés se serrent près du barrage est."
+    },
+    "clearwater": {
+      "name": "Clear Water Bay",
+      "fact": "La première plage est plus petite et plus calme. Une courte bande de galets la sépare de la seconde."
     }
+  },
+  "finish": {
+    "source": "Source",
+    "badge": "Médaille des 18 districts",
+    "title": "Le tour de Hong Kong !",
+    "story": "Le dernier tampon est là. Au dos de la carte postale, il reste de la place pour un nom. Qui inviteras-tu à la prochaine balade ?",
+    "ride": "Continuer",
+    "replay": "Revoir la fin"
   }
 }

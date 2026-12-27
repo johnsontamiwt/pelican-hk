@@ -42,10 +42,18 @@
 <div class="hud tl">
   <div class="plate"><span id="pen"></span><strong id="pzh"></strong></div>
   <p class="next" id="next"></p>
+  <div id="meter" dir="ltr">
+    <button id="fps" type="button" data-a="hud.fps" aria-pressed="false"><span>FPS</span><b hidden></b></button>
+    <button id="lap" type="button" aria-haspopup="dialog" hidden>
+      <span><small data-t="hud.avg"></small><b id="avg"></b></span>
+      <span><small data-t="hud.min"></small><b id="min"></b></span>
+      <span id="lapIcon" aria-hidden="true">›</span>
+    </button>
+  </div>
 </div>
-<aside id="card" aria-live="polite"><i class="stamp" aria-hidden="true"><span></span><span></span></i><h2></h2><p></p></aside>
+<aside id="card" aria-live="polite"><i class="stamp" aria-hidden="true"><span></span><span></span></i><h2></h2><p></p><a target="_blank" rel="noopener noreferrer" hidden data-t="finish.source"></a></aside>
 <div class="hud tr">
-  <div class="marks" id="marks"></div>
+  <div class="passport"><div class="marks" id="marks"></div><button id="medal" hidden aria-haspopup="dialog" data-a="finish.replay">18</button></div>
   <div class="tools"><button id="snd" aria-expanded="false" aria-controls="pop" data-a="menu.tabSound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button><button id="back" data-t="hud.change"></button></div>
 </div>
 <section id="pop" class="hud" data-a="menu.tabSound" hidden><button id="popx" data-a="hud.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></section>
@@ -56,6 +64,36 @@
   <button id="play"><svg viewBox="0 0 24 24"><path class="pa" d="M8 5v14M16 5v14"/><path class="pl" d="M8 5.5v13l10.5-6.5z"/></svg><span></span></button>
 </nav>
 <section id="player" hidden aria-label="YouTube"><div id="frame"></div><p><a id="ytopen" target="_blank" rel="noopener noreferrer" data-t="sound.ytOpen"></a><button class="link" id="ytx" data-t="sound.ytStop"></button></p></section>
+<dialog id="laps" aria-labelledby="lapTitle">
+  <header><h2 id="lapTitle" data-t="hud.laps"></h2><button data-a="hud.close" autofocus>×</button></header>
+  <p id="lapNow"></p>
+  <table><thead><tr><th scope="col" data-t="hud.lastLap"></th><th scope="col" data-t="hud.avg"></th><th scope="col" data-t="hud.min"></th></tr></thead><tbody></tbody></table>
+  <p data-t="hud.lapNote"></p>
+</dialog>
+<dialog id="finale" aria-labelledby="home-title" aria-describedby="home-story">
+  <div class="postcard">
+    <svg viewBox="0 0 480 182" aria-hidden="true" class="inlet" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="skyline" x2="0" y2="1"><stop stop-color="#609eac"/><stop offset=".55" stop-color="#ffdfad"/><stop offset="1" stop-color="#ed935e"/></linearGradient></defs>
+      <path fill="url(#skyline)" d="M0 0h480v182H0z"/>
+      <circle fill="#fff2bd" cx="358" cy="82" r="42"/>
+      <path fill="#729598" d="M0 68l35-22 54 46 61-22 44 26 47-15 42 19 33-20 10 4 12-8 50 32 49-35 43 16v62H0"/>
+      <path fill="#3f6d74" d="M0 67l36 9 38 23 44 5 35 23 144-2 34-16 40 4 36-24 33-6 40-32v80H0"/>
+      <path fill="#204b57" d="M0 74l73 44 64 4v12H0M371 124l53-13 56-28v51H371"/>
+      <path fill="#367d87" d="M0 132h480v50H0z"/>
+      <path stroke="#ffdc9c" stroke-width="3" stroke-linecap="round" d="M298 137h95m-60 7h45m-69 6h48m-18 8h32m-30 11h16"/>
+      <path stroke="#96c6be" stroke-width="2" d="M0 146h54m-28 9h90m-44 11h64m240-3h88m-50-21h72"/>
+      <g transform="translate(80 94)"><path d="M-24 40h60l-12 10h-39z" fill="#173c48"/><path fill="#fff7da" d="M0 0v37h-19zM4 10v27h18z"/></g>
+      <path fill="none" stroke="#244953" stroke-width="2.5" stroke-linecap="round" d="M45 31q11-2 15 6 4-8 16-10m22 22q8-1 12 4 4-6 11-6m270-14q7-1 10 4 3-6 12-6"/>
+    </svg>
+    <div class="seal" aria-hidden="true"><b>18</b><svg viewBox="0 0 72 29"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><circle cx="16" cy="17" r="10"/><circle cx="56" cy="17" r="10"/><path d="M16 17 26 3l9 14H16M35 17 48 6H28M56 17 46 2h8M21 3h10"/></g></svg></div>
+    <div class="home-copy">
+      <strong data-t="finish.badge"></strong>
+      <h2 id="home-title" data-t="finish.title"></h2>
+      <p id="home-story" data-t="finish.story"></p>
+      <button id="continue" data-t="finish.ride" autofocus></button>
+    </div>
+  </div>
+</dialog>
 <div id="about" hidden><section role="dialog" aria-modal="true" aria-labelledby="abh">
   <header><h2 id="abh"></h2><div class="abtabs" role="tablist"><button role="tab" id="ab-about" data-ab="about" aria-controls="abread" data-t="about.open"></button><button role="tab" id="ab-log" data-ab="log" aria-controls="ablog" data-t="log.title"></button></div><button id="abx" data-a="hud.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
   <div class="read" id="abread" tabindex="0" role="region" aria-labelledby="abh">

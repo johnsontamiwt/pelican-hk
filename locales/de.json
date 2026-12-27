@@ -68,6 +68,12 @@
     }
   },
   "hud": {
+    "fps": "Bilder pro Sekunde anzeigen (FPS)",
+    "avg": "Ø",
+    "min": "MIN",
+    "laps": "FPS pro Runde",
+    "lastLap": "Letzte volle Runde",
+    "lapNote": "Nach 480 m stehen Durchschnitt und Minimum fest. Das Minimum ist der niedrigste Sekundenwert. Zum Neustart FPS aus- und einschalten. Beim Neuladen werden die Ergebnisse gelöscht.",
     "change": "Ändern",
     "stamps": "Stempel",
     "collected": "gesammelt",
@@ -237,6 +243,12 @@
         "n1": "Neu: Tsuen Wan, Kwai Tsing, Tuen Mun und Yuen Long mit je fünf Stempeln und eigenem Licht: Winterblau, Hafen vor Tagesanbruch, Seenebel, Eigelb-Sonne.",
         "n2": "Die Stadtbahn fährt durch Tuen Mun und Yuen Long. Über die Tsing-Ma- und die Ting-Kau-Brücke rollt Verkehr, und die Hafenkräne arbeiten die ganze Nacht.",
         "n3": "Vier neue Musikstücke."
+      },
+      "nteast": {
+        "name": "Alle 18 Bezirke sind da",
+        "n1": "Morgennebel im Norden, Frühlingslicht in Tai Po und Abendsonne in Sai Kung. Jede Tour hat ihre eigene Melodie.",
+        "n2": "Alle fünfzehn neuen Karten verlinken ihre Quellen.",
+        "n3": "Sammle alle Stempel in Hongkong für eine Medaille und eine Postkarte. Die drei Sonderreisen sind freiwillig."
       }
     }
   },
@@ -333,6 +345,21 @@
       "name": "Yuen Long",
       "mood": "Eigelb-Sonnenuntergang",
       "story": "Bis nach Lau Fau Shan"
+    },
+    "north": {
+      "name": "Nord",
+      "mood": "Morgennebel",
+      "story": "Am Ng Tung dem ersten Licht entgegen"
+    },
+    "taipo": {
+      "name": "Tai Po",
+      "mood": "Frühlingssonne",
+      "story": "Mit einem Wunsch von Lam Tsuen zum Hafen"
+    },
+    "saikung": {
+      "name": "Sai Kung",
+      "mood": "Goldene Flut",
+      "story": "Vom Pier der Sonne nach Clear Water Bay folgen"
     }
   },
   "rider": {
@@ -747,6 +774,74 @@
     "laufaushan": {
       "name": "Lau Fau Shan",
       "fact": "An der Deep Bay züchtet man seit Jahrhunderten Austern, seit den 1980ern auf Flößen. Abends färben sie sich golden."
+    },
+    "fanlingwai": {
+      "name": "Fanling Wai",
+      "fact": "Der Teich hat die Form eines Halbmonds. Auch die drei Kreise am Ziegeltor sind Feng-Shui-Motive."
+    },
+    "ssmarket": {
+      "name": "Markt von Shek Wu Hui",
+      "fact": "Hunger nach dem Einkauf in Sheung Shui? Die Garküchen im Gemeindehaus an der Chi Cheong Road liegen im zweiten Stock."
+    },
+    "ngtung": {
+      "name": "Ng Tung",
+      "fact": "Ein Tropfen aus dem Ng Tung fließt in den Shenzhen und weiter nach Südwesten in die Deep Bay."
+    },
+    "lukkeng": {
+      "name": "Luk Keng",
+      "fact": "Bei Luk Keng und Nam Chung gibt es noch Süßwassersümpfe. Entdeckst du einen Vogel im Schilf?"
+    },
+    "chungying": {
+      "name": "Chung Ying Street",
+      "fact": "Dort drüben in Sha Tau Kok markieren Steine entlang der Straße eine historische Grenze."
+    },
+    "lamtsuen": {
+      "name": "Wunschbaum",
+      "fact": "Die Wunschzettel fliegen heute auf einen künstlichen Baum am Platz in Lam Tsuen. So kann sich der alte Baum erholen."
+    },
+    "tpmarket": {
+      "name": "Markt von Tai Po Hui",
+      "fact": "Im zweiten Stock des Tai Po Complex kannst du nach dem Einkauf essen. Die Garküchen öffneten {opened:year}."
+    },
+    "tszshan": {
+      "name": "Guanyin in Tsz Shan",
+      "fact": "Die weiße Statue besteht aus bemalter Bronze. Mit Lotusthron und Sockel ist sie {height:meter} hoch."
+    },
+    "tppark": {
+      "name": "Uferpark Tai Po",
+      "fact": "Hinter den Wiesen und der Freilichtbühne steht ein Turm. Von oben siehst du den ganzen Tolo Harbour."
+    },
+    "tolo": {
+      "name": "Tolo Harbour",
+      "fact": "Die Permgesteine der Tolo-Harbour-Formation auf Ma Shi Chau sind älter als die Dinosaurier."
+    },
+    "skmarket": {
+      "name": "Markt von Sai Kung",
+      "fact": "Der Markt liegt an der Yi Chun Street. Den Markt von Tui Min Hoi findest du an der Hong Kin Road."
+    },
+    "skprom": {
+      "name": "Ufer von Sai Kung",
+      "fact": "Vom Pier führt die Seafood Street am Meer entlang. Siehst du einen Fangschreckenkrebs im Becken?"
+    },
+    "sharp": {
+      "name": "Sharp Island",
+      "fact": "Bei Ebbe verbindet eine rund {length:meter} lange Bank aus Sand und Kies die Insel mit Kiu Tau."
+    },
+    "highisland": {
+      "name": "Ostdamm von High Island",
+      "fact": "Diese Wand hat die Natur gebaut. Neben dem Damm stehen sechseckige Säulen aus Vulkangestein dicht an dicht."
+    },
+    "clearwater": {
+      "name": "Clear Water Bay",
+      "fact": "Der erste Strand ist kleiner und ruhiger. Ein kurzer Kiesstrand trennt ihn vom zweiten."
     }
+  },
+  "finish": {
+    "source": "Quelle",
+    "badge": "Medaille für 18 Bezirke",
+    "title": "Einmal durch Hongkong!",
+    "story": "Der letzte Stempel sitzt. Hinten auf der Postkarte ist noch Platz für einen Namen. Wen nimmst du auf die nächste Tour mit?",
+    "ride": "Weiterfahren",
+    "replay": "Finale noch einmal ansehen"
   }
 }
