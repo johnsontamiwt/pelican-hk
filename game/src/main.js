@@ -6,7 +6,7 @@ import { BIKES, bikeSpec } from './bikes/specs.js';
 import { Pelican } from './rider/pelican.js';
 import { Bike } from './bikes/bike.js';
 import { Butterfly } from './butterfly.js';
-import { EAST, DISTRICTS, district, ORDER, ZONES } from './districts/data.js';
+import { DISTRICTS, district, ORDER, ZONES } from './districts/data.js';
 import { LOG, madeBy } from './history.js';
 import { picker } from './map.js';
 import { LOOP, makeSky } from './districts/kit.js';
@@ -27,6 +27,9 @@ import { buildKwunTong } from './districts/kwuntong.js';
 import { buildTsuenWan } from './districts/tsuenwan.js';
 import { buildKwaiTsing } from './districts/kwaitsing.js';
 import { buildTuenMun } from './districts/tuenmun.js';
+import { buildNorth } from './districts/north.js';
+import { buildTaiPo } from './districts/taipo.js';
+import { buildSaiKung } from './districts/saikung.js';
 import { buildYuenLong } from './districts/yuenlong.js';
 import { ICONS } from './icons.js';
 import { Sound, BGM, FX, playlist, videos, target, embed, onYouTube } from './sound.js';
@@ -37,7 +40,7 @@ import { PARTS, TONE, PRESETS, PIECE, blank, clean, encode, decode, drift } from
 import { Post, TONES } from './atmos.js';
 import thumbs from 'thumbs';
 
-const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka, taio: buildTaiO, wanchai: buildWanChai, eastern: buildEastern, southern: buildSouthern, shamshuipo: buildShamShuiPo, kowlooncity: buildKowloonCity, wongtaisin: buildWongTaiSin, kwuntong: buildKwunTong, tsuenwan: buildTsuenWan, kwaitsing: buildKwaiTsing, tuenmun: buildTuenMun, yuenlong: buildYuenLong };
+const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka, taio: buildTaiO, wanchai: buildWanChai, eastern: buildEastern, southern: buildSouthern, shamshuipo: buildShamShuiPo, kowlooncity: buildKowloonCity, wongtaisin: buildWongTaiSin, kwuntong: buildKwunTong, tsuenwan: buildTsuenWan, kwaitsing: buildKwaiTsing, tuenmun: buildTuenMun, yuenlong: buildYuenLong, north: buildNorth, taipo: buildTaiPo, saikung: buildSaiKung };
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], opt = new URLSearchParams(location.hash.slice(1)); // 例：#quality=3；語言用 ?lang=ja
 
 /* ---------- state and preferences. Everything stays in this browser's localStorage; nothing is sent anywhere. ---------- */
@@ -132,7 +135,7 @@ function world(dt) { const u = W.ground.u; u.uWA.value = bike.REAR.x; u.uWB.valu
 
 /* ---------- landmarks ---------- */
 // Rebuild the award from the original stamp IDs, including Tai O for Islands.
-const localRoutes = [...DISTRICTS.filter((d) => d.zone !== 'special'), ...EAST];
+const localRoutes = DISTRICTS.filter((d) => d.zone !== 'special');
 const finishedHK = () => localRoutes.length === 18 && localRoutes.every((d) => d.marks.every((m) => S.got.has(m.id)));
 const finale = $('#finale'), medal = $('#medal');
 let pending = false, wasPaused = false;

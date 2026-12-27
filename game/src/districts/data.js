@@ -139,6 +139,30 @@ export const DISTRICTS = [
       { id: 'namsangwai', s: 330, tall: 0.4 },
       { id: 'laufaushan', s: 424, tall: 0.6 },
     ] },
+  { id: 'north', zone: 'nt', c: '#8f4741', en: 'North', zh: '北區',
+    marks: [
+      { id: 'fanlingwai', s: 58, tall: 0.58, source: 'https://www.skywalker.autozine.org/Heritage/7North/01_Fanling/North01_05.html' },
+      { id: 'ssmarket', s: 150, tall: 0.78, source: 'https://theme.gov.hk/en/theme/wifi/images/coverage/FEHD-37-ShekWuHuiMarketCookedFoodCentre-2F.pdf#page=1' },
+      { id: 'ngtung', s: 240, tall: 0.52, source: 'https://www.dsd.gov.hk/TC/HTML/392.html' },
+      { id: 'lukkeng', s: 330, tall: 0.36, source: 'https://www.tourism.gov.hk/resources/tc_chi/paperreport_doc/consultancy/2003-05-27/chapter4.pdf#page=32' },
+      { id: 'chungying', s: 424, tall: 0.55, source: 'https://www.police.gov.hk/museum/qrpage/hk/inner/10/1.html' },
+    ] },
+  { id: 'taipo', zone: 'nt', c: '#267451', en: 'Tai Po', zh: '大埔',
+    marks: [
+      { id: 'lamtsuen', s: 58, tall: 0.85, source: 'https://www.gohk.gov.hk/tc/spots/spot_detail.php?spot=Lam+Tsuen+Wishing+Trees' },
+      { id: 'tpmarket', s: 150, tall: 0.7, v: { opened: '2004' }, source: 'https://fpf.ccidahk.gov.hk/tc/location/detail.php?id=1134' },
+      { id: 'tszshan', s: 240, tall: 1.15, v: { height: 76 }, source: 'https://www.tszshan.org/home/new/data/publication_doc/TSM_02%20ebook.pdf#page=44' },
+      { id: 'tppark', s: 330, tall: 1.2, source: 'https://www.lcsd.gov.hk/tc/wedding/tpwp.html' },
+      { id: 'tolo', s: 424, tall: 0.45, source: 'https://www.cedd.gov.hk/filemanager/tc/content_429/hkgeologyguidebook_c.pdf#page=11' },
+    ] },
+  { id: 'saikung', zone: 'nt', c: '#216979', en: 'Sai Kung', zh: '西貢',
+    marks: [
+      { id: 'skmarket', s: 58, tall: 0.55, source: 'https://www.fehd.gov.hk/tc_chi/events/new_tidy_market/bookletc%28text%29.pdf#page=6' },
+      { id: 'skprom', s: 150, tall: 0, source: 'https://www.discoverhongkong.com/eng/place-to-go/travel.guide-sai-kung-seafood-street.html' },
+      { id: 'sharp', s: 240, tall: 0, v: { length: 200 }, source: 'https://geopark.gov.hk/sites/default/files/web/type/leaflet/pdf/2025-05/17_Sharp%20Island.pdf#page=2' },
+      { id: 'highisland', s: 330, tall: 0.88, source: 'https://www.geopark.gov.hk/sites/default/files/web/inline-files/Geofolks-Origami-of-HKGP.pdf#page=5' },
+      { id: 'clearwater', s: 424, tall: 0, source: 'https://cd.epic.epd.gov.hk/EPICDI/beach/gradingreport/CW1/?lang=zh' },
+    ] },
   { id: 'taio', map: 'islands', zone: 'nt', c: '#a85a24', en: 'Tai O, Lantau', zh: '大嶼山大澳',
     marks: [
       { id: 'wingon', s: 46, tall: 0.12 },
@@ -152,31 +176,3 @@ export const DISTRICTS = [
 /** Every district in menu order: zone by zone. */
 export const ORDER = ZONES.flatMap((z) => DISTRICTS.filter((d) => d.zone === z));
 export const district = (id) => DISTRICTS.find((d) => d.id === id) || DISTRICTS[0];
-
-// Batch D. Keep these off the picker until their 3D scenes are connected.
-export const EAST = [
-  { id: 'north', zone: 'nt', c: '#8f4741', en: 'North', zh: '北區',
-    marks: [
-      { id: 'fanlingwai', s: 58, tall: 0.72, source: 'https://www.skywalker.autozine.org/Heritage/7North/01_Fanling/North01_05.html' },
-      { id: 'ssmarket', s: 150, tall: 0.58, source: 'https://theme.gov.hk/en/theme/wifi/images/coverage/FEHD-37-ShekWuHuiMarketCookedFoodCentre-2F.pdf#page=1' },
-      { id: 'ngtung', s: 240, tall: 0.32, source: 'https://www.dsd.gov.hk/TC/HTML/392.html' },
-      { id: 'lukkeng', s: 330, tall: 0.36, source: 'https://www.tourism.gov.hk/resources/tc_chi/paperreport_doc/consultancy/2003-05-27/chapter4.pdf#page=32' },
-      { id: 'chungying', s: 424, tall: 0.55, source: 'https://www.police.gov.hk/museum/qrpage/hk/inner/10/1.html' },
-    ] },
-  { id: 'taipo', zone: 'nt', c: '#267451', en: 'Tai Po', zh: '大埔',
-    marks: [
-      { id: 'lamtsuen', s: 58, tall: 1, source: 'https://www.gohk.gov.hk/tc/spots/spot_detail.php?spot=Lam+Tsuen+Wishing+Trees' },
-      { id: 'tpmarket', s: 150, tall: 0.62, v: { opened: '2004' }, source: 'https://fpf.ccidahk.gov.hk/tc/location/detail.php?id=1134' },
-      { id: 'tszshan', s: 240, tall: 1, v: { height: 76 }, source: 'https://www.tszshan.org/home/new/data/publication_doc/TSM_02%20ebook.pdf#page=44' },
-      { id: 'tppark', s: 330, tall: 0.94, source: 'https://www.lcsd.gov.hk/tc/wedding/tpwp.html' },
-      { id: 'tolo', s: 424, tall: 0.42, source: 'https://www.cedd.gov.hk/filemanager/tc/content_429/hkgeologyguidebook_c.pdf#page=11' },
-    ] },
-  { id: 'saikung', zone: 'nt', c: '#216979', en: 'Sai Kung', zh: '西貢',
-    marks: [
-      { id: 'skmarket', s: 58, tall: 0.52, source: 'https://www.fehd.gov.hk/tc_chi/events/new_tidy_market/bookletc%28text%29.pdf#page=6' },
-      { id: 'skprom', s: 150, tall: 0.38, source: 'https://www.discoverhongkong.com/eng/place-to-go/travel.guide-sai-kung-seafood-street.html' },
-      { id: 'sharp', s: 240, tall: 0.54, v: { length: 200 }, source: 'https://geopark.gov.hk/sites/default/files/web/type/leaflet/pdf/2025-05/17_Sharp%20Island.pdf#page=2' },
-      { id: 'highisland', s: 330, tall: 1, source: 'https://www.geopark.gov.hk/sites/default/files/web/inline-files/Geofolks-Origami-of-HKGP.pdf#page=5' },
-      { id: 'clearwater', s: 424, tall: 0.42, source: 'https://cd.epic.epd.gov.hk/EPICDI/beach/gradingreport/CW1/?lang=zh' },
-    ] },
-];
