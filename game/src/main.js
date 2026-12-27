@@ -24,6 +24,10 @@ import { buildShamShuiPo } from './districts/shamshuipo.js';
 import { buildKowloonCity } from './districts/kowlooncity.js';
 import { buildWongTaiSin } from './districts/wongtaisin.js';
 import { buildKwunTong } from './districts/kwuntong.js';
+import { buildTsuenWan } from './districts/tsuenwan.js';
+import { buildKwaiTsing } from './districts/kwaitsing.js';
+import { buildTuenMun } from './districts/tuenmun.js';
+import { buildYuenLong } from './districts/yuenlong.js';
 import { ICONS } from './icons.js';
 import { Sound, BGM, FX, playlist, videos, target, embed, onYouTube } from './sound.js';
 import { render as song, SCORES } from './music.js';
@@ -33,7 +37,7 @@ import { PARTS, TONE, PRESETS, PIECE, blank, clean, encode, decode, drift } from
 import { Post, TONES } from './atmos.js';
 import thumbs from 'thumbs';
 
-const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka, taio: buildTaiO, wanchai: buildWanChai, eastern: buildEastern, southern: buildSouthern, shamshuipo: buildShamShuiPo, kowlooncity: buildKowloonCity, wongtaisin: buildWongTaiSin, kwuntong: buildKwunTong };
+const BUILD = { central: buildCentral, ytm: buildYTM, shatin: buildShatin, paris: buildParis, tainan: buildTainan, osaka: buildOsaka, taio: buildTaiO, wanchai: buildWanChai, eastern: buildEastern, southern: buildSouthern, shamshuipo: buildShamShuiPo, kowlooncity: buildKowloonCity, wongtaisin: buildWongTaiSin, kwuntong: buildKwunTong, tsuenwan: buildTsuenWan, kwaitsing: buildKwaiTsing, tuenmun: buildTuenMun, yuenlong: buildYuenLong };
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], opt = new URLSearchParams(location.hash.slice(1)); // 例：#quality=3；語言用 ?lang=ja
 
 /* ---------- state and preferences. Everything stays in this browser's localStorage; nothing is sent anywhere. ---------- */

@@ -9,6 +9,7 @@ export const LOG = [
   { id: 'taio', date: '2026-12-23', pr: 3, added: ['taio'], model: OPUS56, notes: 3 },
   { id: 'island', date: '2026-12-26', pr: 5, added: ['wanchai', 'eastern', 'southern'], model: OPUS56, notes: 3 },
   { id: 'kowloon', date: '2026-12-26', pr: 7, added: ['shamshuipo', 'kowlooncity', 'wongtaisin', 'kwuntong'], model: OPUS56, notes: 3 },
+  { id: 'ntwest', date: '2026-12-27', pr: 9, added: ['tsuenwan', 'kwaitsing', 'tuenmun', 'yuenlong'], model: OPUS56, notes: 3 },
 ];
 /** Who made a scene as it looks today: the last version that added or remade it. */
 export const madeBy = (id) => LOG.findLast((v) => [...(v.added || []), ...(v.redone || [])].includes(id))?.model;
