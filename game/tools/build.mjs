@@ -16,6 +16,11 @@ const locales = { name: 'locales', setup(b) { // 語言檔：locales/*.json 全�
 export async function bundle(out = root + "index.html", minify = true) {
   const r = await build({ entryPoints: [root + 'game/src/main.js'], bundle: true, minify, write: false, format: 'iife', target: 'es2021', charset: 'utf8', legalComments: 'none', plugins: [thumbs, locales] });
   const js = r.outputFiles[0].text.replace(/<\/(script)/gi, '<\\/$1'), css = (await build({ entryPoints: [root + 'game/src/page.css'], minify: true, write: false, charset: 'utf8' })).outputFiles[0].text.trim();
-  const html = readFileSync(root + 'game/src/page.html', 'utf8').replace('/*__CSS__*/', () => css).replace('/*__BUNDLE__*/', () => '/* 內含 three.js r187，MIT License，https://threejs.org */\n' + js); writeFileSync(out, html); return Buffer.byteLength(html);
+  const html = readFileSync(root + 'game/src/page.html', 'utf8')
+    .replace('<!--__DISTRICTS__-->', () => readFileSync(root + 'game/src/districts.svg', 'utf8').trim())
+    .replace('/*__CSS__*/', () => css)
+    .replace('/*__BUNDLE__*/', () => '/* 內含 three.js r187，MIT License，https://threejs.org */\n' + js);
+  writeFileSync(out, html);
+  return Buffer.byteLength(html);
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) console.log(`index.html ${(await bundle() / 1048576).toFixed(2)} MB`);
