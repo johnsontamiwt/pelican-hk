@@ -314,26 +314,56 @@ $('#reset').addEventListener('click', () => { if (!armed) { arm(true); return; }
 
 /* ---------- controls ---------- */
 function setView(v, quiet) { S.view = v; if (!quiet) persist(); if (bird) bird.nextLook = Math.min(bird.nextLook, 0.5); $$('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === v)); }
-// Count one rendered animation frame, independent of the capped physics clock
-// and the quality controller (which deliberately skips long frames).
-const fpsButton = $('#fps'), fpsValue = $('#fps b');
-let fpsStart = null, fpsCount = 0;
+// Measure actual animation intervals, independent of the capped physics clock.
+const fpsButton = $('#fps'), fpsValue = $('#fps b'), lapButton = $('#lap'), laps = $('#laps');
+const results = new Map(); // Last complete lap per route, for this page only.
+let lastFrame, lastDist, windowMs, windowFrames, lap, pausedBeforeLaps;
+const rate = n => Number.isFinite(n) ? format(Math.round(n * 10) / 10) : '—';
+function paintLap() {
+  $('#avg').textContent = rate(lap.frames * 1000 / lap.ms);
+  $('#min').textContent = rate(lap.min);
+  $('#lapIcon').textContent = lap.done ? '✓' : '›';
+  $('#meter').style.setProperty('--lap', Math.min(100, 100 * lap.dist / LOOP) + '%');
+  lapButton.title = t('hud.laps');
+  lapButton.setAttribute('aria-label', [t('hud.laps'), t('hud.avg'), $('#avg').textContent, t('hud.min'), $('#min').textContent].join(' '));
+}
 function resetFps() {
-  fpsStart = null;
-  fpsCount = 0;
+  // Pause and tab changes break the interval, but keep the distance and samples.
+  lastFrame = null;
+  if (!lap || !S.fps || S.menu || lap.id !== S.district) {
+    lap = { id: S.district, dist: 0, frames: 0, ms: 0, min: Infinity, done: false };
+    windowMs = windowFrames = 0;
+  }
   fpsButton.title = t('hud.fps');
   fpsButton.setAttribute('aria-pressed', String(S.fps));
-  fpsValue.hidden = !S.fps;
+  lapButton.hidden = fpsValue.hidden = !S.fps;
   fpsValue.textContent = S.fps ? '—' : '';
+  if (S.fps) paintLap();
 }
 function sampleFps(now) {
-  if (fpsStart === null) { fpsStart = now; return; }
-  fpsCount++;
-  const elapsed = now - fpsStart;
-  if (elapsed < 1000) return;
-  fpsValue.textContent = format(Math.round(fpsCount * 10000 / elapsed) / 10);
-  fpsStart = now;
-  fpsCount = 0;
+  if (lastFrame === null) { lastFrame = now; lastDist = S.dist; return; }
+  const ms = now - lastFrame, distance = S.dist - lastDist;
+  lastFrame = now;
+  lastDist = S.dist;
+  if (ms <= 0) return;
+  windowMs += ms;
+  windowFrames++;
+  const full = windowMs >= 1000;
+  if (full) {
+    const current = windowFrames * 1000 / windowMs;
+    fpsValue.textContent = rate(current);
+    if (!lap.done) lap.min = Math.min(lap.min, current);
+    windowMs = windowFrames = 0;
+  }
+  if (lap.done) return;
+  lap.ms += ms;
+  lap.frames++;
+  lap.dist += distance;
+  if (lap.dist >= LOOP) {
+    lap.done = true;
+    results.set(lap.id, { avg: lap.frames * 1000 / lap.ms, min: lap.min });
+  }
+  if (full || lap.done) paintLap();
 }
 fpsButton.addEventListener('click', (e) => {
   S.fps = !S.fps;
@@ -341,14 +371,29 @@ fpsButton.addEventListener('click', (e) => {
   persist();
   if (e.detail) fpsButton.blur();
 });
+lapButton.addEventListener('click', () => {
+  pausedBeforeLaps = S.paused;
+  setPaused(true);
+  $('#lapNow').textContent = tn('district', lap.id) + ' · ' + Math.min(LOOP, Math.floor(lap.dist)) + ' / ' + LOOP + ' m' + (lap.done ? ' ✓' : '');
+  const table = $('#laps table'), rows = table.tBodies[0];
+  rows.replaceChildren();
+  table.hidden = !results.size;
+  for (const [id, result] of results) {
+    const row = rows.insertRow();
+    for (const value of [tn('district', id), rate(result.avg), rate(result.min)]) row.insertCell().textContent = value;
+  }
+  laps.showModal();
+});
+$('#laps button').addEventListener('click', () => laps.close());
+laps.addEventListener('close', () => setPaused(pausedBeforeLaps));
 document.addEventListener('visibilitychange', resetFps);
 function setPaused(p) { S.paused = p; resetFps(); document.body.classList.toggle('paused', p); $('#play').setAttribute('aria-label', t(p ? 'hud.resume' : 'hud.pause')); $('#play span').textContent = t(p ? 'hud.resume' : 'hud.pause'); }
 function syncSpeed() { $('#speed').value = S.kmh; $('#spd').textContent = format(Math.round(S.kmh)); }
 function setSpeed(k, quiet) { k = clamp(k, 6, 32); S.target = k / 3.6; if (!quiet) { S.kmh = Math.round(k); syncSpeed(); persist(); } }
 $$('[data-view]').forEach((b) => b.addEventListener('click', () => { setView(b.dataset.view); b.blur(); })); $('#play').addEventListener('click', (e) => { setPaused(!S.paused); e.currentTarget.blur(); }); $('#speed').addEventListener('input', (e) => setSpeed(+e.target.value));
 addEventListener('keydown', (e) => {
-  if (finale.open || e.metaKey || e.ctrlKey || e.altKey || S.menu || (e.target.matches?.('input:not([type=range]),select,textarea'))) return; if (!$('#pop').hidden && e.code !== 'Escape' && e.target.closest?.('#pop')) return; const c = e.code;
-  if (c === 'Space' && e.target === fpsButton) return;
+  if (finale.open || laps.open || e.metaKey || e.ctrlKey || e.altKey || S.menu || (e.target.matches?.('input:not([type=range]),select,textarea'))) return; if (!$('#pop').hidden && e.code !== 'Escape' && e.target.closest?.('#pop')) return; const c = e.code;
+  if (c === 'Space' && $('#meter').contains(e.target)) return;
   if (c === 'Space') { e.preventDefault(); if (!e.repeat) setPaused(!S.paused); } else if (c === 'KeyC' && !e.repeat) setView(order[(order.indexOf(S.view) + 1) % 3]); else if (/^Digit[123]$/.test(c)) setView(order[+c[5] - 1]);
   else if (c === 'ArrowUp' || c === 'ArrowDown') { e.preventDefault(); setSpeed(S.target * 3.6 + (c === 'ArrowUp' ? 2 : -2)); } else if (c === 'KeyH' && !e.repeat) document.body.classList.toggle('nohud'); else if (c === 'KeyM' && !e.repeat) setBgm(S.bgm === 'none' ? lastSong : 'none'); else if (c === 'Escape') $('#pop').hidden ? setMenu(true) : popSound(false);
 });

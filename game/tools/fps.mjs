@@ -44,15 +44,58 @@ try {
     window.requestAnimationFrame = raf;
     window.framesAt(Array.from({length: 61}, (_, i) => 1000 + i * 1000 / 60));
   });
+  const stats = () => page.locator('#lap b').allTextContents();
   await check(true, '60');
+  assert.deepEqual(await stats(), ['60', '60']);
   await page.evaluate(() => window.framesAt([4000]));
   await check(true, '0.5');
+  // 61 frame intervals in 3 seconds, not the mean of 60 and 0.5.
+  assert.deepEqual(await stats(), ['20.3', '0.5']);
   await page.evaluate(() => PELICAN.setPaused(true));
   await check(true, '—');
   await page.evaluate(() => { PELICAN.setPaused(false); window.framesAt([9000, 9500, 10000]); });
   await check(true, '2');
+  assert.deepEqual(await stats(), ['15.8', '0.5']);
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await check(true, '—');
+  // Cross 480 m in a partial time window. The lap locks while live FPS keeps moving.
+  await page.evaluate(() => {
+    window.framesAt([30000]);
+    PELICAN.S.dist += 480;
+    window.framesAt([30500, 31000]);
+  });
+  await check(true, '2');
+  assert.deepEqual(await stats(), ['14.2', '0.5']);
+  assert.equal(await page.locator('#lapIcon').textContent(), '✓');
+  await page.locator('#lap').tap();
+  assert.equal(await page.evaluate(() => PELICAN.S.paused), true);
+  assert.equal(await page.locator('#laps tbody tr').count(), 1);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !PELICAN.S.paused);
+  // Use deterministic frame intervals and advance distance separately from real time.
+  for (const [i, id] of ['north', 'taipo', 'saikung'].entries()) {
+    await page.evaluate(({ i, id }) => {
+      const g = PELICAN;
+      g.setMenu(true);
+      g.set({ district: id });
+      if (g.W.mirror) g.W.mirror.render = () => {};
+      g.setMenu(false);
+      const start = 40000 + i * 5000, n = 25 * (i + 1);
+      window.framesAt(Array.from({length:n + 1}, (_, j) => start + j * 1000 / n));
+      g.S.dist += 480;
+      window.framesAt(Array.from({length:n}, (_, j) => start + 1000 + (j + 1) * 1000 / n));
+    }, { i, id });
+    assert.deepEqual(await stats(), Array(2).fill(String(25 * (i + 1))));
+  }
+  await page.evaluate(() => PELICAN.setPaused(true));
+  await page.locator('#lap').press('Space');
+  assert.deepEqual(await page.locator('#laps tbody tr td:nth-child(2)').allTextContents(), ['14.2', '25', '50', '75']);
+  await page.locator('#laps button').click();
+  await page.waitForFunction(() => !document.querySelector('#laps').open);
+  assert.equal(await page.evaluate(() => PELICAN.S.paused), true);
+  await fps.tap();
+  await fps.tap();
+  assert.deepEqual(await stats(), ['—', '—']);
   await page.evaluate(() => PELICAN.setMenu(true));
   assert.equal(await fps.isVisible(), false);
   await page.evaluate(() => PELICAN.setMenu(false));
@@ -71,7 +114,7 @@ try {
   await check(false, '');
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('pelican-hk')).fps), false);
   assert.deepEqual(errors, []);
-  console.log('FPS timing, long frames, pause, visibility, menu, storage, touch and keyboard OK');
+  console.log('Lap averages, minimum, three districts, comparison, FPS timing, long frames, pause, visibility, menu, storage, touch and keyboard OK');
 } finally {
   await browser.close();
 }

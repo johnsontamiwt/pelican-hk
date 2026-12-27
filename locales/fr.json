@@ -69,6 +69,11 @@
   },
   "hud": {
     "fps": "Afficher les images par seconde (FPS)",
+    "avg": "MOY",
+    "min": "MIN",
+    "laps": "Comparatif FPS par tour",
+    "lastLap": "Dernier tour complet",
+    "lapNote": "La moyenne et le minimum se figent après 480 m. Le minimum est le relevé le plus bas sur une seconde. Désactivez puis réactivez les FPS pour recommencer. Recharger la page efface les résultats.",
     "change": "Changer",
     "stamps": "Tampons",
     "collected": "obtenu",

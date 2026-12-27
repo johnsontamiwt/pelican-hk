@@ -42,7 +42,14 @@
 <div class="hud tl">
   <div class="plate"><span id="pen"></span><strong id="pzh"></strong></div>
   <p class="next" id="next"></p>
-  <button id="fps" type="button" data-a="hud.fps" aria-pressed="false" dir="ltr"><span>FPS</span><b hidden></b></button>
+  <div id="meter" dir="ltr">
+    <button id="fps" type="button" data-a="hud.fps" aria-pressed="false"><span>FPS</span><b hidden></b></button>
+    <button id="lap" type="button" aria-haspopup="dialog" hidden>
+      <span><small data-t="hud.avg"></small><b id="avg"></b></span>
+      <span><small data-t="hud.min"></small><b id="min"></b></span>
+      <span id="lapIcon" aria-hidden="true">›</span>
+    </button>
+  </div>
 </div>
 <aside id="card" aria-live="polite"><i class="stamp" aria-hidden="true"><span></span><span></span></i><h2></h2><p></p><a target="_blank" rel="noopener noreferrer" hidden data-t="finish.source"></a></aside>
 <div class="hud tr">
@@ -57,6 +64,12 @@
   <button id="play"><svg viewBox="0 0 24 24"><path class="pa" d="M8 5v14M16 5v14"/><path class="pl" d="M8 5.5v13l10.5-6.5z"/></svg><span></span></button>
 </nav>
 <section id="player" hidden aria-label="YouTube"><div id="frame"></div><p><a id="ytopen" target="_blank" rel="noopener noreferrer" data-t="sound.ytOpen"></a><button class="link" id="ytx" data-t="sound.ytStop"></button></p></section>
+<dialog id="laps" aria-labelledby="lapTitle">
+  <header><h2 id="lapTitle" data-t="hud.laps"></h2><button data-a="hud.close" autofocus>×</button></header>
+  <p id="lapNow"></p>
+  <table><thead><tr><th scope="col" data-t="hud.lastLap"></th><th scope="col" data-t="hud.avg"></th><th scope="col" data-t="hud.min"></th></tr></thead><tbody></tbody></table>
+  <p data-t="hud.lapNote"></p>
+</dialog>
 <dialog id="finale" aria-labelledby="home-title" aria-describedby="home-story">
   <div class="postcard">
     <svg viewBox="0 0 480 182" aria-hidden="true" class="inlet" preserveAspectRatio="xMidYMid slice">

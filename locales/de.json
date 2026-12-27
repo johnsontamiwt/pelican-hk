@@ -69,6 +69,11 @@
   },
   "hud": {
     "fps": "Bilder pro Sekunde anzeigen (FPS)",
+    "avg": "Ø",
+    "min": "MIN",
+    "laps": "FPS pro Runde",
+    "lastLap": "Letzte volle Runde",
+    "lapNote": "Nach 480 m stehen Durchschnitt und Minimum fest. Das Minimum ist der niedrigste Sekundenwert. Zum Neustart FPS aus- und einschalten. Beim Neuladen werden die Ergebnisse gelöscht.",
     "change": "Ändern",
     "stamps": "Stempel",
     "collected": "gesammelt",

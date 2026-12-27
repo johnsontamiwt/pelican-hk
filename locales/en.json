@@ -68,6 +68,11 @@
   },
   "hud": {
     "fps": "Show frames per second (FPS)",
+    "avg": "AVG",
+    "min": "MIN",
+    "laps": "Lap FPS comparison",
+    "lastLap": "Last full lap",
+    "lapNote": "Average and minimum FPS lock after 480 m. The minimum is the lowest one-second reading. Toggle FPS off and on to retest. Reloading clears results.",
     "change": "Change",
     "stamps": "Stamps",
     "collected": "collected",

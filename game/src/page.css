@@ -177,15 +177,34 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 @media (max-width:860px) and (orientation:portrait){#pd legend{min-height:28px;margin-bottom:4px;display:flex;align-items:center}}@media (max-width:559px) and (max-height:880px){#pd{--ih:36px}}
 
 /* Keep the small frame counter clear of the camera controls and the stamp book. */
-#fps{position:fixed;left:var(--l);bottom:var(--b);display:flex;align-items:center;justify-content:center;gap:6px;min-width:56px;height:32px;padding:0 10px;border-radius:16px;background:#16222bd9;color:white;font:600 12px/1 var(--en);box-shadow:0 1px 5px #0e1a2226;touch-action:manipulation}
-#fps:before{content:"";width:6px;height:6px;border:1px solid #fffc;border-radius:50%}
-#fps[aria-pressed=true]:before{background:#83edbb;border-color:#83edbb}
-#fps b{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
-#fps:hover{background:var(--ink)}
+#meter{position:fixed;left:var(--l);bottom:var(--b);display:flex;width:max-content;background:#16222bef;color:white;border-radius:16px;font:600 12px/1 var(--en);box-shadow:0 1px 5px #0e1a2226;font-variant-numeric:tabular-nums}
+#meter button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:56px;height:32px;border-radius:16px}
+#meter button:hover{background:#ffffff18}
+#fps span:before{content:"";display:inline-block;width:6px;height:6px;margin-right:4px;border:1px solid #fffc;border-radius:50%}
+#fps[aria-pressed=true] span:before{background:#83edbb;border-color:#83edbb}
+#meter b{font-size:13px}
+#meter #fps[aria-pressed=true],#lap>span:not(#lapIcon){display:grid;gap:3px;text-align:center;justify-items:center;font:600 10px/1 var(--ui);min-width:40px}
+#meter #fps[aria-pressed=true]{height:44px;min-width:51px;align-content:center}
+#meter #lap{border-radius:0 15px 15px 0;height:44px;padding-right:9px;gap:3px}
+#lap small{font:inherit;color:#ffdf9c}
+#lapIcon{color:#83edbb;font-size:17px}
+#meter:has(#fps[aria-pressed=true]):after{content:"";position:absolute;bottom:1px;left:12px;right:12px;height:2px;border-radius:2px;background:linear-gradient(to right,#83edbb var(--lap),#ffffff2e var(--lap));pointer-events:none}
+#laps{margin:auto;width:min(360px,92vw);max-height:88vh;background:var(--paper);border:0;color:var(--ink);border-radius:18px;padding:14px 20px 20px;box-shadow:0 16px 54px #061e2859;overscroll-behavior:contain}
+#laps::backdrop{background:#102934ad}
+#laps header{display:flex;align-items:center;justify-content:space-between}
+#laps h2{font-size:19px}#laps button{font-size:26px;width:44px;height:44px;background:var(--paper2);border-radius:50%;flex:none}
+#laps p{font-size:14px;line-height:1.55;margin-top:12px}
+#laps #lapNow{color:var(--green);font-weight:bold}
+#laps table{border-collapse:collapse;width:100%;margin-top:12px;font-variant-numeric:tabular-nums}
+#laps :is(th,td){padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+#laps :is(th,td):first-child{text-align:left}
+#laps th{font-size:13px;background:var(--paper2)}
 @media(pointer:coarse){#fps{height:40px;border-radius:20px}}
-@media(max-width:959px){#fps{left:50%;transform:translateX(-50%);top:var(--t);bottom:auto}}
-@media(max-width:620px) and (min-height:521px),(max-width:559px){#fps{position:static;transform:none;margin-top:6px}}
-@media(max-height:520px) and (min-width:560px) and (max-width:959px){.yt #fps{top:auto;bottom:calc(var(--b) + 53px);left:var(--l);transform:none}}
+@media(max-width:959px){#meter{left:50%;transform:translateX(-50%);top:var(--t);bottom:auto}}
+@media(max-width:620px) and (min-height:521px),(max-width:559px){#meter{position:relative;left:auto;top:auto;transform:none;margin-top:6px}}
+@media(max-width:400px){#meter:has(#fps[aria-pressed=true]){margin-top:24px}}
+@media(min-width:560px) and (max-width:659px){#meter{left:calc(50% - 36px)}}
+@media(max-height:520px) and (min-width:560px) and (max-width:959px){.yt #meter{top:auto;bottom:calc(var(--b) + 53px);left:var(--l);transform:none}}
 
 /* The award sits on the edge of the stamp book. */
 .passport{position:relative}
