@@ -2,7 +2,7 @@
 
 原創 IP：塘鵝阿塘同家人朋友喺香港 18 區踩單車，每區一條主題街道、一個故事。
 
-**狀態：第一期已公開。巴黎、台南、大阪係特別篇。大阪篇同「關於」頁 2026-12-15 經 Giselle 驗收、Johnson 批准。第七區大嶼山大澳（特別篇）2026-12-23 經 Giselle 驗收、Johnson 批准，已公開。「香港十八區」A 批（灣仔、東區、南區）2026-12-26 經 Giselle 驗收、Johnson 批准，已公開。「地圖揀區」2026-12-27 經 Johnson 批准合併，已公開。B 批（深水埗、九龍城、黃大仙、觀塘）2026-12-27 經 Giselle 驗收、Johnson 批准，已公開。C 批（荃灣、葵青、屯門、元朗）2026-12-27 經 Johnson 批准合併，已公開。重畫地圖（[PR #10](https://github.com/johnsontamiwt/pelican-hk/pull/10)）同 D 批（北區、大埔、西貢、十八區結局，[PR #11](https://github.com/johnsontamiwt/pelican-hk/pull/11)）2026-12-27 由 Claude Code 審過程式同打包，Johnson 已批准，等 Giselle 核實之後上線。**
+**狀態：第一期已公開。巴黎、台南、大阪係特別篇。大阪篇同「關於」頁 2026-12-15 經 Giselle 驗收、Johnson 批准。第七區大嶼山大澳（特別篇）2026-12-23 經 Giselle 驗收、Johnson 批准，已公開。「香港十八區」A 批（灣仔、東區、南區）2026-12-26 經 Giselle 驗收、Johnson 批准，已公開。「地圖揀區」2026-12-27 經 Johnson 批准合併，已公開。B 批（深水埗、九龍城、黃大仙、觀塘）2026-12-27 經 Giselle 驗收、Johnson 批准，已公開。C 批（荃灣、葵青、屯門、元朗）2026-12-27 經 Johnson 批准合併，已公開。重畫地圖（[PR #10](https://github.com/johnsontamiwt/pelican-hk/pull/10)）同 D 批（北區、大埔、西貢、十八區結局，[PR #11](https://github.com/johnsontamiwt/pelican-hk/pull/11)）2026-12-27 由 Claude Code 審過程式，經 Giselle 核實、Johnson 批准，已公開。**
 
 網上版：<https://johnsontamiwt.github.io/pelican-hk/>（push `main` 會自動更新）。公司 hosting（<https://pelicanride.hk>）喺 `index.html` 有改動時由 [upload.yml](.github/workflows/upload.yml) 自動上載，密碼放喺 GitHub Secrets。
 
@@ -64,7 +64,7 @@
 - **音效**：風聲跟車速、踏板聲跟 cadence、鏈聲跟踩踏發力、街聲，四個掣各自開關，預設全關。
 - **調色**：六套現成色、場景朝早／黃昏／夜晚、四隻自訂顏色。`HK1-…` 代碼可以複製俾朋友貼返。改到離角色標誌色太遠會提示。
 - **記住設定**：語言、區、角色、車、調色、音樂、歌單連結、音效、鏡頭、車速同打卡，只存喺你部機嘅 localStorage。「重設偏好」會清返晒設定，但留返徽章。
-- **更新日誌**：由第一期開始逐版寫低日期、新增地區、生成模型同主要變化，六語。每個場景右下角有細字署名，標明邊個模型生成。兩樣都由 `game/src/history.js` 一份資料出，日期照 REVIEW.md，模型照 Johnson 2026-12-23 親口確認：George 同油尖旺係 OpenAI GPT-6.3 Astra，大澳、十八區 A 批（灣仔、東區、南區）、B 批（深水埗、九龍城、黃大仙、觀塘）同 C 批（荃灣、葵青、屯門、元朗）係 Claude Opus 5.6，其餘係 Claude Opus 5.5。加新一版：喺 `LOG` 尾加一項，再喺六個語言檔加 `log.v.<id>`。
+- **更新日誌**：由第一期開始逐版寫低日期、新增地區、生成模型同主要變化，六語。每個場景右下角有細字署名，標明邊個模型生成。兩樣都由 `game/src/history.js` 一份資料出，日期照 REVIEW.md，模型照 Johnson 2026-12-23 親口確認：George 同油尖旺係 OpenAI GPT-6.3 Astra，大澳、十八區 A 批（灣仔、東區、南區）、B 批（深水埗、九龍城、黃大仙、觀塘）同 C 批（荃灣、葵青、屯門、元朗）係 Claude Opus 5.6，其餘係 Claude Opus 5.5。之後加嘅 D 批（北區、大埔、西貢）照 PR #11 記錄係 GPT-6.3 Astra。加新一版：喺 `LOG` 尾加一項，再喺六個語言檔加 `log.v.<id>`。
 
 截圖全部由當時嘅成品影出嚟，舊區冇逐版重影，所以右上角打卡總數可能仲係舊數：[districts](screenshots/districts)、[landmarks](screenshots/landmarks)、[bikes](screenshots/bikes)、[characters](screenshots/characters)、[ui](screenshots/ui)。[en](screenshots/en) 係英文介面宣傳圖，影相時收起咗標題同路牌嗰行細中文副題，遊戲入面仲有。
 
