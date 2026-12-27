@@ -231,6 +231,12 @@
         "n1": "Neu: Sham Shui Po, Kowloon City, Wong Tai Sin und Kwun Tong mit je fünf Stempeln und eigenem Licht: silberne Wolken, Abendrot, Regenbogen, Vollmond.",
         "n2": "Die Fahrt führt an Lion Rock, Choi Hung, dem Garten der Walled City und dem Tsui Ping River vorbei. Der Pier Sham Shui Po und Lower Ngau Tau Kok stehen nicht mehr, hier sind sie neu gezeichnet.",
         "n3": "Vier neue Musikstücke."
+      },
+      "ntwest": {
+        "name": "Achtzehn Bezirke (3): New Territories West",
+        "n1": "Neu: Tsuen Wan, Kwai Tsing, Tuen Mun und Yuen Long mit je fünf Stempeln und eigenem Licht: Winterblau, Hafen vor Tagesanbruch, Seenebel, Eigelb-Sonne.",
+        "n2": "Die Stadtbahn fährt durch Tuen Mun und Yuen Long. Über die Tsing-Ma- und die Ting-Kau-Brücke rollt Verkehr, und die Hafenkräne arbeiten die ganze Nacht.",
+        "n3": "Vier neue Musikstücke."
       }
     }
   },
@@ -307,6 +313,26 @@
       "name": "Kwun Tong",
       "mood": "Vollmond am Hafen",
       "story": "Mondlicht auf Fluss und Meer"
+    },
+    "tsuenwan": {
+      "name": "Tsuen Wan",
+      "mood": "Klarer Winterhimmel",
+      "story": "Wolkenband am Tai Mo Shan"
+    },
+    "kwaitsing": {
+      "name": "Kwai Tsing",
+      "mood": "Der Hafen vor Tagesanbruch",
+      "story": "Brücke und Kräne im Licht"
+    },
+    "tuenmun": {
+      "name": "Tuen Mun",
+      "mood": "Seenebel lichtet sich",
+      "story": "Zitronenlicht am Strand"
+    },
+    "yuenlong": {
+      "name": "Yuen Long",
+      "mood": "Eigelb-Sonnenuntergang",
+      "story": "Bis nach Lau Fau Shan"
     }
   },
   "rider": {
@@ -641,6 +667,86 @@
     "ktpier": {
       "name": "Pier Kwun Tong",
       "fact": "Wegen der Landgewinnung zog der Pier von Ngau Tau Kok hierher. Autofähren nach North Point gibt es noch, heute nur für Gefahrguttransporte."
+    },
+    "samtunguk": {
+      "name": "Sam Tung Uk",
+      "fact": "Ein ummauertes Hakka-Dorf, {built:year} vom Chan-Clan erbaut. Nach dem Auszug der Bewohner wurde es {opened:year} zum Museum."
+    },
+    "twmarket": {
+      "name": "Märkte von Tsuen Wan",
+      "fact": "Im Zentrum gibt es drei öffentliche Märkte. Hier sind sie zu einem vereint: unten Fisch und Gemüse, oben Fußgängerbrücken."
+    },
+    "taimoshan": {
+      "name": "Tai Mo Shan",
+      "fact": "Mit {height:meter} Hongkongs höchster Berg, mit rund 30 % mehr Regen. Im 17. Jh. wuchs hier Tee; alte Terrassen sind noch da."
+    },
+    "twprom": {
+      "name": "Ufer von Tsuen Wan",
+      "fact": "Ein Uferpark von etwa 4,5 Hektar am Rambler Channel. Morgens sieht man Tai-Chi, Läufer und Angler, gegenüber liegt Tsing Yi."
+    },
+    "tingkau": {
+      "name": "Ting-Kau-Brücke",
+      "fact": "Seit {opened:month} offen, {length:meter} lang, getragen von drei einbeinigen Türmen. {cable:meter} lange Seile halten den mittleren."
+    },
+    "kwaichungplaza": {
+      "name": "Kwai Chung Plaza",
+      "fact": "Seit {opened:year} neben der Station Kwai Fong, voll winziger Läden für Mode und Snacks. Früher standen hier Notunterkünfte."
+    },
+    "ginbay": {
+      "name": "Gin Drinkers Bay",
+      "fact": "Einst eine Bucht, dann eine Deponie, {closed:year} geschlossen. Nach der Sanierung öffnete hier {opened:month} der erste Teil des Kwai Chung Park."
+    },
+    "kwaiport": {
+      "name": "Containerhafen",
+      "fact": "{terminals:number} Terminals, {berths:number} Liegeplätze und {cranes:number} Kaikräne. Tag und Nacht wird verladen, das Licht geht nie aus."
+    },
+    "tsingyiprom": {
+      "name": "Promenade Tsing Yi",
+      "fact": "Von {from:year} bis {to:year} in Etappen gebaut. Unter der Pergola weht die Seebrise, drüben leuchtet Tsuen Wan."
+    },
+    "tsingma": {
+      "name": "Tsing-Ma-Brücke",
+      "fact": "Seit {opened:month} offen. Hauptspannweite {span:meter}, Türme {tower:meter} hoch. Oben fahren Autos, im Inneren auch Züge."
+    },
+    "lightrail": {
+      "name": "Stadtbahn Tuen Mun",
+      "fact": "Seit {opened:year} verbindet sie Tuen Mun, Yuen Long und Tin Shui Wai, heute mit {stops:number} Haltestellen. In Kurven klingelt sie."
+    },
+    "tmriver": {
+      "name": "Tuen Mun River",
+      "fact": "Bäche aus Lam Tei und Umgebung fließen hier zusammen und durch die Neustadt zur Bucht. Die Hochhäuser kamen ab den 1970ern."
+    },
+    "tsingshan": {
+      "name": "Kloster Tsing Shan",
+      "fact": "Am Fuß des Castle Peak. Der Mönch Pui To soll im 5. Jahrhundert hier gewesen sein. Das Tor stammt von {arch:year}."
+    },
+    "tmpier": {
+      "name": "Fähranleger Tuen Mun",
+      "fact": "Fähren fahren nach Tung Chung, Sha Lo Wan und Tai O. Daneben endet die Stadtbahn an {platforms:number} Bahnsteigen."
+    },
+    "goldcoast": {
+      "name": "Gold Coast",
+      "fact": "Golden Beach ist künstlich: rund {length:meter} herangebrachter Sand, seit {opened:year} geöffnet. Gleich daneben liegen Jachten."
+    },
+    "ylmainroad": {
+      "name": "Hauptstraße Yuen Long",
+      "fact": "Die Castle Peak Road in Yuen Long. Seit {opened:month} fährt die Stadtbahn in der Mitte, vorbei an Bäckereien und Goldläden."
+    },
+    "ylmarket": {
+      "name": "Markt von Yuen Long",
+      "fact": "Der alte Marktort entstand {old:year}, der neue an der Hauptstraße {new:year}. Aus Markttagen wurden die Stände von heute."
+    },
+    "pingshan": {
+      "name": "Ping Shan Heritage Trail",
+      "fact": "Seit {opened:month}, rund {length:meter} lang. Tsui Sing Lau ist über 600 Jahre alt und Hongkongs einzige erhaltene alte Pagode."
+    },
+    "namsangwai": {
+      "name": "Nam Sang Wai",
+      "fact": "Feuchtgebiet zwischen Shan Pui und Kam Tin River mit Schilf, Teichen und Sampanfähre. Im Winter kommen Schwarzstirnlöffler."
+    },
+    "laufaushan": {
+      "name": "Lau Fau Shan",
+      "fact": "An der Deep Bay züchtet man seit Jahrhunderten Austern, seit den 1980ern auf Flößen. Abends färben sie sich golden."
     }
   }
 }

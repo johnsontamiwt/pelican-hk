@@ -231,6 +231,12 @@
         "n1": "Nouveaux : Sham Shui Po, Kowloon City, Wong Tai Sin et Kwun Tong, cinq tampons chacun et une lumière propre : ciel d’argent, couchant pourpre, arc-en-ciel, pleine lune.",
         "n2": "On longe Lion Rock, Choi Hung, le jardin de la citadelle et la Tsui Ping. L’embarcadère de Sham Shui Po et la cité de Lower Ngau Tau Kok ont disparu : ils sont redessinés ici.",
         "n3": "Quatre nouvelles musiques."
+      },
+      "ntwest": {
+        "name": "Les dix-huit districts (3) : ouest des Nouveaux Territoires",
+        "n1": "Nouveaux : Tsuen Wan, Kwai Tsing, Tuen Mun et Yuen Long, cinq tampons chacun et une lumière propre : bleu d’hiver, port avant l’aube, brume, soleil jaune d’œuf.",
+        "n2": "Le tramway circule dans les rues de Tuen Mun et de Yuen Long. Les ponts Tsing Ma et Ting Kau ont leur trafic, et les grues du port travaillent toute la nuit.",
+        "n3": "Quatre nouvelles musiques."
       }
     }
   },
@@ -307,6 +313,26 @@
       "name": "Kwun Tong",
       "mood": "Pleine lune sur le port",
       "story": "Clair de lune sur l’eau"
+    },
+    "tsuenwan": {
+      "name": "Tsuen Wan",
+      "mood": "Ciel clair d’hiver",
+      "story": "Un nuage autour du Tai Mo Shan"
+    },
+    "kwaitsing": {
+      "name": "Kwai Tsing",
+      "mood": "Le port avant l’aube",
+      "story": "Le pont et les grues illuminés"
+    },
+    "tuenmun": {
+      "name": "Tuen Mun",
+      "mood": "La brume se lève",
+      "story": "Lumière citron sur la plage"
+    },
+    "yuenlong": {
+      "name": "Yuen Long",
+      "mood": "Soleil jaune d’œuf",
+      "story": "Jusqu’à Lau Fau Shan"
     }
   },
   "rider": {
@@ -641,6 +667,86 @@
     "ktpier": {
       "name": "Embarcadère de Kwun Tong",
       "fact": "Les remblais l’ont déplacé depuis Ngau Tau Kok. Des bacs partent encore pour North Point, réservés aux véhicules de matières dangereuses."
+    },
+    "samtunguk": {
+      "name": "Sam Tung Uk",
+      "fact": "Village hakka fortifié bâti par le clan Chan en {built:year}. Après le départ des habitants, il est devenu un musée en {opened:year}."
+    },
+    "twmarket": {
+      "name": "Marchés de Tsuen Wan",
+      "fact": "Le centre compte trois marchés publics. Ici, ils n’en font qu’un : poissons et légumes en bas, passerelles tout autour."
+    },
+    "taimoshan": {
+      "name": "Tai Mo Shan",
+      "fact": "{height:meter} : le plus haut sommet de Hong Kong, 30 % plus arrosé. On y cultivait le thé au XVIIe siècle ; des terrasses subsistent."
+    },
+    "twprom": {
+      "name": "Front de mer de Tsuen Wan",
+      "fact": "Un parc d’environ 4,5 hectares au bord du Rambler Channel. Le matin : tai-chi, joggeurs et pêcheurs, face à Tsing Yi."
+    },
+    "tingkau": {
+      "name": "Pont Ting Kau",
+      "fact": "Ouvert en {opened:month}, long de {length:meter}, porté par trois pylônes à fût unique. Des câbles de {cable:meter} stabilisent celui du milieu."
+    },
+    "kwaichungplaza": {
+      "name": "Kwai Chung Plaza",
+      "fact": "Ouvert en {opened:year} près de la station Kwai Fong, rempli de minuscules boutiques. Des logements provisoires occupaient le site."
+    },
+    "ginbay": {
+      "name": "Gin Drinkers Bay",
+      "fact": "Une baie, puis une décharge fermée en {closed:year}. Après restauration, la première phase du Kwai Chung Park a ouvert en {opened:month}."
+    },
+    "kwaiport": {
+      "name": "Port à conteneurs",
+      "fact": "{terminals:number} terminaux, {berths:number} postes à quai et {cranes:number} portiques. On charge jour et nuit, les lumières ne s’éteignent jamais."
+    },
+    "tsingyiprom": {
+      "name": "Promenade de Tsing Yi",
+      "fact": "Aménagée par étapes de {from:year} à {to:year}. Sous la pergola, la brise de mer ; en face, les lumières de Tsuen Wan."
+    },
+    "tsingma": {
+      "name": "Pont Tsing Ma",
+      "fact": "Ouvert en {opened:month}. Portée principale : {span:meter} ; pylônes : {tower:meter}. Voitures en haut, trains à l’intérieur du tablier."
+    },
+    "lightrail": {
+      "name": "Tramway de Tuen Mun",
+      "fact": "Depuis {opened:year}, il relie Tuen Mun, Yuen Long et Tin Shui Wai, avec {stops:number} arrêts aujourd’hui. Il tinte dans les virages."
+    },
+    "tmriver": {
+      "name": "Rivière de Tuen Mun",
+      "fact": "Les ruisseaux de Lam Tei et des environs s’y rejoignent et traversent la ville nouvelle jusqu’à la baie. Les tours datent d’après 1970."
+    },
+    "tsingshan": {
+      "name": "Monastère Tsing Shan",
+      "fact": "Au pied du Castle Peak, où le moine Pui To serait venu au Ve siècle. Le portique date de {arch:year}."
+    },
+    "tmpier": {
+      "name": "Embarcadère de Tuen Mun",
+      "fact": "Des ferries partent pour Tung Chung, Sha Lo Wan et Tai O. À côté, le terminus sud du tramway compte {platforms:number} quais."
+    },
+    "goldcoast": {
+      "name": "Gold Coast",
+      "fact": "Golden Beach est artificielle : environ {length:meter} de sable apporté ici, ouverte en {opened:year}. Des yachts mouillent à côté."
+    },
+    "ylmainroad": {
+      "name": "Grand-rue de Yuen Long",
+      "fact": "C’est la Castle Peak Road. Depuis {opened:month}, le tramway passe au milieu, entre vieilles boutiques, pâtisseries et bijouteries."
+    },
+    "ylmarket": {
+      "name": "Marché de Yuen Long",
+      "fact": "Le vieux bourg marchand date de {old:year}, le nouveau, près de la grand-rue, de {new:year}. Les étals d’aujourd’hui en sont nés."
+    },
+    "pingshan": {
+      "name": "Sentier de Ping Shan",
+      "fact": "Ouvert en {opened:month}, environ {length:meter}. Tsui Sing Lau, plus de 600 ans, est la seule pagode ancienne conservée à Hong Kong."
+    },
+    "namsangwai": {
+      "name": "Nam Sang Wai",
+      "fact": "Zone humide entre les rivières Shan Pui et Kam Tin : roseaux, étangs et bac en sampan. L’hiver, on y voit la petite spatule."
+    },
+    "laufaushan": {
+      "name": "Lau Fau Shan",
+      "fact": "On élève des huîtres sur la Deep Bay depuis des siècles, sur radeaux depuis les années 1980. Au couchant, tout devient doré."
     }
   }
 }
