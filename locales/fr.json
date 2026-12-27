@@ -225,6 +225,12 @@
         "n1": "Nouveaux : Wan Chai, Eastern et Southern, cinq tampons chacun et une lumière propre : heure bleue, aube brumeuse, midi d’été.",
         "n2": "Le choix du quartier devient une bande de cartes qui défile, classée par zone, avec de la place pour les vingt et un lieux à venir.",
         "n3": "Trois nouvelles musiques, des oiseaux de mer et la cloche du tram."
+      },
+      "kowloon": {
+        "name": "Les dix-huit districts (2) : Kowloon",
+        "n1": "Nouveaux : Sham Shui Po, Kowloon City, Wong Tai Sin et Kwun Tong, cinq tampons chacun et une lumière propre : ciel d’argent, couchant pourpre, arc-en-ciel, pleine lune.",
+        "n2": "On longe Lion Rock, Choi Hung, le jardin de la citadelle et la Tsui Ping. L’embarcadère de Sham Shui Po et la cité de Lower Ngau Tau Kok ont disparu : ils sont redessinés ici.",
+        "n3": "Quatre nouvelles musiques."
       }
     }
   },
@@ -281,6 +287,26 @@
       "name": "Tai O",
       "mood": "Pilotis au couchant",
       "story": "De la pâte de crevettes au couchant"
+    },
+    "shamshuipo": {
+      "name": "Sham Shui Po",
+      "mood": "Ciel gris, lampes d’étals",
+      "story": "À la recherche de la radio"
+    },
+    "kowlooncity": {
+      "name": "Kowloon City",
+      "mood": "Couchant pourpre",
+      "story": "Suivre l’avion jusqu’à la mer"
+    },
+    "wongtaisin": {
+      "name": "Wong Tai Sin",
+      "mood": "Arc-en-ciel après la pluie",
+      "story": "À la poursuite de l’arc-en-ciel"
+    },
+    "kwuntong": {
+      "name": "Kwun Tong",
+      "mood": "Pleine lune sur le port",
+      "story": "Clair de lune sur l’eau"
     }
   },
   "rider": {
@@ -535,6 +561,86 @@
     "salt": {
       "name": "Salines et mangrove",
       "fact": "Tai O produisait du sel. Bien des salines abandonnées sont devenues mangrove ; on y a replanté de {from:year} à {to:year}."
+    },
+    "apliu": {
+      "name": "Apliu Street",
+      "fact": "Son nom rappelle les canards qu’on y élevait. Depuis les années quatre-vingt, on y chine pièces électroniques, vieilles radios et objets d’occasion."
+    },
+    "gardenhill": {
+      "name": "Garden Hill",
+      "fact": "Haute d’environ {height:meter}, elle doit son nom au siège d’une boulangerie industrielle à ses pieds. On y monte pour la vue du soir sur Sham Shui Po."
+    },
+    "meiho": {
+      "name": "Mei Ho House",
+      "fact": "Bâtie en {built:year} en forme de H, après l’incendie de Shek Kip Mei, pour reloger les sinistrés. Auberge de jeunesse et musée depuis {museum:year}."
+    },
+    "cswfactory": {
+      "name": "Usines de Cheung Sha Wan",
+      "fact": "La première cité d’usines publique de Hong Kong, bâtie de {from:year} à {to:year} pour les petits ateliers. Certains blocs ont été démolis."
+    },
+    "sspier": {
+      "name": "Embarcadère de Sham Shui Po",
+      "fact": "Ouvert en {opened:year}, déplacé une fois, fermé en {closed:year}. La mer a été comblée : le site est aujourd’hui à terre, près de la gare de Nam Cheong."
+    },
+    "walledcity": {
+      "name": "Parc de la citadelle de Kowloon",
+      "fact": "La cité fut rasée en {cleared:year} et devint en {opened:year} un jardin de style Jiangnan. Le yamen est le seul bâtiment Qing conservé."
+    },
+    "kcmarket": {
+      "name": "Marché de Kowloon City",
+      "fact": "Le quartier est surnommé la petite Thaïlande. Dès les années soixante-dix, des boutiques thaïes ont ouvert près de l’ancien aéroport : herbes, épices et fruits."
+    },
+    "sungwongtoi": {
+      "name": "Jardin de Sung Wong Toi",
+      "fact": "Cette pierre vient d’un énorme rocher de la colline Sacrée, gardée dans le jardin une fois la colline arasée. On y lit trois caractères : Sung Wong Toi."
+    },
+    "tokwawan": {
+      "name": "Bord de mer de To Kwa Wan",
+      "fact": "Le parc Hoi Sham était une île avant les remblais. Devenu parc en {park:year}, il est connu pour son rocher en queue de poisson."
+    },
+    "kaitak": {
+      "name": "Terminal de croisière de Kai Tak",
+      "fact": "Il occupe le bout de l’ancienne piste. L’aéroport a fermé en {closed:year}, le terminal a ouvert en {opened:month}. Son toit est un jardin."
+    },
+    "wtstemple": {
+      "name": "Temple de Wong Tai Sin",
+      "fact": "Fondé ici en {built:year}. Les fidèles s’agenouillent et secouent un gobelet de baguettes pour tirer un présage. Ses pavillons évoquent les cinq éléments."
+    },
+    "diamondhill": {
+      "name": "Diamond Hill",
+      "fact": "Le village de Tai Hom a été démoli en {cleared:year}, puis remplacé par un centre commercial et des logements. Tout près, le jardin Nan Lian suit le style Tang."
+    },
+    "lionrock": {
+      "name": "Lion Rock",
+      "fact": "Haut de {height:meter}, son sommet évoque un lion couché. Créé en {park:year}, son parc naturel fut l’un des premiers de Hong Kong."
+    },
+    "tszwanshan": {
+      "name": "Tsz Wan Shan",
+      "fact": "Au début des années soixante-dix, c’était la plus grande cité de relogement de Hong Kong, plus de {blocks:number} blocs à flanc de colline. Elle a été reconstruite par étapes."
+    },
+    "choihung": {
+      "name": "Choi Hung Estate",
+      "fact": "Ses {blocks:number} immeubles ont reçu la médaille d’argent des architectes de Hong Kong en {award:year}. Les couleurs de l’arc-en-ciel datent des années quatre-vingt."
+    },
+    "ngautaukok": {
+      "name": "Lower Ngau Tau Kok Estate",
+      "fact": "Construite dans les années soixante, l’une des premières cités de relogement avec ascenseur. Démolie en {first:year}, puis à partir de {second:year}."
+    },
+    "ktfactory": {
+      "name": "Ateliers de Kwun Tong",
+      "fact": "En {decided:year}, on décida d’y bâtir la première ville satellite d’après-guerre. L’apogée des usines date des années soixante-dix ; beaucoup sont devenues des studios."
+    },
+    "tsuiping": {
+      "name": "Tsui Ping River",
+      "fact": "L’ancien canal de King Yip Street est redevenu une rivière en {opened:month}. Sur environ {length:meter} : îles flottantes, plantes et terrasses."
+    },
+    "ktprom": {
+      "name": "Promenade de Kwun Tong",
+      "fact": "On y chargeait autrefois des balles de vieux papiers. Ouverte en {first:year}, agrandie en {second:year}, elle a une tour lumineuse qui rappelle ces piles."
+    },
+    "ktpier": {
+      "name": "Embarcadère de Kwun Tong",
+      "fact": "Les remblais l’ont déplacé depuis Ngau Tau Kok. Des bacs partent encore pour North Point, réservés aux véhicules de matières dangereuses."
     }
   }
 }

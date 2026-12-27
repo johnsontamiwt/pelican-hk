@@ -224,6 +224,12 @@
         "n1": "New: Wan Chai, Eastern and Southern, with five stamps each and a light of their own: blue hour, misty sunrise, summer noon.",
         "n2": "The district menu is now a sideways strip sorted by area, with room for all twenty-one places to come.",
         "n3": "Three new tunes, plus seabirds and tram bells."
+      },
+      "kowloon": {
+        "name": "Eighteen Districts, part 2: Kowloon",
+        "n1": "New: Sham Shui Po, Kowloon City, Wong Tai Sin and Kwun Tong, with five stamps each and a light of their own: silver cloud, crimson sunset, a rainbow after rain, a full moon.",
+        "n2": "Ride past Lion Rock, Choi Hung, the Walled City garden and Tsui Ping River. Sham Shui Po pier and Lower Ngau Tau Kok Estate are gone in real life and drawn again here.",
+        "n3": "Four new tunes."
       }
     }
   },
@@ -280,6 +286,26 @@
       "name": "Tai O",
       "mood": "Stilt houses at dusk",
       "story": "From Shrimp Paste to Sunset"
+    },
+    "shamshuipo": {
+      "name": "Sham Shui Po",
+      "mood": "Silver sky, stall lights",
+      "story": "The Great Radio Hunt"
+    },
+    "kowlooncity": {
+      "name": "Kowloon City",
+      "mood": "Crimson sunset",
+      "story": "Following a Plane to the Sea"
+    },
+    "wongtaisin": {
+      "name": "Wong Tai Sin",
+      "mood": "Rainbow after the rain",
+      "story": "Chasing a Rainbow to Lion Rock"
+    },
+    "kwuntong": {
+      "name": "Kwun Tong",
+      "mood": "Full moon by the harbour",
+      "story": "Moonlight on River and Sea"
     }
   },
   "rider": {
@@ -534,6 +560,86 @@
     "salt": {
       "name": "Salt Pans and Mangroves",
       "fact": "Tai O once made salt. Many abandoned pans are now mangroves, and more were planted from {from:year} to {to:year}."
+    },
+    "apliu": {
+      "name": "Apliu Street",
+      "fact": "The name goes back to ducks once kept here. Since the eighties it has been the place to hunt for electronic parts, old radios and second-hand finds."
+    },
+    "gardenhill": {
+      "name": "Garden Hill",
+      "fact": "About {height:meter} high and named after a bakery company’s head office at its foot. People climb it for the evening view over Sham Shui Po."
+    },
+    "meiho": {
+      "name": "Mei Ho House",
+      "fact": "Built in {built:year} for families who lost their homes in the Shek Kip Mei fire, in the shape of an H. It reopened in {museum:year} as a youth hostel and museum."
+    },
+    "cswfactory": {
+      "name": "Cheung Sha Wan factories",
+      "fact": "Hong Kong’s first public factory estate, built in stages from {from:year} to {to:year} to give small workshops a proper home. Some blocks are gone."
+    },
+    "sspier": {
+      "name": "Sham Shui Po pier",
+      "fact": "The pier opened in {opened:year}, moved once, and closed in {closed:year}. The sea was filled in, so the site is now dry land near Nam Cheong station."
+    },
+    "walledcity": {
+      "name": "Kowloon Walled City Park",
+      "fact": "The crowded Walled City was cleared by {cleared:year}. In {opened:year} it became a Jiangnan-style garden. The old Qing yamen still stands."
+    },
+    "kcmarket": {
+      "name": "Kowloon City market",
+      "fact": "The area is known as Little Thailand. From the seventies on, Thai shops opened here near the old airport, with herbs, spices and fruit."
+    },
+    "sungwongtoi": {
+      "name": "Sung Wong Toi Garden",
+      "fact": "This stone is part of a huge boulder from Sacred Hill, saved when the hill was levelled. The three carved characters read Sung Wong Toi."
+    },
+    "tokwawan": {
+      "name": "To Kwa Wan waterfront",
+      "fact": "Hoi Sham Park was an island until reclamation joined it to the shore. It became a park in {park:year}. Look for the rock shaped like a fish’s tail."
+    },
+    "kaitak": {
+      "name": "Kai Tak Cruise Terminal",
+      "fact": "It stands at the tip of the old airport runway. Kai Tak airport closed in {closed:year} and the terminal opened in {opened:month}. There is a garden on the roof."
+    },
+    "wtstemple": {
+      "name": "Wong Tai Sin Temple",
+      "fact": "Founded here in {built:year}. Worshippers kneel and shake a cup of numbered sticks to ask for guidance. Its buildings stand for the five elements."
+    },
+    "diamondhill": {
+      "name": "Diamond Hill",
+      "fact": "Tai Hom Village stood here until its huts were cleared in {cleared:year}. A mall and homes took its place. Nan Lian Garden nearby follows the Tang style."
+    },
+    "lionrock": {
+      "name": "Lion Rock",
+      "fact": "At {height:meter}, its summit looks like a crouching lion. Lion Rock Country Park, set up in {park:year}, was one of Hong Kong’s first country parks."
+    },
+    "tszwanshan": {
+      "name": "Tsz Wan Shan",
+      "fact": "In the early seventies this was Hong Kong’s largest resettlement estate, with more than {blocks:number} blocks. It has since been rebuilt in stages."
+    },
+    "choihung": {
+      "name": "Choi Hung Estate",
+      "fact": "Its {blocks:number} blocks won the Hong Kong Institute of Architects’ silver medal in {award:year}. The rainbow colours came later, in the eighties."
+    },
+    "ngautaukok": {
+      "name": "Lower Ngau Tau Kok Estate",
+      "fact": "Built in the sixties, it was among the first resettlement estates with lifts. One part came down in {first:year}; work on the rest began in {second:year}."
+    },
+    "ktfactory": {
+      "name": "Kwun Tong workshops",
+      "fact": "In {decided:year} Kwun Tong was picked as the first post-war satellite town. Factories peaked in the seventies; many buildings now hold studios."
+    },
+    "tsuiping": {
+      "name": "Tsui Ping River",
+      "fact": "Once the King Yip Street storm drain, it reopened as a river in {opened:month}. About {length:meter} long, it now has floating islands, plants and decks."
+    },
+    "ktprom": {
+      "name": "Kwun Tong Promenade",
+      "fact": "Bales of waste paper were once loaded here. The promenade opened in {first:year} and grew in {second:year}. Its glowing tower recalls those stacked bales."
+    },
+    "ktpier": {
+      "name": "Kwun Tong pier",
+      "fact": "Reclamation moved the pier here from Ngau Tau Kok. Car ferries to North Point still run, but only for vehicles with dangerous goods."
     }
   }
 }

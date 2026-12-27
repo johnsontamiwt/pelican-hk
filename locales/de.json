@@ -225,6 +225,12 @@
         "n1": "Neu: Wan Chai, Eastern und Southern mit je fünf Stempeln und eigenem Licht: blaue Stunde, Morgendunst, Sommermittag.",
         "n2": "Die Bezirksauswahl ist jetzt ein seitlich laufendes Kartenband, nach Gebieten sortiert, mit Platz für alle einundzwanzig Orte.",
         "n3": "Drei neue Musikstücke, dazu Seevögel und Tramglocken."
+      },
+      "kowloon": {
+        "name": "Achtzehn Bezirke (2): Kowloon",
+        "n1": "Neu: Sham Shui Po, Kowloon City, Wong Tai Sin und Kwun Tong mit je fünf Stempeln und eigenem Licht: silberne Wolken, Abendrot, Regenbogen, Vollmond.",
+        "n2": "Die Fahrt führt an Lion Rock, Choi Hung, dem Garten der Walled City und dem Tsui Ping River vorbei. Der Pier Sham Shui Po und Lower Ngau Tau Kok stehen nicht mehr, hier sind sie neu gezeichnet.",
+        "n3": "Vier neue Musikstücke."
       }
     }
   },
@@ -281,6 +287,26 @@
       "name": "Tai O",
       "mood": "Pfahlbauten im Abendlicht",
       "story": "Von Garnelenpaste bis Abendrot"
+    },
+    "shamshuipo": {
+      "name": "Sham Shui Po",
+      "mood": "Grauer Himmel, Budenlicht",
+      "story": "Auf der Suche nach dem Radio"
+    },
+    "kowlooncity": {
+      "name": "Kowloon City",
+      "mood": "Purpurnes Abendrot",
+      "story": "Dem Flugzeug nach ans Meer"
+    },
+    "wongtaisin": {
+      "name": "Wong Tai Sin",
+      "mood": "Regenbogen nach dem Regen",
+      "story": "Dem Regenbogen hinterher"
+    },
+    "kwuntong": {
+      "name": "Kwun Tong",
+      "mood": "Vollmond am Hafen",
+      "story": "Mondlicht auf Fluss und Meer"
     }
   },
   "rider": {
@@ -535,6 +561,86 @@
     "salt": {
       "name": "Salzfelder und Mangroven",
       "fact": "Tai O gewann einst Salz. Viele alte Salzfelder sind heute Mangroven; von {from:year} bis {to:year} wurde neu gepflanzt."
+    },
+    "apliu": {
+      "name": "Apliu Street",
+      "fact": "Der Name erinnert an Enten, die hier gehalten wurden. Seit den Achtzigern sucht man hier Elektronikteile, alte Radios und Gebrauchtes."
+    },
+    "gardenhill": {
+      "name": "Garden Hill",
+      "fact": "Rund {height:meter} hoch und nach der Zentrale einer Großbäckerei am Fuß benannt. Beliebt für den Abendblick über Sham Shui Po."
+    },
+    "meiho": {
+      "name": "Mei Ho House",
+      "fact": "{built:year} nach dem Brand von Shek Kip Mei für Obdachlose gebaut, im Grundriss ein H. Seit {museum:year} Jugendherberge und Museum."
+    },
+    "cswfactory": {
+      "name": "Fabriken von Cheung Sha Wan",
+      "fact": "Hongkongs erste öffentliche Fabriksiedlung entstand von {from:year} bis {to:year} und gab kleinen Werkstätten Platz. Einige Blöcke sind abgerissen."
+    },
+    "sspier": {
+      "name": "Pier Sham Shui Po",
+      "fact": "Der Betonpier öffnete {opened:year}, zog einmal um und schloss {closed:year}. Das Meer ist hier aufgeschüttet, heute liegt der Ort an Land bei Nam Cheong."
+    },
+    "walledcity": {
+      "name": "Kowloon Walled City Park",
+      "fact": "Die dicht bebaute Stadt war {cleared:year} abgerissen, {opened:year} wurde sie ein Garten im Jiangnan-Stil. Vom Qing-Erbe blieb nur das Amtshaus."
+    },
+    "kcmarket": {
+      "name": "Markt von Kowloon City",
+      "fact": "Die Gegend heißt Klein-Thailand. Seit den Siebzigern öffneten beim alten Flughafen immer mehr thailändische Läden mit Kräutern, Gewürzen und Obst."
+    },
+    "sungwongtoi": {
+      "name": "Sung-Wong-Toi-Garten",
+      "fact": "Der Stein ist Teil eines großen Felsens vom Heiligen Hügel. Als der Hügel abgetragen war, kam er in den Garten. Die drei Zeichen lauten Sung Wong Toi."
+    },
+    "tokwawan": {
+      "name": "Ufer von To Kwa Wan",
+      "fact": "Der Hoi-Sham-Park war eine Insel, bis man das Meer aufschüttete. Seit {park:year} ist er ein Park. Sein Zeichen ist der Fels, der wie eine Fischflosse aussieht."
+    },
+    "kaitak": {
+      "name": "Kreuzfahrtterminal Kai Tak",
+      "fact": "Es steht am Ende der alten Landebahn. Der Flughafen schloss {closed:year}, das Terminal öffnete im {opened:month}. Auf dem Dach liegt ein Garten."
+    },
+    "wtstemple": {
+      "name": "Wong-Tai-Sin-Tempel",
+      "fact": "Hier {built:year} gegründet. Gläubige knien und schütteln einen Becher mit Orakelstäbchen. Die Gebäude stehen für die fünf Elemente."
+    },
+    "diamondhill": {
+      "name": "Diamond Hill",
+      "fact": "Hier stand das Hüttendorf Tai Hom, bis es {cleared:year} geräumt wurde. Dann kamen Einkaufszentrum und Wohnungen. Nahebei liegt der Nan-Lian-Garten im Tang-Stil."
+    },
+    "lionrock": {
+      "name": "Lion Rock",
+      "fact": "{height:meter} hoch, der Gipfel gleicht einem liegenden Löwen. Der Lion Rock Country Park von {park:year} gehört zu den ersten Hongkongs."
+    },
+    "tszwanshan": {
+      "name": "Tsz Wan Shan",
+      "fact": "Anfang der Siebziger die größte Umsiedlungssiedlung Hongkongs, mit über {blocks:number} Blöcken am Hang. Seither wurde sie schrittweise neu gebaut."
+    },
+    "choihung": {
+      "name": "Choi Hung Estate",
+      "fact": "Die {blocks:number} Häuser erhielten {award:year} die Silbermedaille des Hongkonger Architektenverbands. Die Regenbogenfarben kamen erst in den Achtzigern."
+    },
+    "ngautaukok": {
+      "name": "Lower Ngau Tau Kok Estate",
+      "fact": "In den Sechzigern gebaut, eine der ersten Umsiedlungssiedlungen mit Aufzug. Ein Teil fiel {first:year}, ab {second:year} folgte der Rest."
+    },
+    "ktfactory": {
+      "name": "Fabrikhäuser von Kwun Tong",
+      "fact": "{decided:year} beschloss die Regierung, hier die erste Satellitenstadt nach dem Krieg zu bauen. Ihre Blüte war in den Siebzigern, heute gibt es viele Ateliers."
+    },
+    "tsuiping": {
+      "name": "Tsui Ping River",
+      "fact": "Früher der Abflusskanal der King Yip Street, seit {opened:month} wieder ein Fluss: rund {length:meter} mit schwimmenden Inseln, Pflanzen und Terrassen."
+    },
+    "ktprom": {
+      "name": "Promenade Kwun Tong",
+      "fact": "Hier wurden einst Altpapierballen verladen. Die Promenade öffnete {first:year} und wuchs {second:year}. Ihr leuchtender Turm erinnert an gestapelte Ballen."
+    },
+    "ktpier": {
+      "name": "Pier Kwun Tong",
+      "fact": "Wegen der Landgewinnung zog der Pier von Ngau Tau Kok hierher. Autofähren nach North Point gibt es noch, heute nur für Gefahrguttransporte."
     }
   }
 }
