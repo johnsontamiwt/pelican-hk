@@ -2,7 +2,7 @@
 
 原創 IP：塘鵝阿塘同家人朋友喺香港 18 區踩單車，每區一條主題街道、一個故事。
 
-**狀態：第一期已公開。巴黎、台南、大阪係特別篇。大阪篇同「關於」頁 2026-12-15 經 Giselle 驗收、Johnson 批准。第七區大嶼山大澳（特別篇）2026-12-23 經 Giselle 驗收、Johnson 批准，已公開。「香港十八區」A 批（灣仔、東區、南區）2026-12-26 經 Giselle 驗收、Johnson 批准，已公開。「地圖揀區」2026-12-27 經 Johnson 批准合併，已公開。B 批（深水埗、九龍城、黃大仙、觀塘）2026-12-26 完成製作，等緊 Giselle 驗收，未批准公開。**
+**狀態：第一期已公開。巴黎、台南、大阪係特別篇。大阪篇同「關於」頁 2026-12-15 經 Giselle 驗收、Johnson 批准。第七區大嶼山大澳（特別篇）2026-12-23 經 Giselle 驗收、Johnson 批准，已公開。「香港十八區」A 批（灣仔、東區、南區）2026-12-26 經 Giselle 驗收、Johnson 批准，已公開。「地圖揀區」2026-12-27 經 Johnson 批准合併，已公開。B 批（深水埗、九龍城、黃大仙、觀塘）2026-12-27 經 Giselle 驗收、Johnson 批准，已公開。**
 
 網上版：<https://johnsontamiwt.github.io/pelican-hk/>（push `main` 會自動更新）。公司 hosting（<https://pelicanride.hk>）喺 `index.html` 有改動時由 [upload.yml](.github/workflows/upload.yml) 自動上載，密碼放喺 GitHub Secrets。
 
