@@ -14,8 +14,8 @@
 
 下載成個 repo，用瀏覽器打開根目錄嘅 `index.html` 就玩得，唔使裝嘢。除非你自己撳「播放」YouTube 歌單，否則唔會向外連線。
 
-1. 揀地區、角色、單車（18 區 × 5 角色 × 9 車，自由配搭），撳「出發！」。地區係一條橫向卡帶，上面「港島／九龍／新界離島／特別篇」一撳就跳去嗰組；手機可以掃，電腦可以撳箭嘴或者用方向鍵。亦可以撳「地圖揀區」開一張簡化香港地圖：有得玩嘅區係彩色，未完成嘅係灰色「即將推出」，特別篇另外排喺下面。電腦指住就見到區名、副題同打卡進度，撳落就揀；手機第一下睇資料，再撳紅掣先揀。揀完返去選單，撳「出發！」就開始。
-2. 一直向前踩，街道無限循環（一圈 480 米）。經過地標會自動打卡，彈出一句小知識，右上角徽章會着。十八區共 88 個，記錄存喺你自己部機。
+1. 揀地區、角色、單車（18 條路線 × 5 角色 × 9 車，自由配搭），撳「出發！」。地區係一條橫向卡帶，上面「港島／九龍／新界離島／特別篇」一撳就跳去嗰組；手機可以掃，電腦可以撳箭嘴或者用方向鍵。亦可以撳「地圖揀區」開一張簡化香港地圖：有得玩嘅區係彩色，未完成嘅係灰色「即將推出」，特別篇另外排喺下面。電腦指住就見到區名、副題同打卡進度，撳落就揀；手機第一下睇資料，再撳紅掣先揀。揀完返去選單，撳「出發！」就開始。
+2. 一直向前踩，街道無限循環（一圈 480 米）。經過地標會自動打卡，彈出一句小知識，右上角徽章會着。現有路線共 88 個（包括特別篇），記錄存喺你自己部機。
 3. 拖曳畫面可以轉視角。「揀過」返去開始畫面。
 4. 第一次打開會跟瀏覽器語言。開始畫面右上角嘅地球牌可以轉，揀過之後就記住。「調色」同「聲音」喺選單另外兩頁，「關於」掣有作者、項目目的、致敬同兩段獻詞，入面第二頁係「更新日誌」。遊玩途中撳喇叭都可以改聲音。
 
@@ -48,6 +48,7 @@
 - **葵青**（十八區 C 批・天未光）：葵涌廣場、醉酒灣、貨櫃碼頭、青衣海濱、青馬大橋。碼頭鈉燈映到成個天琥珀色，吊機通宵開工。
 - **屯門**（十八區 C 批・海霧初散）：輕鐵、屯門河、青山禪院、屯門碼頭、黃金海岸。檸檬黃嘅朝早光，海面仲有薄霧。
 - **元朗**（十八區 C 批・鹹蛋黃落日）：大馬路輕鐵、元朗街市、屏山文物徑、南生圍、流浮山。由老街踩到蠔田，太陽喺后海灣上面慢慢跌。
+
 - **單車**：Road Bike、Mountain Bike、Dahon 式、Brompton 式、Birdy 式、Alex Moulton 式、Strida 式、Pacific Reach 式、復古車。
 - **角色**：阿塘、小鷗、塘妹、塘叔、George，造型講解見 [characters/README.md](characters/README.md)。
 - **語言**：繁中、簡中、英、日、德、法，介面、知識卡、故事標題全部跟住轉。街上招牌保留當地原文，唔譯。
@@ -109,7 +110,7 @@ npm run thumbs   # 重新影選單縮圖，之後要再 build
 - 810 個地區×角色×單車配搭逐個載入，冇 JavaScript 錯誤，冇自動對外連線。
 - 六個語言檔條目齊全、括號一致；後備、`?lang=`、記住語言、`Intl` 格式、程式入面冇寫死文字。
 - 調色代碼來回、識別色提示、即時預覽、重新開頁後設定仲喺度、重設偏好、爛咗嘅記錄唔會整死個頁。
-- 十九首音樂（十八區各一首，另加「順風」）嘅音量、靜位同循環接口（睇數據，唔係用耳仔聽）；音效各自開關。
+- 十九首音樂（十八條路線各一首，另加「順風」）嘅音量、靜位同循環接口（睇數據，唔係用耳仔聽）；音效各自開關。
 - YouTube 播放器只會喺撳「播放」之後先載入。另外喺本機 http 伺服器真連線試過八種情況：公開清單、九條影片連結、YouTube 拒絕嵌入嘅清單、已經冇咗嘅影片等等。播到嘅會播，播唔到嘅會出中文說明或者自動跳去下一首。
 - 手機開住播放器：六種語言乘七個螢幕，選單同騎行聲音面板逐粒掣真撳、轉向、捲動。播放器入面用離線假頁代替，只證明排位，**唔代表真串流**。
 - 三十個轉語方向，轉語之後再撳一次「重設」唔會真係重設；逾時同正常兩撳確認都試。
@@ -203,6 +204,34 @@ npm run thumbs   # 重新影選單縮圖，之後要再 build
 - 輕鐵：[運輸及物流局](https://www.tlb.gov.hk/eng/publications/transport/publications/railwaynetworkMay2024.html)　屯門河：[Wikipedia](https://en.wikipedia.org/wiki/Tuen_Mun_River)　青山禪院：[Wikipedia](https://en.wikipedia.org/wiki/Tsing_Shan_Monastery)　屯門碼頭：[Wikipedia](https://en.wikipedia.org/wiki/Tuen_Mun_Ferry_Pier)　黃金泳灘：[Wikipedia](https://en.wikipedia.org/wiki/Golden_Beach_(Hong_Kong))
 - 元朗大馬路輕鐵：[Wikipedia](https://en.wikipedia.org/wiki/Tai_Tong_Road_stop)　元朗舊墟同新墟：[Wikipedia](https://en.wikipedia.org/wiki/Yuen_Long_Kau_Hui)　屏山文物徑：[Wikipedia](https://en.wikipedia.org/wiki/Ping_Shan_Heritage_Trail)　南生圍：[Wikipedia](https://en.wikipedia.org/wiki/Nam_Sang_Wai)　流浮山：[香港工業史](https://industrialhistoryhk.org/declining-oyster-trade-lau-fau-shan-hku-project-revive-700-year-old-industry)
 - 「關於」頁引文：[Simon Willison](https://simonwillison.net/2025/Jun/6/six-months-in-llms/)，逐字核對過原文
+
+### D 批收官預覽（草稿）
+
+北區、大埔、西貢嘅 15 個打卡、六語文字、音樂同結局可獨立驗收。三區 3D 場景未接入前，正式選單、地圖同打卡總數仍維持 C 批狀態。更新日誌文案暫存喺六語檔，待場景確認後先登記製作模型同顯示條目。
+
+執行 `npm run build` 後，用 `node game/tools/preview-east.mjs` 產生 `.scratch/Pelican-HK-Batch-D-QA.html`。預覽工具可以逐張讀卡、試聽三首歌同重溫結局，用獨立儲存空間。正式打包檔唔包括預覽工具。
+
+結局按香港十八區共 88 個印解鎖，大澳代表離島，巴黎、台南、大阪唔計。最後一張卡睇完先出明信片，右上角金邊「18」可以重溫。
+
+### D 批新界東知識卡來源
+
+六語卡共用以下連結，撳「來源」先會開外部網頁。卡文同遊戲可以離線睇。
+
+- 粉嶺圍 [古蹟天行樂](https://www.skywalker.autozine.org/Heritage/7North/01_Fanling/North01_05.html)
+- 上水石湖墟街市 [政府 Wi-Fi 場地圖](https://theme.gov.hk/en/theme/wifi/images/coverage/FEHD-37-ShekWuHuiMarketCookedFoodCentre-2F.pdf#page=1)
+- 梧桐河 [渠務署](https://www.dsd.gov.hk/TC/HTML/392.html)
+- 鹿頸 [旅遊事務署](https://www.tourism.gov.hk/resources/tc_chi/paperreport_doc/consultancy/2003-05-27/chapter4.pdf#page=32)
+- 沙頭角中英街 [警隊博物館](https://www.police.gov.hk/museum/qrpage/hk/inner/10/1.html)
+- 林村許願樹 [香港自遊樂在18區](https://www.gohk.gov.hk/tc/spots/spot_detail.php?spot=Lam+Tsuen+Wishing+Trees)
+- 大埔墟街市 [電影推廣服務科](https://fpf.ccidahk.gov.hk/tc/location/detail.php?id=1134)
+- 慈山寺觀音像 [慈山寺](https://www.tszshan.org/home/new/data/publication_doc/TSM_02%20ebook.pdf#page=44)
+- 大埔海濱公園 [康文署](https://www.lcsd.gov.hk/tc/wedding/tpwp.html)
+- 吐露港 [土木工程拓展署](https://www.cedd.gov.hk/filemanager/tc/content_429/hkgeologyguidebook_c.pdf#page=11)
+- 西貢街市 [食環署](https://www.fehd.gov.hk/tc_chi/events/new_tidy_market/bookletc%28text%29.pdf#page=6)
+- 西貢海濱 [旅發局](https://www.discoverhongkong.com/eng/place-to-go/travel.guide-sai-kung-seafood-street.html)
+- 橋咀島 [香港地質公園](https://geopark.gov.hk/sites/default/files/web/type/leaflet/pdf/2025-05/17_Sharp%20Island.pdf#page=2)
+- 萬宜水庫東壩 [香港地質公園](https://www.geopark.gov.hk/sites/default/files/web/inline-files/Geofolks-Origami-of-HKGP.pdf#page=5)
+- 清水灣 [環保署](https://cd.epic.epd.gov.hk/EPICDI/beach/gradingreport/CW1/?lang=zh)
 
 ## 授權同鳴謝
 

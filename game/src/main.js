@@ -6,7 +6,7 @@ import { BIKES, bikeSpec } from './bikes/specs.js';
 import { Pelican } from './rider/pelican.js';
 import { Bike } from './bikes/bike.js';
 import { Butterfly } from './butterfly.js';
-import { DISTRICTS, district, ORDER, ZONES } from './districts/data.js';
+import { EAST, DISTRICTS, district, ORDER, ZONES } from './districts/data.js';
 import { LOG, madeBy } from './history.js';
 import { picker } from './map.js';
 import { LOOP, makeSky } from './districts/kit.js';
@@ -131,14 +131,48 @@ function step(dt) {
 function world(dt) { const u = W.ground.u; u.uWA.value = bike.REAR.x; u.uWB.value = bike.FRONT.x; W.update(dt, S.time, S.dist, S.speed, team.position.z, L); sky.userData.u.uT.value = S.time; }
 
 /* ---------- landmarks ---------- */
+// Rebuild the award from the original stamp IDs, including Tai O for Islands.
+const localRoutes = [...DISTRICTS.filter((d) => d.zone !== 'special'), ...EAST];
+const finishedHK = () => localRoutes.length === 18 && localRoutes.every((d) => d.marks.every((m) => S.got.has(m.id)));
+const finale = $('#finale'), medal = $('#medal');
+let pending = false, wasPaused = false;
+function celebrate() {
+  pending = false;
+  wasPaused = S.paused;
+  setPaused(true);
+  finale.showModal();
+}
+medal.addEventListener('click', celebrate);
+$('#continue').addEventListener('click', () => finale.close());
+finale.addEventListener('close', () => setPaused(wasPaused));
+
 const seen = {}; let cardT = 0;
 const ahead = (m) => wrap(m.s - S.dist, LOOP);
 function nearMark(d) { for (const m of district(S.district).marks) { const x = ahead(m); if (Math.abs(x) < d) return { m, x }; } return null; }
 function checkIn() {
-  for (const m of district(S.district).marks) { const x = ahead(m); if (x < 7 && x > 0 && !seen[m.id]) { seen[m.id] = true; const fresh = !S.got.has(m.id); S.got.add(m.id); persist(); card(tn('mark', m.id), t(`mark.${m.id}.fact`, m.v)); badges(fresh ? m.id : null); if (fresh) sound.stamp(); } else if (x < -30) seen[m.id] = false; }
+  for (const m of district(S.district).marks) {
+    const x = ahead(m);
+    if (x < 7 && x > 0 && !seen[m.id]) {
+      seen[m.id] = true;
+      const fresh = !S.got.has(m.id);
+      S.got.add(m.id);
+      persist();
+      card(tn('mark', m.id), t(`mark.${m.id}.fact`, m.v), false, m.source);
+      badges(fresh ? m.id : null);
+      if (fresh) {
+        sound.stamp();
+        if (district(S.district).zone !== 'special' && finishedHK()) pending = true;
+      }
+    } else if (x < -30) seen[m.id] = false;
+  }
 }
-function card(h, p, plain) { const c = $('#card'); c.classList.remove('show'); void c.offsetWidth; c.querySelector('h2').textContent = h; c.querySelector('p').textContent = p; c.classList.toggle('plain', !!plain); c.classList.add('show'); cardT = plain ? 5 : 9; }
+function card(h, p, plain, source) {
+  const link = $('#card a');
+  link.hidden = !source;
+  if (source) link.href = source;
+  const c = $('#card'); c.classList.remove('show'); void c.offsetWidth; c.querySelector('h2').textContent = h; c.querySelector('p').textContent = p; c.classList.toggle('plain', !!plain); c.classList.add('show'); cardT = plain ? 5 : 9; }
 function badges(fresh) {
+  medal.hidden = !finishedHK();
   const D = district(S.district), n = D.marks.filter((m) => S.got.has(m.id)).length; $('#marks').innerHTML = `<p><span>${t('hud.stamps')}</span><span dir="ltr">${format(S.got.size)} / ${format(DISTRICTS.reduce((a, d) => a + d.marks.length, 0))}</span></p><ol>${D.marks.map((m) => `<li class="bdg${S.got.has(m.id) ? ' got' : ''}${fresh === m.id ? ' new' : ''}" role="img" title="${tn('mark', m.id)}" aria-label="${tn('mark', m.id)}: ${t(S.got.has(m.id) ? 'hud.collected' : 'hud.notYet')}"><svg viewBox="0 0 24 24"><path d="${ICONS[m.id]}"/></svg></li>`).join('')}</ol>`; return n;
 }
 
@@ -183,7 +217,7 @@ function marks() {
 }
 /** Cover the stage while a district is being built (about a second). */
 function veil(fn) { const B = document.body, p = $('#boot p'); p.textContent = t('app.going', { district: tn('district', S.district) }); B.classList.add('busy'); B.classList.remove('ready'); setTimeout(() => { fn(); updateCamera(0, true); renderer.compile(scene, camera); draw(); born = performance.now(); B.classList.remove('busy'); B.classList.add('ready'); }, 40); }
-function setMenu(on) { S.menu = on; document.body.classList.toggle('menu', on); $('#card').classList.remove('show'); popSound(false); (on ? $('#t-snd') : $('#pop')).append($('#sndbox')); setPaused(false); setSpeed(on ? 14 : S.kmh, true); hud(); if (!on) { document.activeElement?.blur(); bird.nextLook = 0.6; } born = performance.now(); acc = frames = 0; }
+function setMenu(on) { pending = false; S.menu = on; document.body.classList.toggle('menu', on); $('#card').classList.remove('show'); popSound(false); (on ? $('#t-snd') : $('#pop')).append($('#sndbox')); setPaused(false); setSpeed(on ? 14 : S.kmh, true); hud(); if (!on) { document.activeElement?.blur(); bird.nextLook = 0.6; } born = performance.now(); acc = frames = 0; }
 $('#go').addEventListener('click', () => { setMenu(false); for (const m of district(S.district).marks) seen[m.id] = false; card(t(`district.${S.district}.story`), ts('district', S.district), true); }); $('#back').addEventListener('click', () => setMenu(true));
 let tab = 'pick'; function setTab(id) { tab = id; for (const k of ['pick', 'pal', 'snd']) { $('#t-' + k).hidden = k !== id; const b = $('#tb-' + k); b.setAttribute('aria-selected', k === id); b.tabIndex = k === id ? 0 : -1; } $('#resetrow').hidden = id === 'pick'; arm(false); }
 $$('[data-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab))); arrows($('.tabs'), 'button', (b) => setTab(b.dataset.tab));
@@ -281,7 +315,7 @@ function syncSpeed() { $('#speed').value = S.kmh; $('#spd').textContent = format
 function setSpeed(k, quiet) { k = clamp(k, 6, 32); S.target = k / 3.6; if (!quiet) { S.kmh = Math.round(k); syncSpeed(); persist(); } }
 $$('[data-view]').forEach((b) => b.addEventListener('click', () => { setView(b.dataset.view); b.blur(); })); $('#play').addEventListener('click', (e) => { setPaused(!S.paused); e.currentTarget.blur(); }); $('#speed').addEventListener('input', (e) => setSpeed(+e.target.value));
 addEventListener('keydown', (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey || S.menu || (e.target.matches?.('input:not([type=range]),select,textarea'))) return; if (!$('#pop').hidden && e.code !== 'Escape' && e.target.closest?.('#pop')) return; const c = e.code;
+  if (finale.open || e.metaKey || e.ctrlKey || e.altKey || S.menu || (e.target.matches?.('input:not([type=range]),select,textarea'))) return; if (!$('#pop').hidden && e.code !== 'Escape' && e.target.closest?.('#pop')) return; const c = e.code;
   if (c === 'Space') { e.preventDefault(); if (!e.repeat) setPaused(!S.paused); } else if (c === 'KeyC' && !e.repeat) setView(order[(order.indexOf(S.view) + 1) % 3]); else if (/^Digit[123]$/.test(c)) setView(order[+c[5] - 1]);
   else if (c === 'ArrowUp' || c === 'ArrowDown') { e.preventDefault(); setSpeed(S.target * 3.6 + (c === 'ArrowUp' ? 2 : -2)); } else if (c === 'KeyH' && !e.repeat) document.body.classList.toggle('nohud'); else if (c === 'KeyM' && !e.repeat) setBgm(S.bgm === 'none' ? lastSong : 'none'); else if (c === 'Escape') $('#pop').hidden ? setMenu(true) : popSound(false);
 });
@@ -293,7 +327,11 @@ function hud() {
 
 /* ---------- loop ---------- */
 let prev = 0, hudT = 0, manual = false;
-function tick(dt) { if (cardT > 0 && !S.paused && (cardT -= dt) <= 0) $('#card').classList.remove('show'); if ((hudT -= dt) < 0) { hudT = 0.25; hud(); } }
+function tick(dt) {
+  if (cardT > 0 && !S.paused && (cardT -= dt) <= 0) $('#card').classList.remove('show');
+  if (pending && cardT <= 0 && !S.menu && !S.paused && $('#pop').hidden) celebrate();
+  if ((hudT -= dt) < 0) { hudT = 0.25; hud(); }
+}
 function frame(now) {
   if (manual) return; requestAnimationFrame(frame); const raw = (now - prev) / 1000; prev = now; const dt = clamp(raw, 0, 0.05);
   if (!S.paused) step(dt); updateCamera(dt); draw(); sound.update(W, crank, bike.gear); tick(dt);
