@@ -67,6 +67,7 @@
     }
   },
   "hud": {
+    "fps": "Show frames per second (FPS)",
     "change": "Change",
     "stamps": "Stamps",
     "collected": "collected",

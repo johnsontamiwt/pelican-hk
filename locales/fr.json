@@ -68,6 +68,7 @@
     }
   },
   "hud": {
+    "fps": "Afficher les images par seconde (FPS)",
     "change": "Changer",
     "stamps": "Tampons",
     "collected": "obtenu",

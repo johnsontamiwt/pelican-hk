@@ -48,6 +48,7 @@ const KEY = 'pelican-hk', load = () => { try { return JSON.parse(localStorage.ge
 const has = (list) => (v) => list.some((d) => d.id === v), one = (list) => (v) => list.includes(v), order = ['side', 'rear', 'front'];
 const S = { time: 0, dist: 0, wheel: 0, speed: 0, target: 16 / 3.6, paused: false, steer: 0, menu: true, got: new Set(Array.isArray(saved.got) ? saved.got.filter((id) => DISTRICTS.some((d) => d.marks.some((m) => m.id === id))) : []) };
 const PREF = { // name: [default, is it valid?]
+  fps: [false, (v) => typeof v === 'boolean'],
   lang: [null, i18n.exists], district: ['central', has(DISTRICTS)], rider: ['tong', has(ROSTER)], bike: ['road', has(BIKES)], view: ['side', one(order)], kmh: [16, (v) => v >= 6 && v <= 32], bgm: ['none', one(BGM)], yt: ['', (v) => typeof v === 'string' && v.length < 3001],
 };
 for (const [k, [d, ok]] of Object.entries(PREF)) { const v = opt.get(k) || saved[k]; S[k] = ok(v) ? v : d; } S.pal = clean(saved.pal); S.fx = Object.fromEntries(FX.map((k) => [k, saved.fx?.[k] === true])); S.url = new URLSearchParams(location.search).get('lang'); i18n.use(i18n.detect({ url: S.url, saved: S.lang }));
@@ -313,12 +314,41 @@ $('#reset').addEventListener('click', () => { if (!armed) { arm(true); return; }
 
 /* ---------- controls ---------- */
 function setView(v, quiet) { S.view = v; if (!quiet) persist(); if (bird) bird.nextLook = Math.min(bird.nextLook, 0.5); $$('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === v)); }
-function setPaused(p) { S.paused = p; document.body.classList.toggle('paused', p); $('#play').setAttribute('aria-label', t(p ? 'hud.resume' : 'hud.pause')); $('#play span').textContent = t(p ? 'hud.resume' : 'hud.pause'); }
+// Count one rendered animation frame, independent of the capped physics clock
+// and the quality controller (which deliberately skips long frames).
+const fpsButton = $('#fps'), fpsValue = $('#fps b');
+let fpsStart = null, fpsCount = 0;
+function resetFps() {
+  fpsStart = null;
+  fpsCount = 0;
+  fpsButton.title = t('hud.fps');
+  fpsButton.setAttribute('aria-pressed', String(S.fps));
+  fpsValue.hidden = !S.fps;
+  fpsValue.textContent = S.fps ? '—' : '';
+}
+function sampleFps(now) {
+  if (fpsStart === null) { fpsStart = now; return; }
+  fpsCount++;
+  const elapsed = now - fpsStart;
+  if (elapsed < 1000) return;
+  fpsValue.textContent = format(Math.round(fpsCount * 10000 / elapsed) / 10);
+  fpsStart = now;
+  fpsCount = 0;
+}
+fpsButton.addEventListener('click', (e) => {
+  S.fps = !S.fps;
+  resetFps();
+  persist();
+  if (e.detail) fpsButton.blur();
+});
+document.addEventListener('visibilitychange', resetFps);
+function setPaused(p) { S.paused = p; resetFps(); document.body.classList.toggle('paused', p); $('#play').setAttribute('aria-label', t(p ? 'hud.resume' : 'hud.pause')); $('#play span').textContent = t(p ? 'hud.resume' : 'hud.pause'); }
 function syncSpeed() { $('#speed').value = S.kmh; $('#spd').textContent = format(Math.round(S.kmh)); }
 function setSpeed(k, quiet) { k = clamp(k, 6, 32); S.target = k / 3.6; if (!quiet) { S.kmh = Math.round(k); syncSpeed(); persist(); } }
 $$('[data-view]').forEach((b) => b.addEventListener('click', () => { setView(b.dataset.view); b.blur(); })); $('#play').addEventListener('click', (e) => { setPaused(!S.paused); e.currentTarget.blur(); }); $('#speed').addEventListener('input', (e) => setSpeed(+e.target.value));
 addEventListener('keydown', (e) => {
   if (finale.open || e.metaKey || e.ctrlKey || e.altKey || S.menu || (e.target.matches?.('input:not([type=range]),select,textarea'))) return; if (!$('#pop').hidden && e.code !== 'Escape' && e.target.closest?.('#pop')) return; const c = e.code;
+  if (c === 'Space' && e.target === fpsButton) return;
   if (c === 'Space') { e.preventDefault(); if (!e.repeat) setPaused(!S.paused); } else if (c === 'KeyC' && !e.repeat) setView(order[(order.indexOf(S.view) + 1) % 3]); else if (/^Digit[123]$/.test(c)) setView(order[+c[5] - 1]);
   else if (c === 'ArrowUp' || c === 'ArrowDown') { e.preventDefault(); setSpeed(S.target * 3.6 + (c === 'ArrowUp' ? 2 : -2)); } else if (c === 'KeyH' && !e.repeat) document.body.classList.toggle('nohud'); else if (c === 'KeyM' && !e.repeat) setBgm(S.bgm === 'none' ? lastSong : 'none'); else if (c === 'Escape') $('#pop').hidden ? setMenu(true) : popSound(false);
 });
@@ -338,6 +368,7 @@ function tick(dt) {
 function frame(now) {
   if (manual) return; requestAnimationFrame(frame); const raw = (now - prev) / 1000; prev = now; const dt = clamp(raw, 0, 0.05);
   if (!S.paused) step(dt); updateCamera(dt); draw(); sound.update(W, crank, bike.gear); tick(dt);
+  if (S.fps && !S.paused && !S.menu && !document.hidden) sampleFps(now);
   if (!locked && raw < 0.25 && now - born > 1500) { acc += raw; if (++frames === 50) { tune(acc / 50); acc = frames = 0; } }
 }
 langList(); setLang(i18n.locale().code); setTab('pick'); $('#boot p').textContent = t('app.loading'); syncSpeed();

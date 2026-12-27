@@ -68,6 +68,7 @@
     }
   },
   "hud": {
+    "fps": "显示每秒帧数（FPS）",
     "change": "重选",
     "stamps": "打卡",
     "collected": "已打卡",

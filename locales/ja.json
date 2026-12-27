@@ -68,6 +68,7 @@
     }
   },
   "hud": {
+    "fps": "フレームレート（FPS）を表示",
     "change": "変更",
     "stamps": "スタンプ",
     "collected": "獲得済み",
