@@ -55,7 +55,7 @@ export function buildTaiPo() {
     else P.hydrant(st.frame(s, 0, -6.1));
   }
   [19, 115, 213, 308, 398].forEach((s, i) => P.nameplate(st.frame(s, 0, -6), plates[i], 2.2));
-  crowd(st, R, 0, 480, 24, 6.4, 1.5);
+  crowd(st, R, 0, 480, 24, 7.7, 1.5); // 企喺側鏡後面，唔好擋住主角
   for (const [a, b, n] of [[4, 45, 7], [73, 124, 10], [176, 202, 6], [289, 314, 5], [343, 396, 8], [443, 475, 5]]) crowd(st, R, a, b, n, -7.3, 1.4);
   st.finish();
 

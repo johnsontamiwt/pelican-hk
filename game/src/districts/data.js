@@ -141,7 +141,7 @@ export const DISTRICTS = [
     ] },
   { id: 'north', zone: 'nt', c: '#8f4741', en: 'North', zh: '北區',
     marks: [
-      { id: 'fanlingwai', s: 58, tall: 0.58, source: 'https://www.skywalker.autozine.org/Heritage/7North/01_Fanling/North01_05.html' },
+      { id: 'fanlingwai', s: 58, tall: 0.58, source: 'https://skywalker.autozine.org/Heritage/7North/01_Fanling/North01_05.html' },
       { id: 'ssmarket', s: 150, tall: 0.78, source: 'https://theme.gov.hk/en/theme/wifi/images/coverage/FEHD-37-ShekWuHuiMarketCookedFoodCentre-2F.pdf#page=1' },
       { id: 'ngtung', s: 240, tall: 0.52, source: 'https://www.dsd.gov.hk/TC/HTML/392.html' },
       { id: 'lukkeng', s: 330, tall: 0.36, source: 'https://www.tourism.gov.hk/resources/tc_chi/paperreport_doc/consultancy/2003-05-27/chapter4.pdf#page=32' },
